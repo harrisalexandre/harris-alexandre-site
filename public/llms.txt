@@ -1,0 +1,22 @@
+# Harris Alexandre
+
+> Engenheiro de software com 16 anos de experiência em tecnologia, que também atua com design de marca e estratégia digital. Cria sistemas, sites e presença digital sob medida, com tecnologia, automação, marca e comunicação trabalhando juntas. Rio Grande do Sul, Brasil.
+
+Site: https://harris-alexandre-site.onrender.com/
+
+## Perfil
+- Formação: Tecnólogo em Análise e Desenvolvimento de Sistemas (UNOPAR) e Bacharelado em Ciência da Computação (URI).
+- Atuação: integrações corporativas com MuleSoft e Java; CTO da Alliance Marcas; professor de programação e robótica.
+- Áreas: engenharia de software, integração de sistemas, design e identidade visual, social media e conteúdo.
+
+## Cases
+- [Por Perto Agenda](https://www.porpertoagenda.com.br): agenda, pacientes e lembretes automáticos no WhatsApp para clínicas e consultórios.
+- [Karatê Santiago](https://www.karatesantiago.com.br/): gestão completa de academia (alunos, cobranças, relatórios) com app na Play Store.
+- [Alliance Marcas](https://www.alliancemarcas.com.br/): site, comunicação e sistemas de uma empresa de registro de marcas.
+- Dojo Shotokan: jogo idle de karatê em arte voxel e pixel (https://www.instagram.com/dojoshotokanidle/).
+
+## Contato
+- WhatsApp: https://wa.me/55991623923
+- LinkedIn: https://www.linkedin.com/in/harris-alexandre/
+- GitHub: https://github.com/harrisalexandre
+- Instagram: https://www.instagram.com/_harrisalexandre/

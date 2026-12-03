@@ -54,7 +54,7 @@ function Ecossistema({ slides, nome }) {
             <div key={sl.t} className="eco-slide" aria-hidden={d !== 0}
               style={{ transform: `translateX(calc(-50% + ${d * 150}px)) translateZ(${-ab * 90}px) rotateY(${-d * 30}deg) scale(${1 - ab * 0.07})`, opacity: ab > 2 ? 0 : 1 - ab * 0.28, zIndex: 10 - ab, pointerEvents: ab > 2 ? 'none' : 'auto' }}
               onClick={() => setA(i)}>
-              {sl.node ? <PainelKarate /> : <img data-cover={sl.cover ? '1' : undefined} src={sl.img} alt={d === 0 ? `${sl.t}: ${sl.d}` : ''} decoding="async" onLoad={(e) => { const i = e.currentTarget; if (!sl.cover && i.naturalHeight > i.naturalWidth * 0.8) i.setAttribute('data-t', '1'); }} />}
+              {sl.node ? <PainelKarate /> : <img data-cover={sl.cover ? '1' : undefined} src={sl.img} alt={d === 0 ? `${sl.t}: ${sl.d}` : ''} loading="lazy" decoding="async" onLoad={(e) => { const i = e.currentTarget; if (!sl.cover && i.naturalHeight > i.naturalWidth * 0.8) i.setAttribute('data-t', '1'); }} />}
             </div>
           );
         })}

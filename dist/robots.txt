@@ -1,2 +1,42 @@
+# Sitemap e regras para buscadores e robôs de IA
 User-agent: *
+Allow: /
 Disallow: /a/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /a/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /a/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /a/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /a/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /a/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /a/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /a/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /a/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /a/
+
+Sitemap: https://harris-alexandre-site.onrender.com/sitemap.xml

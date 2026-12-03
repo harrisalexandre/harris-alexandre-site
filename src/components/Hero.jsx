@@ -6,8 +6,8 @@ export default function Hero() {
   return (
     <section id="inicio" className="hero">
       <div className="hero-fig">
-        <img className="hero-bg" src="img/hero-bg.jpg" alt="" width="1100" height="1100" />
-        <img className="hero-foto" src="img/harris.png" alt="Harris Alexandre apresentando soluções em software" width="1003" height="1025" fetchpriority="high" />
+        <img className="hero-bg" src="img/hero-bg.avif" alt="" width="1100" height="1100" fetchpriority="high" />
+        <img className="hero-foto" src="img/harris.avif" alt="Harris Alexandre apresentando soluções em software" width="1003" height="1025" fetchpriority="high" />
       </div>
       
       <div className="wrap hero-in">
