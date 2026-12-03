@@ -1,7 +1,7 @@
 import React from 'react';
 import Icon from './Icon.jsx';
 import Reveal from './Reveal.jsx';
-import { infos, numeros, trajetoria, formacao, certEmpresas, stack } from '../data.js';
+import { infos, trajetoria, formacao, certEmpresas, stack } from '../data.js';
 
 export default function Sobre() {
   return (
@@ -21,9 +21,7 @@ export default function Sobre() {
           </div>
         </Reveal>
 
-        <Reveal as="ul" className="numeros" aria-label="Experiência e formação em números">
-          {numeros.map(([n, t]) => <li key={t}><b>{n}</b><span>{t}</span></li>)}
-        </Reveal>
+        
 
         <Reveal className="sobre-2">
           <div>
@@ -41,10 +39,13 @@ export default function Sobre() {
             <h3>Formação e certificações</h3>
             <ul className="forma">
               {formacao.map(([a, b]) => <li key={a}><Icon n="award" size={22} /><div><b>{a}</b><small>{b}</small></div></li>)}
+              <li><Icon n="award" size={22} /><div><b>16 anos de experiência</b><small>Do suporte de TI à engenharia de software</small></div></li>
               <li><Icon n="award" size={22} /><div><b>8 pós-graduações</b><small>Tecnologia, gestão e negócios digitais</small></div></li>
               <li><Icon n="award" size={22} /><div><b>48 certificações</b><small>{certEmpresas.join(', ')} e outras</small></div></li>
             </ul>
-            <h3 className="h-stack">Ferramentas do dia a dia</h3>
+          </div>
+          <div>
+            <h3>Ferramentas do dia a dia</h3>
             <ul className="stack">{stack.map((t) => <li key={t}>{t}</li>)}</ul>
           </div>
         </Reveal>
