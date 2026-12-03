@@ -1,39 +1,72 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
 import Reveal from './Reveal.jsx';
-import { cases, outros, destaque as d } from '../data.js';
+import { cases, outros } from '../data.js';
 
-// Quando não há print real, mostra uma moldura neutra de tela. Troque preenchendo "img" em data.js.
 // Painel com valores fictícios, só para ilustrar o sistema (não são dados reais).
 function PainelKarate() {
   const menu = ['Início', 'Alunos', 'Exames', 'Turmas', 'Agenda', 'Financeiro'];
   const cards = [['Alunos ativos', '86'], ['Recebido no mês', 'R$ 9.870'], ['A receber', 'R$ 2.340'], ['Em atraso', '7']];
   return (
-    <div className="kd" aria-hidden="true">
-      <aside>{menu.map((m, i) => <span key={m} className={i === 0 ? 'on' : ''}>{m}</span>)}</aside>
-      <div className="kd-main">
-        <b>Bom dia.</b>
-        <div className="kd-cards">{cards.map(([a, v]) => <div key={a}><small>{a}</small><strong>{v}</strong></div>)}</div>
-        <div className="kd-fin"><small>Receita de dezembro</small><strong>R$ 9.870</strong><i><u /></i></div>
+    <div className="kd-slide" role="img" aria-label="Painel de gestão com valores de exemplo">
+      <div className="kd">
+        <aside>{menu.map((m, i) => <span key={m} className={i === 0 ? 'on' : ''}>{m}</span>)}</aside>
+        <div className="kd-main">
+          <b>Bom dia.</b>
+          <div className="kd-cards">{cards.map(([a, v]) => <div key={a}><small>{a}</small><strong>{v}</strong></div>)}</div>
+          <div className="kd-fin"><small>Receita de dezembro</small><strong>R$ 9.870</strong><i><u /></i></div>
+        </div>
       </div>
     </div>
   );
 }
 
-function Tela({ c }) {
-  if (c.mock === 'karate') {
-    return (
-      <div className="duo" role="img" aria-label="Painel de gestão e site da academia Karatê Santiago">
-        <PainelKarate />
-        <img src="img/cases/karate-site.jpg" alt="" loading="lazy" />
-      </div>
-    );
-  }
-  if (c.img) return <img className="print" src={c.img} alt={`Tela do projeto ${c.titulo}`} loading="lazy" />;
+// Carrossel em perspectiva: mostra as peças do ecossistema, uma legenda por vez.
+function Ecossistema({ slides, nome }) {
+  const [a, setA] = useState(0);
+  const [pausa, setPausa] = useState(false);
+  const [visivel, setVisivel] = useState(false);
+  const box = useRef(null);
+  const n = slides.length;
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) { setVisivel(true); return; }
+    const io = new IntersectionObserver(([e]) => setVisivel(e.isIntersecting), { threshold: 0.3 });
+    io.observe(box.current);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (pausa || !visivel || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => setA((x) => (x + 1) % n), 3400);
+    return () => clearInterval(t);
+  }, [pausa, visivel, n]);
+
+  const pos = (i) => { let d = i - a; if (d > n / 2) d -= n; if (d < -n / 2) d += n; return d; };
+  const s = slides[a];
+
   return (
-    <div className="tela" role="img" aria-label={`Espaço reservado para a tela do projeto ${c.titulo}`}>
-      <div className="tela-barra"><i /><i /><i /></div>
-      <div className="tela-corpo"><span /><span /><span /><span /></div>
+    <div className="eco" ref={box} onMouseEnter={() => setPausa(true)} onMouseLeave={() => setPausa(false)} onFocus={() => setPausa(true)} onBlur={() => setPausa(false)}>
+      <div className="eco-stage" role="group" aria-roledescription="carrossel" aria-label={`Peças do projeto ${nome}`}>
+        {slides.map((sl, i) => {
+          const d = pos(i), ab = Math.abs(d);
+          return (
+            <div key={sl.t} className="eco-slide" aria-hidden={d !== 0}
+              style={{ transform: `translateX(calc(-50% + ${d * 150}px)) translateZ(${-ab * 90}px) rotateY(${-d * 30}deg) scale(${1 - ab * 0.07})`, opacity: ab > 2 ? 0 : 1 - ab * 0.28, zIndex: 10 - ab, pointerEvents: ab > 2 ? 'none' : 'auto' }}
+              onClick={() => setA(i)}>
+              {sl.node ? <PainelKarate /> : <img src={sl.img} alt={d === 0 ? `${sl.t}: ${sl.d}` : ''} loading="lazy" />}
+            </div>
+          );
+        })}
+      </div>
+      <div className="eco-cap" aria-live="off">
+        <div><b>{s.t}</b><span>{s.d}</span></div>
+        <div className="eco-nav">
+          <button type="button" aria-label="Peça anterior" onClick={() => setA((a - 1 + n) % n)}><Icon n="arrow" size={16} className="inv-arrow" /></button>
+          <ul>{slides.map((sl, i) => <li key={sl.t}><button type="button" className={i === a ? 'on' : ''} aria-label={sl.t} onClick={() => setA(i)} /></li>)}</ul>
+          <button type="button" aria-label="Próxima peça" onClick={() => setA((a + 1) % n)}><Icon n="arrow" size={16} /></button>
+        </div>
+      </div>
     </div>
   );
 }
@@ -44,39 +77,27 @@ export default function Cases() {
       <div className="wrap">
         <Reveal className="cab">
           <div><p className="kicker">Cases de sucesso</p><h2>Projetos que geram resultado.</h2></div>
-          <p>Conheça alguns dos projetos que unem tecnologia, design e estratégia digital para resolver problemas, organizar rotinas e gerar resultados.</p>
+          <p>Cada projeto é um ecossistema pensado sob medida para o negócio: estratégia, marca, artes, sistema e comunicação funcionando juntos.</p>
         </Reveal>
-        <div className="cases">
+
+        <div className="eco-list">
           {cases.map((c, i) => (
-            <Reveal as="article" key={c.id} delay={i * 80} className={'case ' + c.tom}>
-              <header>
-                <img src={c.logo} alt="" width="44" height="44" />
-                <div><h3>{c.titulo}</h3><p className="cat">{c.cat}</p></div>
-                {c.href && <a className="ext" href={c.href} target="_blank" rel="noopener noreferrer" aria-label={`Abrir ${c.titulo}`}><Icon n="ext" size={18} /></a>}
-              </header>
-              <p>{c.txt}</p>
-              <Tela c={c} />
-              <ul className="tags">{c.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+            <Reveal as="article" key={c.id} className={'dojo ' + c.tom + (i % 2 ? ' inv' : '')}>
+              <div className="dojo-txt">
+                <header>
+                  {c.logo ? <img className="dojo-img" src={c.logo} alt="" width="46" height="46" /> : <span className="dojo-logo" aria-hidden="true">{c.kanji}</span>}
+                  <div><h3>{c.titulo}</h3><p className="cat">{c.cat}</p></div>
+                </header>
+                <p>{c.txt}</p>
+                <ul className="chain" aria-label="O que foi entregue neste projeto">
+                  {c.chain.map((t) => <li key={t}>{t}</li>)}
+                </ul>
+                <a className="dojo-link" href={c.href} target="_blank" rel="noopener noreferrer">{c.hrefTxt}<Icon n="ext" size={16} /></a>
+              </div>
+              <Ecossistema slides={c.slides} nome={c.titulo} />
             </Reveal>
           ))}
         </div>
-
-        <Reveal as="article" className="dojo">
-          <div className="dojo-txt">
-            <header>
-              <span className="dojo-logo" aria-hidden="true">空</span>
-              <div><h3>{d.titulo}</h3><p className="cat">{d.cat}</p></div>
-            </header>
-            <p>{d.txt}</p>
-            <ul className="tags">{d.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-            <a className="dojo-link" href={d.href} target="_blank" rel="noopener noreferrer">{d.hrefTxt}<Icon n="ext" size={16} /></a>
-          </div>
-          <div className="dojo-vis">
-            <img className="d-desk" src={d.desktop} alt="Tela do jogo Dojo Shotokan no computador, com o dojo em arte voxel e a loja de melhorias" loading="lazy" />
-            <img className="d-m1" src={d.m1} alt="Tela do jogo no celular, lista de golpes" loading="lazy" />
-            <img className="d-m2" src={d.m2} alt="Tela do jogo no celular, luta ao vivo" loading="lazy" />
-          </div>
-        </Reveal>
 
         <Reveal className="outros">
           <p>Outros projetos que também fazem parte da minha jornada:</p>
