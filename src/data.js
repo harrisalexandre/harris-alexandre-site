@@ -14,7 +14,7 @@ export const competencias = [
 ];
 
 export const infos = [
-  ['pin', 'Santiago, RS'], ['briefcase', 'Engenheiro de Software · Tech Lead'],
+  ['briefcase', 'Engenheiro de Software'],
   ['layers', 'Design & Branding'], ['megaphone', 'Estratégia Digital'],
 ];
 
