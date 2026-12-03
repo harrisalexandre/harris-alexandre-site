@@ -261,3 +261,20 @@ h1,h2,h3,h4{font-weight:800;line-height:1.1;letter-spacing:-.025em;text-wrap:bal
 
 .sobre-2{grid-template-columns:1fr 1fr;gap:56px}
 @media (max-width:700px){.sobre-2{grid-template-columns:1fr}}
+
+/* sobre: formação e ferramentas */
+.sobre-2{grid-template-columns:1fr 1fr;gap:0;margin-top:56px;position:relative}
+.sobre-2>div{padding:0 48px}.sobre-2>div:first-child{padding-left:0}.sobre-2>div:last-child{padding-right:0;border-left:1px solid rgba(138,75,40,.28)}
+.barra{display:block;width:48px;height:4px;border-radius:2px;background:var(--terra);margin-bottom:14px}.barra.verde{background:#6b7a3c}
+.sobre-2 h3{font-size:clamp(26px,2.6vw,34px);line-height:1.1;margin-bottom:6px}
+.sobre-2 .sub{font-size:15px;opacity:.75;margin-bottom:22px;max-width:46ch}
+.forma{display:grid;gap:10px}
+.forma li{display:flex;gap:0;align-items:stretch;background:rgba(255,255,255,.55);border-radius:12px;box-shadow:0 2px 8px rgba(138,75,40,.10);overflow:hidden}
+.forma .ico{flex:none;width:68px;display:grid;place-items:center;background:rgba(216,173,120,.28);color:var(--terra)}
+.forma li>div{padding:10px 18px}
+.forma svg{margin:0}
+.forma b{font-size:16.5px}.forma small{font-size:14px}
+.stack{display:flex;flex-wrap:wrap;gap:12px}
+.stack li{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;padding:12px 20px;border-radius:999px;background:rgba(255,255,255,.6);border:0;box-shadow:0 2px 8px rgba(138,75,40,.10)}
+.stack li svg{color:var(--v1)}
+@media (max-width:820px){.sobre-2{grid-template-columns:1fr;gap:40px}.sobre-2>div,.sobre-2>div:last-child{padding:0;border-left:0}}

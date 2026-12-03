@@ -108,11 +108,23 @@ export const trajetoria = [
   { ano: '2025 até hoje', onde: 'CNA+ Ctrl Play', papel: 'Professor de programação e robótica', txt: 'Aulas de lógica, jogos, Arduino, Micro:bit, web e dados para jovens de 7 a 17 anos.' },
 ];
 
-export const formacao = [
+export const formacaoOld = [
   ['Análise e Desenvolvimento de Sistemas', 'Tecnólogo · UNOPAR · 2019 a 2024'],
   ['Ciência da Computação', 'Bacharelado · URI · 2021 a 2024'],
 ];
 
 export const certEmpresas = ['Google Cloud', 'AWS', 'Microsoft', 'Oracle'];
 
-export const stack = ['MuleSoft', 'Java', 'Spring Boot', 'APIs REST', 'Cloud', 'JavaScript', 'React', 'Node.js', 'Python', 'Robótica', 'Design e branding'];
+export const stack = [
+  ['MuleSoft', { img: 'mulesoft' }], ['Java', { img: 'openjdk' }], ['Spring Boot', { img: 'springboot' }], ['APIs REST', { ic: 'layers' }],
+  ['Cloud', { ic: 'cloud' }], ['JavaScript', { img: 'javascript' }], ['React', { img: 'react' }], ['Node.js', { img: 'nodedotjs' }],
+  ['Python', { img: 'python' }], ['Robótica', { ic: 'robot' }], ['Design e branding', { ic: 'brush' }],
+];
+
+export const formacao = [
+  ['cap', 'Análise e Desenvolvimento de Sistemas', 'Tecnólogo · UNOPAR · 2019 a 2024'],
+  ['book', 'Ciência da Computação', 'Bacharelado · URI · 2021 a 2024'],
+  ['code', '16 anos de experiência', 'Do suporte de TI à engenharia de software'],
+  ['layers', '8 pós-graduações', 'Tecnologia, gestão e negócios digitais'],
+  ['award', '48 certificações', 'Google Cloud, AWS, Microsoft, Oracle e outras'],
+];

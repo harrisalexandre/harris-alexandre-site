@@ -26,17 +26,24 @@ export default function Sobre() {
 
         <Reveal className="sobre-2">
           <div>
-            <h3>Formação e certificações</h3>
+            <i className="barra" />
+            <h3>Formação e experiência</h3>
+            <p className="sub">Base sólida em tecnologia, com foco em soluções de negócio.</p>
             <ul className="forma">
-              {formacao.map(([a, b]) => <li key={a}><Icon n="award" size={22} /><div><b>{a}</b><small>{b}</small></div></li>)}
-              <li><Icon n="award" size={22} /><div><b>16 anos de experiência</b><small>Do suporte de TI à engenharia de software</small></div></li>
-              <li><Icon n="award" size={22} /><div><b>8 pós-graduações</b><small>Tecnologia, gestão e negócios digitais</small></div></li>
-              <li><Icon n="award" size={22} /><div><b>48 certificações</b><small>{certEmpresas.join(', ')} e outras</small></div></li>
+              {formacao.map(([i, a, b]) => (
+                <li key={a}><span className="ico"><Icon n={i} size={26} /></span><div><b>{a}</b><small>{b}</small></div></li>
+              ))}
             </ul>
           </div>
           <div>
+            <i className="barra verde" />
             <h3>Ferramentas do dia a dia</h3>
-            <ul className="stack">{stack.map((t) => <li key={t}>{t}</li>)}</ul>
+            <p className="sub">Tecnologias e áreas que utilizo para construir soluções completas.</p>
+            <ul className="stack">
+              {stack.map(([t, m]) => (
+                <li key={t}>{m.img ? <img src={`img/tech/${m.img}.svg`} alt="" width="22" height="22" /> : <Icon n={m.ic} size={22} />}{t}</li>
+              ))}
+            </ul>
           </div>
         </Reveal>
       </div>
