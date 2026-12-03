@@ -35,7 +35,7 @@ export const cases = [
       { img: 'img/cases/porperto-site.jpg', t: 'Site de vendas', d: 'A página que apresenta a agenda, os planos e leva o profissional a começar.' },
       { img: 'img/cases/pp-perfil.jpg', t: 'Perfil no Instagram', d: 'Identidade, bio e destaques que explicam o produto em segundos.' },
       { img: 'img/cases/pp-arte1.jpg', t: 'Criação de artes', d: 'Posts no padrão da marca, escritos para a dor de cada profissão.' },
-      { img: 'img/cases/pp-arte2.jpg', t: 'Uma ideia por peça', d: 'Identificação, demonstração e conversão: cada post cumpre um papel.' },
+      { img: 'img/cases/pp-arte3.jpg', t: 'Uma ideia por peça', d: 'Identificação, demonstração e conversão: cada post cumpre um papel.' },
       { img: 'img/cases/porperto-agenda.jpg', t: 'Estratégia de conteúdo', d: 'Calendário de campanha planejado dia a dia, com posts, reels e stories.' },
     ],
   },
