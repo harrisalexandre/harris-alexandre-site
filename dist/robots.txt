@@ -39,4 +39,4 @@ User-agent: Applebot-Extended
 Allow: /
 Disallow: /a/
 
-Sitemap: https://harris-alexandre-site.onrender.com/sitemap.xml
+Sitemap: https://www.harrisalexandre.com.br/sitemap.xml

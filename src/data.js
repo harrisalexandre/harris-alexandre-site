@@ -1,4 +1,4 @@
-export const SITE = 'https://harris-alexandre-site.onrender.com';
+export const SITE = 'https://www.harrisalexandre.com.br';
 export const WA = 'https://wa.me/55991623923';
 export const MAIL = 'mailto:harrisalexandre308@gmail.com';
 
