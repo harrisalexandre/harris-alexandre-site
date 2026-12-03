@@ -62,7 +62,7 @@ export const cases = [
     ],
   },
   {
-    id: 'dojo', tom: 'madeira', kanji: '空', titulo: 'Dojo Shotokan', cat: 'Jogo Mobile | Produto Digital',
+    id: 'dojo', tom: 'madeira', logo: 'img/dojo.png', titulo: 'Dojo Shotokan', cat: 'Jogo Mobile | Produto Digital',
     txt: 'Jogo idle de karatê em arte voxel e pixel: monte e evolua seu dojo, treine alunos e lute online até a faixa preta. Do conceito à arte, do código à divulgação.',
     chain: ['Conceito', 'Arte voxel', 'Jogo', 'Lutas online', 'Trilha e áudio', 'Divulgação'],
     href: 'https://www.instagram.com/dojoshotokanidle/', hrefTxt: '@dojoshotokanidle',

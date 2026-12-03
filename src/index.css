@@ -301,3 +301,4 @@ h1,h2,h3,h4{font-weight:800;line-height:1.1;letter-spacing:-.025em;text-wrap:bal
 .outros ul{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .outros li{flex:0 1 260px}
 .outros li>*{justify-content:center;text-align:left}
+.dojo-img[src$='dojo.png']{image-rendering:pixelated;object-fit:contain;border-radius:0}
