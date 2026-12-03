@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>{{NOME}} · {{CIDADE}}</title>
+<style>
+:root{--bg:#f6f3ea;--tx:#1c2a21;--mu:#5d6b62;--ac:#14502a;--ln:#dcd6c4}
+*{box-sizing:border-box;margin:0}
+body{font:17px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+main{max-width:720px;margin:0 auto;padding:72px 20px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.05;margin-bottom:12px}
+.mu{color:var(--mu)}
+.btn{display:inline-block;margin-top:28px;padding:14px 24px;background:var(--ac);color:#fff;text-decoration:none;font-weight:600}
+dl{margin-top:36px;border-top:1px solid var(--ln)}
+dl div{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--ln)}
+dt{min-width:110px;color:var(--mu)}
+</style>
+</head>
+<body>
+<main>
+  <h1>{{NOME}}</h1>
+  <p class="mu">{{SEGMENTO}} em {{CIDADE}}</p>
+  <a class="btn" href="https://wa.me/{{WHATSAPP}}">Agendar pelo WhatsApp</a>
+  <dl>
+    <div><dt>Endereço</dt><dd>{{ENDERECO}}</dd></div>
+    <div><dt>Horário</dt><dd>{{HORARIO}}</dd></div>
+  </dl>
+</main>
+</body>
+</html>
