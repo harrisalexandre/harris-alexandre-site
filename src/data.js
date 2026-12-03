@@ -26,9 +26,9 @@ export const servicos = [
 
 // Para usar print real, coloque o arquivo em public/img/cases/ e preencha "img".
 export const cases = [
-  { id: 'porperto', n: '01', tom: 'claro', logo: 'img/porperto.svg', titulo: 'Por Perto Agenda', cat: 'SaaS | Produto Digital', txt: 'SaaS de agendamentos e automação para clínicas e consultórios.', tags: ['Produto Digital', 'Design', 'Comunicação'], href: 'https://www.porpertoagenda.com.br', img: null },
-  { id: 'karate', n: '02', tom: 'escuro', logo: 'img/karate.png', titulo: 'Karatê Santiago', cat: 'Sistema Web & App', txt: 'ERP para academia de karatê, gestão de alunos, turmas, pagamentos e aplicativo mobile.', tags: ['Sistema Web & App', 'Identidade Visual', 'Conteúdo'], href: null, img: null },
-  { id: 'alliance', n: '03', tom: 'vinho', logo: 'img/alliance.png', titulo: 'Alliance Marcas', cat: 'Branding | Presença Digital', txt: 'Registro de marcas com estratégia, identidade visual e presença digital.', tags: ['Landing Page', 'Design', 'Social Media'], href: null, img: null },
+  { id: 'porperto', n: '01', tom: 'claro', logo: 'img/porperto.svg', titulo: 'Por Perto Agenda', cat: 'SaaS | Produto Digital', txt: 'SaaS de agendamentos e automação para clínicas e consultórios.', tags: ['Produto Digital', 'Design', 'Comunicação'], href: 'https://www.porpertoagenda.com.br', img: 'img/cases/porperto.jpg' },
+  { id: 'karate', n: '02', tom: 'escuro', logo: 'img/karate.png', titulo: 'Karatê Santiago', cat: 'Sistema Web & App', txt: 'Gestão completa de academia, com cobrança automática e app na Play Store.', tags: ['Sistema Web & App', 'Identidade Visual', 'Conteúdo'], href: 'https://www.karatesantiago.com.br/', img: null, mock: 'karate' },
+  { id: 'alliance', n: '03', tom: 'vinho', logo: 'img/alliance.png', titulo: 'Alliance Marcas', cat: 'Branding | Presença Digital', txt: 'CTO desde 2021. Mais de 600 clientes e 800 processos de registro de marca.', tags: ['Landing Page', 'Design', 'Social Media'], href: 'https://www.alliancemarcas.com.br/', img: 'img/cases/alliance.jpg' },
 ];
 
 export const outros = [

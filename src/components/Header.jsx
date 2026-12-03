@@ -14,9 +14,9 @@ export default function Header() {
   return (
     <header className={'hd' + (solido || aberto ? ' solido' : '')}>
       <div className="wrap hd-in">
-        <a href="#inicio" className="logo" onClick={fechar} aria-label="Alexandre Lopes, início">
+        <a href="#inicio" className="logo" onClick={fechar} aria-label="Harris Alexandre, início">
           <Marca />
-          <span><b>Alexandre Lopes</b><small>Tecnologia · Design · Comunicação</small></span>
+          <span><b>Harris Alexandre</b><small>Tecnologia e Estratégia Digital</small></span>
         </a>
         <nav id="menu" className={'menu' + (aberto ? ' on' : '')} aria-label="Principal">
           {nav.map(([t, h]) => <a key={t} href={h} onClick={fechar}>{t}</a>)}

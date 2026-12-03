@@ -5,13 +5,13 @@ import { competencias } from '../data.js';
 export default function Hero() {
   return (
     <section id="inicio" className="hero">
-      <img className="hero-foto" src="img/alexandre.jpg" alt="Alexandre Lopes apresentando soluções em software em frente a um quadro" width="1100" height="1100" fetchpriority="high" />
-      <div className="hero-fade" />
+      <img className="hero-foto" src="img/alexandre.jpg" alt="Harris Alexandre apresentando soluções em software em frente a um quadro" width="1100" height="1100" fetchpriority="high" />
+      
       <div className="wrap hero-in">
         <div className="hero-txt">
-          <p className="kicker ouro-t">Alexandre Lopes</p>
-          <h1>Tecnologia, Design e Estratégia Digital <span className="ouro-t">para projetos reais.</span></h1>
-          <p className="lead">Engenheiro de software, designer e estrategista digital. Desenvolvo produtos, marcas e presenças digitais que geram resultado.</p>
+          <p className="kicker ouro-t">Harris Alexandre Medeiros Lopes</p>
+          <h1>Tecnologia, Design e <span className="ouro-t">Estratégia Digital</span></h1>
+          <p className="lead">Engenheiro de Software, Designer e Estrategista de Social Media. Crio produtos completos: da ideia ao código, da identidade visual à presença digital.</p>
           <div className="acoes">
             <a className="btn terra" href="#cases"><Icon n="send" size={18} />Conheça meu portfólio</a>
             <a className="btn contorno" href="#cases"><Icon n="play" size={16} />Ver cases de sucesso</a>

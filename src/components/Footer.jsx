@@ -9,7 +9,7 @@ export default function Footer() {
       <div className="wrap ft-in">
         <div className="logo">
           <Marca size={44} />
-          <span><b>Alexandre Lopes</b><small>Tecnologia · Design · Comunicação</small></span>
+          <span><b>Harris Alexandre</b><small>Tecnologia e Estratégia Digital</small></span>
         </div>
         <nav aria-label="Rodapé"><h4>Navegação</h4><ul>{links.map(([t, h]) => <li key={t}><a href={h}>{t}</a></li>)}</ul></nav>
         <div><h4>Conecte-se</h4>
@@ -17,7 +17,7 @@ export default function Footer() {
           <p className="handle">@harrisalexandre</p>
         </div>
       </div>
-      <p className="wrap copy">© {new Date().getFullYear()} Alexandre Lopes. Todos os direitos reservados.</p>
+      <p className="wrap copy">© {new Date().getFullYear()} Harris Alexandre. Todos os direitos reservados.</p>
     </footer>
   );
 }
