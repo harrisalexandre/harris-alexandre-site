@@ -14,7 +14,7 @@ export default function Sobre() {
           </div>
           <div className="sobre-dir">
             <p>Sou Harris Alexandre, engenheiro de software com 16 anos de experiência em tecnologia. Comecei no suporte e na infraestrutura de TI, cresci para o desenvolvimento e hoje faço integrações corporativas com MuleSoft e Java.</p>
-            <p>Também sou CTO da Alliance Marcas, onde cuido do site, das artes e das campanhas, e professor de programação e robótica. Crio produtos próprios de ponta a ponta, como Por Perto Agenda, Karatê Santiago e Dojo Shotokan: da ideia ao produto, da identidade visual à comunicação.</p>
+            <p>A maioria dos negócios perde tempo e dinheiro no mesmo lugar: planilhas que não conversam, cliente que esquece o horário, cobrança feita no braço, redes sociais sem direção. Eu resolvo isso com uma solução inteira, pensada para o seu negócio: estratégia, marca, sistema e comunicação funcionando juntos, sem você contratar quatro fornecedores.</p>
             <ul className="infos">
               {infos.map(([i, t]) => <li key={t}><Icon n={i} size={22} /><span>{t}</span></li>)}
             </ul>
