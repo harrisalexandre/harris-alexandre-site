@@ -22,7 +22,7 @@ export default function Header() {
           {nav.map(([t, h]) => <a key={t} href={h} onClick={fechar}>{t}</a>)}
           <a className="btn ouro mobile-only" href={WA} target="_blank" rel="noopener noreferrer">Vamos Conversar</a>
         </nav>
-        <a className="btn ouro desk-only" href={WA} target="_blank" rel="noopener noreferrer"><Icon n="send" size={16} />Vamos Conversar</a>
+        <a className="btn ouro desk-only" href={WA} target="_blank" rel="noopener noreferrer"><Icon n="whatsapp" size={17} />Vamos conversar</a>
         <button className="burger" aria-label={aberto ? 'Fechar menu' : 'Abrir menu'} aria-expanded={aberto} aria-controls="menu" onClick={() => setAberto(!aberto)}>
           <Icon n={aberto ? 'close' : 'menu'} />
         </button>
