@@ -3,11 +3,11 @@ import React, { useEffect, useRef, useState } from 'react';
 const WA = 'https://wa.me/55991623923';
 
 const camadas = [
-  { nome: 'Design', txt: 'Identidade, interface e telas que parecem do produto, não de um template.', cor: '#ff7ab8' },
-  { nome: 'Mídia', txt: 'Reels, posts e stories com voz, roteiro e agenda de publicação.', cor: '#ffb84d' },
-  { nome: 'Desenvolvimento', txt: 'Web e app, do banco de dados à tela, com deploy automático.', cor: '#5b6cff' },
-  { nome: 'Integração', txt: 'WhatsApp, pagamentos, e-mail e APIs conversando entre si.', cor: '#3ddc97' },
-  { nome: 'SaaS', txt: 'Login, cobrança, painel e suporte para vender como assinatura.', cor: '#e8e4d8' },
+  { nome: 'Design', txt: 'Identidade, interface e telas que parecem do produto, não de um template.', cor: '#E88C4A' },
+  { nome: 'Mídia', txt: 'Reels, posts e stories com voz, roteiro e agenda de publicação.', cor: '#E88C4A' },
+  { nome: 'Desenvolvimento', txt: 'Web e app, do banco de dados à tela, com deploy automático.', cor: '#E88C4A' },
+  { nome: 'Integração', txt: 'WhatsApp, pagamentos, e-mail e APIs conversando entre si.', cor: '#E88C4A' },
+  { nome: 'SaaS', txt: 'Login, cobrança, painel e suporte para vender como assinatura.', cor: '#E88C4A' },
 ];
 
 const cases = [
@@ -118,8 +118,8 @@ export default function App() {
       <main id="topo">
         <section className="hero">
           <div className="hero-txt">
-            <p className="intro">Harris Alexandre, engenheiro de software</p>
-            <h1>Produto completo, de uma pessoa só.</h1>
+            <p className="intro"><b>Harris Alexandre</b><i>•</i>Engenheiro de Software</p>
+            <h1>Produto completo,<br /><span className="grad">de uma pessoa só.</span></h1>
             <p className="lead">
               Eu desenho, programo, integro e publico. Do primeiro rascunho ao sistema rodando e vendendo, sem passar o projeto de mão em mão.
             </p>
