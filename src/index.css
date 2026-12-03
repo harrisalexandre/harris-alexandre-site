@@ -306,3 +306,10 @@ h1,h2,h3,h4{font-weight:800;line-height:1.1;letter-spacing:-.025em;text-wrap:bal
 /* botão do cabeçalho */
 .hd .btn.ouro{background:var(--ouro);color:var(--v1);border-color:transparent;border-radius:999px;padding:10px 20px;font-size:14.5px;font-weight:700;box-shadow:none}
 .hd .btn.ouro:hover{background:#e6c08d;transform:none}
+
+/* sobre: menos espaço vazio */
+#sobre{padding-bottom:28px}
+.sobre-2{margin-top:32px}
+.sobre-2>div:last-child{align-self:start}
+.sobre-2>div:last-child{align-self:stretch}
+.forma li{padding:7px 0}
