@@ -35,16 +35,6 @@ export default function Sobre() {
               ))}
             </ul>
           </div>
-          <div>
-            <i className="barra verde" />
-            <h3>Ferramentas do dia a dia</h3>
-            <p className="sub">Tecnologias e áreas que utilizo para construir soluções completas.</p>
-            <ul className="stack">
-              {stack.map(([t, m]) => (
-                <li key={t}>{m.img ? <img src={`img/tech/${m.img}.svg`} alt="" width="22" height="22" /> : <Icon n={m.ic} size={22} />}{t}</li>
-              ))}
-            </ul>
-          </div>
         </Reveal>
       </div>
     </section>
