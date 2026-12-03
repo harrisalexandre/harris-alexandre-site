@@ -1,7 +1,7 @@
 import React from 'react';
 import Icon from './Icon.jsx';
 import Reveal from './Reveal.jsx';
-import { infos, trajetoria, formacao, certEmpresas, stack } from '../data.js';
+import { infos, formacao, certEmpresas, stack } from '../data.js';
 
 export default function Sobre() {
   return (
@@ -24,17 +24,6 @@ export default function Sobre() {
         
 
         <Reveal className="sobre-2">
-          <div>
-            <h3>Trajetória</h3>
-            <ol className="tempo">
-              {trajetoria.map((t) => (
-                <li key={t.onde}>
-                  <time>{t.ano}</time>
-                  <div><b>{t.papel}</b><small>{t.onde}</small><p>{t.txt}</p></div>
-                </li>
-              ))}
-            </ol>
-          </div>
           <div>
             <h3>Formação e certificações</h3>
             <ul className="forma">
