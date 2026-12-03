@@ -1,7 +1,7 @@
 import React from 'react';
 import Icon from './Icon.jsx';
 import Reveal from './Reveal.jsx';
-import { cases, outros } from '../data.js';
+import { cases, outros, destaque as d } from '../data.js';
 
 // Quando não há print real, mostra uma moldura neutra de tela. Troque preenchendo "img" em data.js.
 // Painel com valores fictícios, só para ilustrar o sistema (não são dados reais).
@@ -60,6 +60,23 @@ export default function Cases() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal as="article" className="dojo">
+          <div className="dojo-txt">
+            <header>
+              <span className="dojo-logo" aria-hidden="true">空</span>
+              <div><h3>{d.titulo}</h3><p className="cat">{d.cat}</p></div>
+            </header>
+            <p>{d.txt}</p>
+            <ul className="tags">{d.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+            <a className="dojo-link" href={d.href} target="_blank" rel="noopener noreferrer">{d.hrefTxt}<Icon n="ext" size={16} /></a>
+          </div>
+          <div className="dojo-vis">
+            <img className="d-desk" src={d.desktop} alt="Tela do jogo Dojo Shotokan no computador, com o dojo em arte voxel e a loja de melhorias" loading="lazy" />
+            <img className="d-m1" src={d.m1} alt="Tela do jogo no celular, lista de golpes" loading="lazy" />
+            <img className="d-m2" src={d.m2} alt="Tela do jogo no celular, luta ao vivo" loading="lazy" />
+          </div>
+        </Reveal>
 
         <Reveal className="outros">
           <p>Outros projetos que também fazem parte da minha jornada:</p>

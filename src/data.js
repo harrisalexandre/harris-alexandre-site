@@ -32,7 +32,6 @@ export const cases = [
 ];
 
 export const outros = [
-  ['gamepad', 'Shotokan Idle', 'Jogo idle de karatê (Shotokan)', 'https://www.instagram.com/dojoshotokanidle/'],
   ['database', 'Preço Fácil BR', 'SaaS de precificação e gestão de preços'],
   ['heart', 'Por Perto Institucional', 'Solução para pessoas 60+ (saúde e rotina)'],
   ['code', 'Consulta Pro', 'SaaS multi-tenant para clínicas'],
@@ -51,3 +50,11 @@ export const redes = [
   ['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/harris-alexandre/'],
   ['github', 'GitHub', 'https://github.com/harrisalexandre'],
 ];
+
+export const destaque = {
+  id: 'dojo', n: '04', titulo: 'Dojo Shotokan', cat: 'Jogo Mobile | Produto Digital',
+  txt: 'Jogo idle de karatê em arte voxel e pixel: monte e evolua seu dojo, treine alunos e lute online até a faixa preta.',
+  tags: ['Jogo Mobile', 'Arte Voxel', 'Produto Digital', 'Comunicação'],
+  href: 'https://www.instagram.com/dojoshotokanidle/', hrefTxt: '@dojoshotokanidle',
+  desktop: 'img/cases/dojo-desktop.jpg', m1: 'img/cases/dojo-mobile1.jpg', m2: 'img/cases/dojo-mobile2.jpg',
+};
