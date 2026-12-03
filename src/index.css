@@ -35,7 +35,7 @@ h1,h2,h3,h4{font-weight:800;line-height:1.1;letter-spacing:-.025em;text-wrap:bal
 .hero{position:relative;background:var(--v1);color:#fff;overflow:hidden;padding:calc(var(--h) + 48px) 0 120px;min-height:640px}
 .hero-fig{position:absolute;top:0;right:0;height:100%;width:62%}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
-.hero-foto{position:absolute;right:3%;bottom:0;height:88%;width:auto;max-width:none}
+.hero-foto{position:absolute;right:14%;bottom:0;height:88%;width:auto;max-width:none}
 .hero-in{position:relative;z-index:2}
 .hero-txt{max-width:540px;animation:sobe .9s both cubic-bezier(.2,.7,.2,1)}
 .hero h1{font-size:clamp(36px,5vw,58px);margin-bottom:22px}
