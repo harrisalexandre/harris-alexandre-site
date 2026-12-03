@@ -5,7 +5,10 @@ import { competencias } from '../data.js';
 export default function Hero() {
   return (
     <section id="inicio" className="hero">
-      <img className="hero-foto" src="img/alexandre.jpg" alt="Harris Alexandre apresentando soluções em software em frente a um quadro" width="1100" height="1100" fetchpriority="high" />
+      <div className="hero-fig">
+        <img className="hero-bg" src="img/hero-bg.jpg" alt="" width="1100" height="1100" />
+        <img className="hero-foto" src="img/harris.png" alt="Harris Alexandre apresentando soluções em software" width="1002" height="1029" fetchpriority="high" />
+      </div>
       
       <div className="wrap hero-in">
         <div className="hero-txt">

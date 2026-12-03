@@ -33,7 +33,9 @@ h1,h2,h3,h4{font-weight:800;line-height:1.1;letter-spacing:-.025em;text-wrap:bal
 
 /* hero */
 .hero{position:relative;background:var(--v1);color:#fff;overflow:hidden;padding:calc(var(--h) + 48px) 0 120px;min-height:640px}
-.hero-foto{position:absolute;top:0;right:0;height:100%;width:54%;object-fit:cover;object-position:50% 30%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%);mask-image:linear-gradient(90deg,transparent 0,#000 12%)}
+.hero-fig{position:absolute;top:0;right:0;height:100%;width:62%}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.hero-foto{position:absolute;right:3%;bottom:0;height:88%;width:auto;max-width:none}
 .hero-in{position:relative;z-index:2}
 .hero-txt{max-width:540px;animation:sobe .9s both cubic-bezier(.2,.7,.2,1)}
 .hero h1{font-size:clamp(36px,5vw,58px);margin-bottom:22px}
@@ -177,7 +179,7 @@ h1,h2,h3,h4{font-weight:800;line-height:1.1;letter-spacing:-.025em;text-wrap:bal
 @media (max-width:820px){
   .hero{display:flex;flex-direction:column;padding-bottom:0}
   .hero-in{order:1}
-  .hero-foto{position:relative;order:2;width:100%;height:auto;margin-top:24px;object-position:center;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%),linear-gradient(180deg,transparent 0,#000 14%);mask-image:linear-gradient(90deg,transparent 0,#000 10%),linear-gradient(180deg,transparent 0,#000 14%);-webkit-mask-composite:source-in;mask-composite:intersect;opacity:1}
+  .hero-fig{position:relative;order:2;width:100%;height:auto;aspect-ratio:1;margin-top:24px}.hero-bg{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%),linear-gradient(180deg,transparent 0,#000 14%);mask-image:linear-gradient(90deg,transparent 0,#000 16%),linear-gradient(180deg,transparent 0,#000 14%);-webkit-mask-composite:source-in;mask-composite:intersect}.hero-foto{right:2%;height:88%}
   .onda{height:40px}
 }
 @media (max-width:480px){.logo small{display:none}.logo b{font-size:17px;white-space:nowrap}}
