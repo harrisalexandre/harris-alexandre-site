@@ -1,6 +1,6 @@
 # Protótipos de clientes
 
-Cada pasta `cliente-<id>/` é um site independente (HTML estático) servido em `/prototipos/cliente-<id>/`.
+Cada pasta `<id>/` é um site independente (HTML estático) servido em `/a/<id>/`.
 Ficam fora do Google (`noindex` e `robots.txt`) e fora do menu do site principal.
 
 Criar um novo:
