@@ -13,8 +13,9 @@ export default function Sobre() {
             <h2>Engenharia, design e estratégia digital no mesmo projeto.</h2>
           </div>
           <div className="sobre-dir">
-            <p>Sou Harris Alexandre, engenheiro de software com 16 anos de experiência em tecnologia. Comecei no suporte e na infraestrutura de TI, cresci para o desenvolvimento e hoje faço integrações corporativas com MuleSoft e Java.</p>
-            <p>A maioria dos negócios perde tempo e dinheiro no mesmo lugar: planilhas que não conversam, cliente que esquece o horário, cobrança feita no braço, redes sociais sem direção. Eu resolvo isso com uma solução inteira, pensada para o seu negócio: estratégia, marca, sistema e comunicação funcionando juntos, sem você contratar quatro fornecedores.</p>
+            <p>Sou Harris Alexandre, engenheiro de software com 16 anos de experiência em tecnologia. Comecei no suporte e na infraestrutura de TI, cresci para o desenvolvimento e hoje faço integrações corporativas.</p>
+            <p>Muitos negócios ainda perdem tempo com processos manuais, sistemas desconectados e comunicação sem estratégia.</p>
+            <p>Eu conecto tudo isso em uma solução pensada para o seu negócio: tecnologia, automação, marca e comunicação trabalhando juntas para simplificar sua rotina e impulsionar seus resultados.</p>
             <ul className="infos">
               {infos.map(([i, t]) => <li key={t}><Icon n={i} size={22} /><span>{t}</span></li>)}
             </ul>
