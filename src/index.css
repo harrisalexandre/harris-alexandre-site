@@ -313,3 +313,4 @@ h1,h2,h3,h4{font-weight:800;line-height:1.1;letter-spacing:-.025em;text-wrap:bal
 .sobre-2>div:last-child{align-self:start}
 .sobre-2>div:last-child{align-self:stretch}
 .forma li{padding:7px 0}
+.eco-slide img[data-cover]{object-fit:cover;object-position:top center;background:none}
