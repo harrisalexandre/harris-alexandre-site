@@ -24,7 +24,7 @@ export default function Footer() {
         </div>
         <div><h4>Conecte-se</h4>
           <ul className="redes">{redes.map(([i, t, h]) => <li key={t}><a href={h} target="_blank" rel="noopener noreferrer" aria-label={t}><Icon n={i} size={22} /></a></li>)}</ul>
-          <p className="handle">@harrisalexandre</p>
+          <p className="handle">@_harrisalexandre</p>
         </div>
       </div>
       <p className="wrap copy">© {new Date().getFullYear()} Harris Alexandre. Todos os direitos reservados.</p>
