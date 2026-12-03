@@ -34,8 +34,6 @@ export const cases = [
     slides: [
       { img: 'img/cases/porperto-site.jpg', t: 'Site de vendas', d: 'A página que apresenta a agenda, os planos e leva o profissional a começar.' },
       { img: 'img/cases/pp-perfil.jpg', t: 'Perfil no Instagram', d: 'Identidade, bio e destaques que explicam o produto em segundos.' },
-      { img: 'img/cases/pp-arte1.jpg', t: 'Criação de artes', d: 'Posts no padrão da marca, escritos para a dor de cada profissão.' },
-      { img: 'img/cases/pp-arte3.jpg', t: 'Uma ideia por peça', d: 'Identificação, demonstração e conversão: cada post cumpre um papel.' },
       { img: 'img/cases/porperto-agenda.jpg', t: 'Estratégia de conteúdo', d: 'Calendário de campanha planejado dia a dia, com posts, reels e stories.' },
     ],
   },
@@ -46,6 +44,9 @@ export const cases = [
     href: 'https://www.karatesantiago.com.br/', hrefTxt: 'karatesantiago.com.br',
     slides: [
       { img: 'img/cases/karate-site.jpg', t: 'Site da academia', d: 'Apresenta o dojo, as turmas e leva o aluno para a aula experimental.' },
+      { img: 'img/cases/karate-2.jpg', t: 'Cultura e história', d: 'O ensino tradicional do Shotokan contado em uma página forte, com a cara do dojo.' },
+      { img: 'img/cases/karate-3.jpg', t: 'Sensei e números', d: 'Quem conduz o caminho e os números que dão credibilidade logo de cara.' },
+      { img: 'img/cases/karate-4.jpg', t: 'Turmas e horários', d: 'Crianças e adultos com horário claro e chamada direta para a aula experimental.' },
       { node: 'painel', t: 'Painel de gestão', d: 'Alunos, turmas, mensalidades e relatórios em um só lugar. Valores de exemplo.' },
     ],
   },
