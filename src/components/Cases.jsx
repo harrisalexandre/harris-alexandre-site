@@ -90,7 +90,9 @@ export default function Cases() {
                 </header>
                 <p>{c.txt}</p>
                 <ul className="chain" aria-label="O que foi entregue neste projeto">
-                  {c.chain.map((t) => <li key={t}>{t}</li>)}
+                  {c.chain.map((t, i) => (
+                    <React.Fragment key={t}>{c.id === 'karate' && i === 4 && <li className="br" aria-hidden="true" />}<li>{t}</li></React.Fragment>
+                  ))}
                 </ul>
                 <a className="dojo-link" href={c.href} target="_blank" rel="noopener noreferrer">{c.hrefTxt}<Icon n="ext" size={16} /></a>
               </div>
