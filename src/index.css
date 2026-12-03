@@ -329,3 +329,5 @@ h1,h2,h3,h4{font-weight:800;line-height:1.1;letter-spacing:-.025em;text-wrap:bal
 .eco-slide:has(img[data-t]){aspect-ratio:auto;width:auto;height:90%;margin-top:-28.1%}
 .eco-slide img[data-t]{width:auto;height:100%;max-width:none}
 .eco-nav ul button{color:inherit}
+.sec .btn.ouro{background:var(--v1);color:var(--ouro);border-color:transparent;border-radius:999px;padding:12px 24px;font-weight:700}
+.sec .btn.ouro:hover{background:var(--v2);transform:none}

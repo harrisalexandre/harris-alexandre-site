@@ -12,7 +12,7 @@ export default function Contato() {
           <p>Precisa de um sistema, um design de marca ou uma estratégia digital para o seu negócio? Vamos conversar!</p>
         </div>
         <div className="acoes">
-          <a className="btn terra" href={WA} target="_blank" rel="noopener noreferrer"><Icon n="whatsapp" size={20} />Falar no WhatsApp</a>
+          <a className="btn ouro" href={WA} target="_blank" rel="noopener noreferrer"><Icon n="whatsapp" size={20} />Falar no WhatsApp</a>
           <a className="btn contorno-claro" href={MAIL}><Icon n="mail" size={20} />Enviar um e-mail</a>
         </div>
       </Reveal>
