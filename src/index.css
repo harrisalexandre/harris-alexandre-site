@@ -225,6 +225,7 @@ h1,h2,h3,h4{font-weight:800;line-height:1.1;letter-spacing:-.025em;text-wrap:bal
 .eco-nav>button{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:.8}
 .eco-nav>button:hover{opacity:1}
 .inv-arrow{transform:scaleX(-1)}
+@media (min-width:981px){.dojo.inv{grid-template-columns:1.3fr .8fr}}
 @media (max-width:980px){.dojo,.dojo.inv{grid-template-columns:1fr}.dojo.inv .dojo-txt{order:0}.eco-slide{transition-duration:.5s}}
 @media (max-width:520px){.eco-cap{flex-direction:column;align-items:flex-start}.eco-slide{--x:0}}
 @media (prefers-reduced-motion:reduce){.eco-slide{transition:none!important}}
@@ -318,3 +319,13 @@ h1,h2,h3,h4{font-weight:800;line-height:1.1;letter-spacing:-.025em;text-wrap:bal
 .chain li.br::before{display:none}
 .chain li.br+li{margin-left:0}
 .chain li.br+li::before{display:none}
+
+/* carrossel: quadro proporcional à largura do palco, sem cortes */
+.eco-stage{height:auto;aspect-ratio:16/10}
+.eco-slide{top:50%;bottom:auto;height:auto;width:84%;aspect-ratio:2/1;margin-top:-21%}
+.eco-slide img{object-fit:contain;object-position:center;background:#161616}
+.eco-slide img[data-t]{object-fit:contain}
+.eco-slide img[data-cover]{object-fit:cover;object-position:top center}
+.eco-slide:has(img[data-t]){aspect-ratio:auto;width:auto;height:90%;margin-top:-28.1%}
+.eco-slide img[data-t]{width:auto;height:100%;max-width:none}
+.eco-nav ul button{color:inherit}
