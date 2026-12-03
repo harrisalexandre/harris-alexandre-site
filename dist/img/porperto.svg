@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Por Perto Agenda</title>
+  <desc id="desc">Ícone de calendário verde com marcador de localização e símbolo de confirmação.</desc>
+  <defs>
+    <linearGradient id="pin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a8d83f"/>
+      <stop offset="1" stop-color="#70ad20"/>
+    </linearGradient>
+    <linearGradient id="shadow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5e941c"/>
+      <stop offset="1" stop-color="#234c2b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Calendário -->
+  <g fill="none" stroke="#153f2a" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M56 67h144a19 19 0 0 1 19 19v105a19 19 0 0 1-19 19H56a19 19 0 0 1-19-19V86a19 19 0 0 1 19-19Z"
+          stroke-width="13"/>
+    <path d="M83 28v43M173 28v43" stroke-width="15"/>
+    <path d="M43 105h170" stroke="#8fbd3c" stroke-width="8" opacity=".75"/>
+  </g>
+
+  <!-- Marcador de localização / confirmação -->
+  <path d="M174 102c-34 0-61 26-61 59 0 24 16 44 31 63l30 38 30-38c16-20 31-39 31-63 0-33-27-59-61-59Z"
+        fill="url(#pin)"/>
+  <path d="M174 102c34 0 61 26 61 59 0 24-15 43-31 63l-30 38"
+        fill="none" stroke="url(#shadow)" stroke-width="5" opacity=".5"/>
+  <circle cx="174" cy="160" r="31" fill="#f7f8ed" opacity=".96"/>
+  <path d="m158 160 11 12 23-27" fill="none" stroke="#a0ca3d" stroke-width="10"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
