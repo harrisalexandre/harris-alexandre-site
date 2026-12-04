@@ -46,6 +46,17 @@ const BLOBS = {
   '8f4c892f342df4ef7430dcb02f1ca202': 'logo_offbox.png', 'b632934ae83f523dd653e64dbc43238a': 'logo_rarus.png',
   '91c792d3670e3870caf86879c0463b95': 'logo_reideespada.png', '764ed2bb674b782547971b6d589b881c': 'logo_soares.png',
   'bf56bcbd7aee3aa6ccf41cb8c3e07ecc': 'logo_stylo.png',
+  'b2d7c342670c628d61d6d1838f4749d9': 'map_stylo.jpg',
+  'cb6a6cee28991ff3fc2033990ca8473e': 'map_depra.jpg',
+  'b62c55a6dc63ede88d0c391e789ea80c': 'map_maggios.jpg',
+  '032f596e049af0d7034fcdf3c44a7d7d': 'map_aqn.jpg',
+  'da1d858dc558d4c804a98ce89db7d168': 'map_andress.jpg',
+  'd6060296837a9da31b3d835f1866e5a5': 'map_maragato.jpg',
+  'ab51790adf239d82f4b061ef93aba933': 'map_reideespada.jpg',
+  '5531f1c8446f2901629522c66d4b9140': 'map_soares.jpg',
+  'd13f56c75ca91dcb95f790aef4223485': 'map_holy.jpg',
+  'ced40f5a678de584e44fa0d0aae3517f': 'map_rarus.jpg',
+  'a44bf83b6339fda170c4c16f38aee555': 'map_offbox.jpg',
 };
 
 const html = readFileSync(MODELO, 'utf8');
@@ -110,7 +121,7 @@ for (const [id, pasta] of Object.entries(LOJAS)) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#000000">
-<title>${esc(vals.nomeCompleto)} · Santa Maria</title>
+<title>${esc(vals.nomeCompleto)} · ${/Santiago/.test(vals.cidadeLinha + vals.end2) ? 'Santiago' : 'Santa Maria'}</title>
 ${helmet.trim()}
 <style>html{background:${bg};overscroll-behavior-x:none}body{overflow-x:hidden;overscroll-behavior-x:none;background:${bg};width:100%}</style>
 </head>

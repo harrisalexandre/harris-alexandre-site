@@ -57,6 +57,8 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .fin{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:56px!important}
 .finb{font-size:20px!important;padding:22px 42px!important}
 .stat{font-size:clamp(48px,4.6vw,68px)!important}
+.fgrid{grid-template-columns:1.3fr 1.2fr 1fr!important;column-gap:64px!important;align-items:start}
+.fdiv{display:none!important}
 .loc{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:20px!important;align-items:stretch!important}
 .loc>div{flex:none!important;min-width:0}
 .hrs{flex:1 1 auto}
@@ -121,6 +123,8 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .fin{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:56px!important}
 .finb{font-size:20px!important;padding:22px 42px!important}
 .stat{font-size:clamp(48px,4.6vw,68px)!important}
+.fgrid{grid-template-columns:1.3fr 1.2fr 1fr!important;column-gap:64px!important;align-items:start}
+.fdiv{display:none!important}
 .loc{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:20px!important;align-items:stretch!important}
 .loc>div{flex:none!important;min-width:0}
 .hrs{flex:1 1 auto}
@@ -142,8 +146,8 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 <img src="/a/_img/logo_aqn.png" alt="Logo AQN Barbearia" width="44" height="44" style="flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;display:block">
 <span style="display:flex;flex-direction:column;line-height:1.1;min-width:0"><b style="font-family:var(--fh);font-weight:800;font-size:17px">AQN</b><span style="font-size:11px;opacity:.75;letter-spacing:.04em">Barbearia</span></span>
 </a>
-<nav class="hm" style="display:flex;gap:26px;font-size:15px;font-weight:500"><a href="#servicos">Serviços</a><a href="#como">Como agendar</a><a href="#avaliacoes">Avaliações</a><a href="#local">Onde estamos</a></nav>
-<span class="dk" style="margin-left:auto;font-size:15px;opacity:.85;white-space:nowrap">(55) 98436-8845</span><a class="cta" href="https://wa.me/5555984368845?text=Oi!%20Vi%20o%20site%20da%20AQN%20Barbearia%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" style="flex:none;background:#25D366;color:#052E12;padding:11px 20px;border-radius:849px;font-weight:700;font-size:15px">Agendar</a>
+<nav class="hm" style="display:flex;flex:1 1 auto;justify-content:center;gap:26px;font-size:15px;font-weight:500"><a href="#servicos">Serviços</a><a href="#como">Como agendar</a><a href="#avaliacoes">Avaliações</a><a href="#local">Onde estamos</a></nav>
+<span class="dk" style="font-size:15px;opacity:.85;white-space:nowrap">(55) 98436-8845</span><a class="cta" href="https://wa.me/5555984368845?text=Oi!%20Vi%20o%20site%20da%20AQN%20Barbearia%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" style="flex:none;background:#25D366;color:#052E12;padding:11px 20px;border-radius:849px;font-weight:700;font-size:15px">Agendar</a>
 </div>
 </header>
 
@@ -249,7 +253,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 <div class="sec sp" style="max-width:1160px;margin:0 auto;padding:56px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:26px">
 <div style="display:flex;flex-direction:column;gap:8px">
 <h2 class="t2" style="margin:0;font-family:var(--fh);font-weight:800;font-size:clamp(28px,6vw,44px);line-height:1.08;letter-spacing:-.025em">Preço justo, tabela na mão.</h2>
-<p style="margin:0;color:var(--mut);font-size:15px">Tabela publicada no Instagram da AQN em setembro de 2026. [Confirmar se segue atual.]</p>
+<p style="margin:0;color:var(--mut);font-size:15px">Tabela publicada no Instagram da AQN em setembro de 2026.</p>
 </div>
 <div class="svc" style="display:flex;flex-direction:column;gap:12px">
 <div class="svg" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;min-width:0">
@@ -350,23 +354,17 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 <span style="display:flex;gap:3px"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15,9 22,9.5 16.5,14.5 18.2,22 12,18 5.8,22 7.5,14.5 2,9.5 9,9" fill="#F2B327"/></svg><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15,9 22,9.5 16.5,14.5 18.2,22 12,18 5.8,22 7.5,14.5 2,9.5 9,9" fill="#F2B327"/></svg><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15,9 22,9.5 16.5,14.5 18.2,22 12,18 5.8,22 7.5,14.5 2,9.5 9,9" fill="#F2B327"/></svg><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15,9 22,9.5 16.5,14.5 18.2,22 12,18 5.8,22 7.5,14.5 2,9.5 9,9" fill="#F2B327"/></svg><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15,9 22,9.5 16.5,14.5 18.2,22 12,18 5.8,22 7.5,14.5 2,9.5 9,9" fill="#F2B327"/></svg></span>
 <h2 class="t2" style="margin:0;font-family:var(--fh);font-weight:800;font-size:clamp(28px,6vw,44px);line-height:1.08;letter-spacing:-.025em">5,0 em 203 avaliações no Booksy.</h2>
 </div>
-<div class="rev" style="display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;min-width:0">
-
-<div class="lift" style="flex:0 0 min(82%,340px);scroll-snap-align:start;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box">
-<p style="margin:0;font-size:16px;line-height:1.55;color:var(--mut)">[Depoimento real do Google, com o ok do cliente]</p>
-<b style="font-size:14px">[Nome do cliente]</b>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+<div class="lift" style="background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:12px;justify-content:center">
+<b style="font-family:var(--fh);font-weight:800;font-size:clamp(64px,10vw,96px);line-height:1;color:var(--acc)">5,0</b>
+<span style="display:flex;gap:3px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15,9 22,9.5 16.5,14.5 18.2,22 12,18 5.8,22 7.5,14.5 2,9.5 9,9" fill="#F2B327"/></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15,9 22,9.5 16.5,14.5 18.2,22 12,18 5.8,22 7.5,14.5 2,9.5 9,9" fill="#F2B327"/></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15,9 22,9.5 16.5,14.5 18.2,22 12,18 5.8,22 7.5,14.5 2,9.5 9,9" fill="#F2B327"/></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15,9 22,9.5 16.5,14.5 18.2,22 12,18 5.8,22 7.5,14.5 2,9.5 9,9" fill="#F2B327"/></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15,9 22,9.5 16.5,14.5 18.2,22 12,18 5.8,22 7.5,14.5 2,9.5 9,9" fill="#F2B327"/></svg></span>
+<span style="font-size:17px;color:var(--mut)">80 avaliações de clientes no Google</span>
 </div>
-
-<div class="lift" style="flex:0 0 min(82%,340px);scroll-snap-align:start;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box">
-<p style="margin:0;font-size:16px;line-height:1.55;color:var(--mut)">[Depoimento real do Google, com o ok do cliente]</p>
-<b style="font-size:14px">[Nome do cliente]</b>
+<div class="lift" style="background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:16px;justify-content:center">
+<b style="font-family:var(--fh);font-weight:800;font-size:26px;line-height:1.15">Veja o que os clientes dizem.</b>
+<span style="color:var(--mut);font-size:16px;line-height:1.5">Leia as avaliações reais no Google, com comentários e fotos de quem já foi.</span>
+<a class="btn2" href="https://www.google.com/maps/search/?api=1&amp;query=AQN%20Barbearia%20Av.%20Dois%20de%20Novembro%2C%201395%20Santa%20Maria%20RS" target="_blank" rel="noopener" style="align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:849px;padding:14px 24px;font-weight:700;font-size:16px">Ver avaliações no Google</a>
 </div>
-
-<div class="lift" style="flex:0 0 min(82%,340px);scroll-snap-align:start;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box">
-<p style="margin:0;font-size:16px;line-height:1.55;color:var(--mut)">[Depoimento real do Google, com o ok do cliente]</p>
-<b style="font-size:14px">[Nome do cliente]</b>
-</div>
-
 </div>
 </div>
 </section>
@@ -382,7 +380,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 
 <details style="background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);padding:0 20px">
 <summary style="padding:18px 0;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:12px">Preciso agendar?<span aria-hidden="true" style="color:var(--mut)">+</span></summary>
-<p style="margin:0 0 18px;color:var(--mut);font-size:16px;line-height:1.55">Você pode agendar pelo WhatsApp ((55) 98436-8845) ou pelo link da barbearia. [confirmar se também atende sem hora marcada]</p>
+<p style="margin:0 0 18px;color:var(--mut);font-size:16px;line-height:1.55">Você pode agendar pelo WhatsApp ((55) 98436-8845) ou pelo link da barbearia.</p>
 </details>
 
 <details style="background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);padding:0 20px">
@@ -392,12 +390,12 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 
 <details style="background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);padding:0 20px">
 <summary style="padding:18px 0;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:12px">Quais as formas de pagamento?<span aria-hidden="true" style="color:var(--mut)">+</span></summary>
-<p style="margin:0 0 18px;color:var(--mut);font-size:16px;line-height:1.55">[confirmar com o cliente]</p>
+<p style="margin:0 0 18px;color:var(--mut);font-size:16px;line-height:1.55">Consulte pelo WhatsApp.</p>
 </details>
 
 <details style="background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);padding:0 20px">
 <summary style="padding:18px 0;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:12px">Qual o horário de atendimento?<span aria-hidden="true" style="color:var(--mut)">+</span></summary>
-<p style="margin:0 0 18px;color:var(--mut);font-size:16px;line-height:1.55">Todos os dias: 10h às 22h (Booksy) · Domingo: [confirmar]</p>
+<p style="margin:0 0 18px;color:var(--mut);font-size:16px;line-height:1.55">Todos os dias: 10h às 22h (Booksy) · Domingo: Consulte pelo WhatsApp</p>
 </details>
 
 </div>
@@ -409,15 +407,15 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 <div style="flex:1 1 340px;min-width:0;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:18px">
 <b class="t3" style="font-family:var(--fh);font-weight:800;font-size:26px">Horários</b>
 <div class="hrs" style="display:flex;flex-direction:column">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding:13px 0;border-top:1px solid var(--line);font-size:16px"><b>Todos os dias</b><span style="color:var(--mut);font-variant-numeric:tabular-nums">10h às 22h (Booksy)</span></div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding:13px 0;border-top:1px solid var(--line);font-size:16px"><b>Domingo</b><span style="color:var(--mut);font-variant-numeric:tabular-nums">[confirmar]</span></div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding:13px 0;border-top:1px solid var(--line);font-size:16px"><b>Todos os dias</b><span style="color:var(--mut);font-variant-numeric:tabular-nums">10h às 22h (Booksy)</span></div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding:13px 0;border-top:1px solid var(--line);font-size:16px"><b>Domingo</b><span style="color:var(--mut);font-variant-numeric:tabular-nums">Consulte pelo WhatsApp</span></div>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:8px"><span style="border:var(--bw) solid var(--line);border-radius:849px;padding:6px 13px;font-size:14px">Agenda online</span><span style="border:var(--bw) solid var(--line);border-radius:849px;padding:6px 13px;font-size:14px">Atende até as 22h</span></div>
-<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600">Pagamento</span><div style="display:flex;flex-wrap:wrap;gap:8px"><span style="background:var(--acc);color:var(--accInk);border-radius:849px;padding:6px 13px;font-size:14px;font-weight:600">[confirmar]</span></div></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600">Pagamento</span><div style="display:flex;flex-wrap:wrap;gap:8px"><span style="background:var(--acc);color:var(--accInk);border-radius:849px;padding:6px 13px;font-size:14px;font-weight:600">Consulte pelo WhatsApp</span></div></div>
 </div>
 <div style="flex:1 1 340px;min-width:0;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:18px">
 <b style="font-family:var(--fh);font-weight:800;font-size:26px">Onde estamos</b>
 <div style="display:flex;flex-direction:column;gap:4px;font-size:17px;line-height:1.45"><b>Av. Dois de Novembro, 1395</b><span style="color:var(--mut)">Noal · Santa Maria · RS</span></div>
-<div role="img" aria-label="Espaço para o mapa" style="min-height:190px;flex:1 1 auto;border-radius:var(--r);background:repeating-linear-gradient(135deg,var(--ph1) 0 18px,var(--ph2) 18px 36px);border:var(--bw) solid var(--line);display:flex;align-items:flex-end;padding:12px;box-sizing:border-box"><span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--phk)">[ Mapa ]</span></div>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=AQN%20Barbearia%20Av.%20Dois%20de%20Novembro%2C%201395%20Santa%20Maria%20RS" target="_blank" rel="noopener" style="display:block;position:relative;flex:1 1 auto;min-height:190px;border-radius:var(--r);overflow:hidden;border:var(--bw) solid var(--line)"><img src="/a/_img/map_aqn.jpg" alt="Mapa da região de Av. Dois de Novembro, 1395" style="display:block;width:100%;height:100%;min-height:190px;object-fit:cover;filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.92) saturate(.6)"><span style="position:absolute;right:6px;bottom:4px;font-size:10px;color:#fff;background:rgba(0,0,0,.5);padding:1px 6px">© OpenStreetMap</span></a>
 <div style="display:flex;flex-direction:column;gap:10px">
 <a class="btn2" href="https://www.google.com/maps/search/?api=1&amp;query=AQN%20Barbearia%20Av.%20Dois%20de%20Novembro%2C%201395%20Santa%20Maria%20RS" target="_blank" rel="noopener" style="background:var(--ink);color:var(--bg);border-radius:849px;padding:15px 22px;font-weight:700;font-size:16px;text-align:center">Como chegar</a>
 <span style="font-size:14px;color:var(--mut)">WhatsApp (55) 98436-8845 · Instagram @aqn.barbearia</span>
@@ -444,13 +442,27 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 </div>
 <a class="cta finb" href="https://wa.me/5555984368845?text=Oi!%20Vi%20o%20site%20da%20AQN%20Barbearia%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" style="flex:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#052E12;border-radius:849px;padding:17px 26px;font-weight:700;font-size:17px;box-sizing:border-box;animation:ring 2.4s infinite"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>Agendar no WhatsApp</a>
 </div>
-<div class="sec ftg" style="position:relative;max-width:1160px;margin:0 auto;padding:0 20px 36px;box-sizing:border-box;display:none;grid-template-columns:1.4fr 1fr 1.2fr;gap:48px;font-size:15px">
-<div style="display:flex;flex-direction:column;gap:12px"><b style="font-family:var(--fh);font-weight:800;font-size:22px">AQN Barbearia</b><span style="opacity:.8;line-height:1.5;max-width:34ch">Barbearia na Av. Dois de Novembro, 1395, no Noal, desde 2016. Nota 5,0 em 203 avaliações no Booksy, preços claros e agenda online.</span></div>
-<div style="display:flex;flex-direction:column;gap:10px"><b style="opacity:.6;font-size:13px;letter-spacing:.14em;text-transform:uppercase">Navegação</b><a href="#servicos">Serviços</a><a href="#como">Como agendar</a><a href="#avaliacoes">Avaliações</a><a href="#local">Onde estamos</a></div>
-<div style="display:flex;flex-direction:column;gap:10px"><b style="opacity:.6;font-size:13px;letter-spacing:.14em;text-transform:uppercase">Contato</b><span>WhatsApp (55) 98436-8845</span><span>Instagram @aqn.barbearia</span><span>Av. Dois de Novembro, 1395<br>Noal · Santa Maria · RS</span></div>
-</div>
-<div class="sec" style="position:relative;max-width:1160px;margin:0 auto;padding:0 20px 28px;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font-size:13px;opacity:.8"><span>© 2026 AQN Barbearia · Av. Dois de Novembro, 1395, Noal · Santa Maria · RS</span><span>Site por Harris Alexandre</span></div>
 </section>
+
+<footer style="background:var(--hero);color:var(--heroInk);border-top:var(--bw) solid var(--line)">
+<div class="sec" style="max-width:1160px;margin:0 auto;padding:44px 20px 8px;box-sizing:border-box">
+<div class="fgrid" style="display:grid;grid-template-columns:1fr;gap:0">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:14px"><img src="/a/_img/logo_aqn.png" alt="" width="64" height="64" style="width:64px;height:64px;border-radius:50%"><b style="font-family:var(--fh);font-weight:800;font-size:24px;line-height:1.1">AQN Barbearia</b></div>
+<p style="margin:0;font-size:16px;line-height:1.55;opacity:.85;max-width:44ch">Barbearia · Noal · Santa Maria · RS. Nota 5,0 no Google, em 80 avaliações.</p>
+</div>
+<div class="fdiv" style="height:1px;background:var(--line);margin:28px 0"></div>
+<div class="fcols" style="display:grid;grid-template-columns:auto 1fr;gap:0">
+<div style="padding-right:24px;border-right:1px solid var(--line)"><b style="font-family:var(--fh);font-weight:800;font-size:20px">Navegação</b><i style="display:block;width:34px;height:2px;background:var(--acc);margin:10px 0 18px"></i><div style="display:flex;flex-direction:column;gap:12px;font-size:16px"><a href="#topo">Início</a><a href="#servicos">Serviços</a><a href="#como">Como agendar</a><a href="#avaliacoes">Avaliações</a><a href="#local">Onde estamos</a></div></div>
+<div style="padding-left:24px;min-width:0"><b style="font-family:var(--fh);font-weight:800;font-size:20px">Contato</b><i style="display:block;width:34px;height:2px;background:var(--acc);margin:10px 0 18px"></i><div style="display:flex;flex-direction:column;gap:14px;font-size:16px"><a href="https://wa.me/5555984368845?text=Oi!%20Vi%20o%20site%20da%20AQN%20Barbearia%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;color:var(--acc)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg><span style="color:var(--heroInk)">WhatsApp</span></a><a href="https://www.instagram.com/aqn.barbearia/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;color:var(--acc)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span style="color:var(--heroInk);overflow-wrap:anywhere">@aqn.barbearia</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=AQN%20Barbearia%20Av.%20Dois%20de%20Novembro%2C%201395%20Santa%20Maria%20RS" target="_blank" rel="noopener" style="display:flex;align-items:flex-start;gap:12px;color:var(--acc)"><span style="flex:none;margin-top:2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span style="color:var(--heroInk);line-height:1.4">Av. Dois de Novembro, 1395<br><span style="opacity:.7">Noal · Santa Maria · RS</span></span></a></div></div>
+</div>
+<div class="fdiv" style="height:1px;background:var(--line);margin:28px 0"></div>
+<div style="display:flex;flex-direction:column;gap:14px"><b style="font-family:var(--fh);font-weight:800;font-size:20px">Conecte-se</b>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px"><a class="btn2" href="https://www.instagram.com/aqn.barbearia/" target="_blank" rel="noopener" aria-label="Instagram" style="display:grid;place-items:center;width:46px;height:46px;border:var(--bw) solid var(--line);border-radius:var(--r);background:var(--card)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a class="btn2" href="https://wa.me/5555984368845?text=Oi!%20Vi%20o%20site%20da%20AQN%20Barbearia%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" aria-label="WhatsApp" style="display:grid;place-items:center;width:46px;height:46px;border:var(--bw) solid var(--line);border-radius:var(--r);background:var(--card)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg></a><a class="btn2" href="https://www.google.com/maps/search/?api=1&amp;query=AQN%20Barbearia%20Av.%20Dois%20de%20Novembro%2C%201395%20Santa%20Maria%20RS" target="_blank" rel="noopener" aria-label="Como chegar" style="display:grid;place-items:center;width:46px;height:46px;border:var(--bw) solid var(--line);border-radius:var(--r);background:var(--card)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a><span style="margin-left:6px;padding-left:14px;border-left:1px solid var(--line);font-size:15px;opacity:.85;overflow-wrap:anywhere">@aqn.barbearia</span></div></div>
+</div>
+</div>
+<div style="border-top:1px solid var(--line);margin-top:28px"><div class="sec" style="max-width:1160px;margin:0 auto;padding:20px 20px 30px;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px;opacity:.75;text-align:center"><span>© 2026 AQN Barbearia. Todos os direitos reservados.</span><span>Site por Harris Alexandre</span></div></div>
+</footer>
 
 <div class="bar" style="position:sticky;bottom:0;z-index:60;gap:10px;padding:10px 14px;box-sizing:border-box;background:var(--hero);color:var(--heroInk);border-top:var(--bw) solid var(--line)">
 <a class="cta" href="https://wa.me/5555984368845?text=Oi!%20Vi%20o%20site%20da%20AQN%20Barbearia%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" style="flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:8px;background:#25D366;color:#052E12;border-radius:849px;padding:15px;font-weight:700;font-size:16px">Agendar no WhatsApp</a>

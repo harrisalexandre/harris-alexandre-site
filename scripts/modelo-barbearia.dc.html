@@ -59,6 +59,8 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .fin{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:56px!important}
 .finb{font-size:20px!important;padding:22px 42px!important}
 .stat{font-size:clamp(48px,4.6vw,68px)!important}
+.fgrid{grid-template-columns:1.3fr 1.2fr 1fr!important;column-gap:64px!important;align-items:start}
+.fdiv{display:none!important}
 .loc{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:20px!important;align-items:stretch!important}
 .loc>div{flex:none!important;min-width:0}
 .hrs{flex:1 1 auto}
@@ -80,8 +82,8 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 <img src="{{logo}}" alt="Logo {{nomeCompleto}}" width="44" height="44" style="flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;display:block">
 <span style="display:flex;flex-direction:column;line-height:1.1;min-width:0"><b style="font-family:var(--fh);font-weight:800;font-size:17px">{{nome}}</b><span style="font-size:11px;opacity:.75;letter-spacing:.04em">{{sub}}</span></span>
 </a>
-<nav class="hm" style="display:flex;gap:26px;font-size:15px;font-weight:500"><a href="#servicos">Serviços</a><a href="#como">Como agendar</a><a href="#avaliacoes">Avaliações</a><a href="#local">Onde estamos</a></nav>
-<span class="dk" style="margin-left:auto;font-size:15px;opacity:.85;white-space:nowrap">{{fone}}</span><a class="cta" href="{{waHref}}" target="_blank" rel="noopener" style="flex:none;background:#25D366;color:#052E12;padding:11px 20px;border-radius:849px;font-weight:700;font-size:15px">Agendar</a>
+<nav class="hm" style="display:flex;flex:1 1 auto;justify-content:center;gap:26px;font-size:15px;font-weight:500"><a href="#servicos">Serviços</a><a href="#como">Como agendar</a><a href="#avaliacoes">Avaliações</a><a href="#local">Onde estamos</a></nav>
+<span class="dk" style="font-size:15px;opacity:.85;white-space:nowrap">{{fone}}</span><a class="cta" href="{{waHref}}" target="_blank" rel="noopener" style="flex:none;background:#25D366;color:#052E12;padding:11px 20px;border-radius:849px;font-weight:700;font-size:15px">Agendar</a>
 </div>
 </header>
 
@@ -288,13 +290,17 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 <span style="display:flex;gap:3px"><sc-for list="{{stars}}" as="st" hint-placeholder-count="5"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15,9 22,9.5 16.5,14.5 18.2,22 12,18 5.8,22 7.5,14.5 2,9.5 9,9" fill="#F2B327"/></svg></sc-for></span>
 <h2 class="t2" style="margin:0;font-family:var(--fh);font-weight:800;font-size:clamp(28px,6vw,44px);line-height:1.08;letter-spacing:-.025em">{{avalTitulo}}</h2>
 </div>
-<div class="rev" style="display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;min-width:0">
-<sc-for list="{{depoimentos}}" as="d" hint-placeholder-count="3">
-<div class="lift" style="flex:0 0 min(82%,340px);scroll-snap-align:start;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box">
-<p style="margin:0;font-size:16px;line-height:1.55;color:var(--mut)">{{d.texto}}</p>
-<b style="font-size:14px">{{d.autor}}</b>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+<div class="lift" style="background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:12px;justify-content:center">
+<b style="font-family:var(--fh);font-weight:800;font-size:clamp(64px,10vw,96px);line-height:1;color:var(--acc)">{{nota}}</b>
+<span style="display:flex;gap:3px"><sc-for list="{{stars}}" as="st" hint-placeholder-count="5"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15,9 22,9.5 16.5,14.5 18.2,22 12,18 5.8,22 7.5,14.5 2,9.5 9,9" fill="#F2B327"/></svg></sc-for></span>
+<span style="font-size:17px;color:var(--mut)">{{aval}} avaliações de clientes no Google</span>
 </div>
-</sc-for>
+<div class="lift" style="background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:16px;justify-content:center">
+<b style="font-family:var(--fh);font-weight:800;font-size:26px;line-height:1.15">Veja o que os clientes dizem.</b>
+<span style="color:var(--mut);font-size:16px;line-height:1.5">Leia as avaliações reais no Google, com comentários e fotos de quem já foi.</span>
+<a class="btn2" href="{{mapHref}}" target="_blank" rel="noopener" style="align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:849px;padding:14px 24px;font-weight:700;font-size:16px">Ver avaliações no Google</a>
+</div>
 </div>
 </div>
 </section>
@@ -330,7 +336,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 <div style="flex:1 1 340px;min-width:0;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:18px">
 <b style="font-family:var(--fh);font-weight:800;font-size:26px">Onde estamos</b>
 <div style="display:flex;flex-direction:column;gap:4px;font-size:17px;line-height:1.45"><b>{{end1}}</b><span style="color:var(--mut)">{{end2}}</span></div>
-<div role="img" aria-label="Espaço para o mapa" style="min-height:190px;flex:1 1 auto;border-radius:var(--r);background:repeating-linear-gradient(135deg,var(--ph1) 0 18px,var(--ph2) 18px 36px);border:var(--bw) solid var(--line);display:flex;align-items:flex-end;padding:12px;box-sizing:border-box"><span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--phk)">[ Mapa ]</span></div>
+<a href="{{mapHref}}" target="_blank" rel="noopener" style="display:block;position:relative;flex:1 1 auto;min-height:190px;border-radius:var(--r);overflow:hidden;border:var(--bw) solid var(--line)"><img src="{{fMapa}}" alt="Mapa da região de {{end1}}" style="display:block;width:100%;height:100%;min-height:190px;object-fit:cover;filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.92) saturate(.6)"><span style="position:absolute;right:6px;bottom:4px;font-size:10px;color:#fff;background:rgba(0,0,0,.5);padding:1px 6px">© OpenStreetMap</span></a>
 <div style="display:flex;flex-direction:column;gap:10px">
 <a class="btn2" href="{{mapHref}}" target="_blank" rel="noopener" style="background:var(--ink);color:var(--bg);border-radius:849px;padding:15px 22px;font-weight:700;font-size:16px;text-align:center">Como chegar</a>
 <span style="font-size:14px;color:var(--mut)">WhatsApp {{fone}} · Instagram {{ig}}</span>
@@ -357,13 +363,27 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 </div>
 <a class="cta finb" href="{{waHref}}" target="_blank" rel="noopener" style="flex:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#052E12;border-radius:849px;padding:17px 26px;font-weight:700;font-size:17px;box-sizing:border-box;animation:ring 2.4s infinite"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>{{waTexto}}</a>
 </div>
-<div class="sec ftg" style="position:relative;max-width:1160px;margin:0 auto;padding:0 20px 36px;box-sizing:border-box;display:none;grid-template-columns:1.4fr 1fr 1.2fr;gap:48px;font-size:15px">
-<div style="display:flex;flex-direction:column;gap:12px"><b style="font-family:var(--fh);font-weight:800;font-size:22px">{{nomeCompleto}}</b><span style="opacity:.8;line-height:1.5;max-width:34ch">{{lead}}</span></div>
-<div style="display:flex;flex-direction:column;gap:10px"><b style="opacity:.6;font-size:13px;letter-spacing:.14em;text-transform:uppercase">Navegação</b><a href="#servicos">Serviços</a><a href="#como">Como agendar</a><a href="#avaliacoes">Avaliações</a><a href="#local">Onde estamos</a></div>
-<div style="display:flex;flex-direction:column;gap:10px"><b style="opacity:.6;font-size:13px;letter-spacing:.14em;text-transform:uppercase">Contato</b><span>WhatsApp {{fone}}</span><span>Instagram {{ig}}</span><span>{{end1}}<br>{{end2}}</span></div>
-</div>
-<div class="sec" style="position:relative;max-width:1160px;margin:0 auto;padding:0 20px 28px;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font-size:13px;opacity:.8"><span>© 2026 {{nomeCompleto}} · {{end1}}, {{end2}}</span><span>Site por Harris Alexandre</span></div>
 </section>
+
+<footer style="background:var(--hero);color:var(--heroInk);border-top:var(--bw) solid var(--line)">
+<div class="sec" style="max-width:1160px;margin:0 auto;padding:44px 20px 8px;box-sizing:border-box">
+<div class="fgrid" style="display:grid;grid-template-columns:1fr;gap:0">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:14px"><img src="{{logo}}" alt="" width="64" height="64" style="width:64px;height:64px;border-radius:50%"><b style="font-family:var(--fh);font-weight:800;font-size:24px;line-height:1.1">{{nomeCompleto}}</b></div>
+<p style="margin:0;font-size:16px;line-height:1.55;opacity:.85;max-width:44ch">{{rodape}}</p>
+</div>
+<div class="fdiv" style="height:1px;background:var(--line);margin:28px 0"></div>
+<div class="fcols" style="display:grid;grid-template-columns:auto 1fr;gap:0">
+<div style="padding-right:24px;border-right:1px solid var(--line)"><b style="font-family:var(--fh);font-weight:800;font-size:20px">Navegação</b><i style="display:block;width:34px;height:2px;background:var(--acc);margin:10px 0 18px"></i><div style="display:flex;flex-direction:column;gap:12px;font-size:16px"><a href="#topo">Início</a><a href="#servicos">Serviços</a><a href="#como">Como agendar</a><a href="#avaliacoes">Avaliações</a><a href="#local">Onde estamos</a></div></div>
+<div style="padding-left:24px;min-width:0"><b style="font-family:var(--fh);font-weight:800;font-size:20px">Contato</b><i style="display:block;width:34px;height:2px;background:var(--acc);margin:10px 0 18px"></i><div style="display:flex;flex-direction:column;gap:14px;font-size:16px"><a href="{{waHref}}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;color:var(--acc)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg><span style="color:var(--heroInk)">WhatsApp</span></a><a href="{{igHref}}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;color:var(--acc)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span style="color:var(--heroInk);overflow-wrap:anywhere">{{ig}}</span></a><a href="{{mapHref}}" target="_blank" rel="noopener" style="display:flex;align-items:flex-start;gap:12px;color:var(--acc)"><span style="flex:none;margin-top:2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span style="color:var(--heroInk);line-height:1.4">{{end1}}<br><span style="opacity:.7">{{end2}}</span></span></a></div></div>
+</div>
+<div class="fdiv" style="height:1px;background:var(--line);margin:28px 0"></div>
+<div style="display:flex;flex-direction:column;gap:14px"><b style="font-family:var(--fh);font-weight:800;font-size:20px">Conecte-se</b>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px"><a class="btn2" href="{{igHref}}" target="_blank" rel="noopener" aria-label="Instagram" style="display:grid;place-items:center;width:46px;height:46px;border:var(--bw) solid var(--line);border-radius:var(--r);background:var(--card)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a class="btn2" href="{{waHref}}" target="_blank" rel="noopener" aria-label="WhatsApp" style="display:grid;place-items:center;width:46px;height:46px;border:var(--bw) solid var(--line);border-radius:var(--r);background:var(--card)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg></a><a class="btn2" href="{{mapHref}}" target="_blank" rel="noopener" aria-label="Como chegar" style="display:grid;place-items:center;width:46px;height:46px;border:var(--bw) solid var(--line);border-radius:var(--r);background:var(--card)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a><span style="margin-left:6px;padding-left:14px;border-left:1px solid var(--line);font-size:15px;opacity:.85;overflow-wrap:anywhere">{{ig}}</span></div></div>
+</div>
+</div>
+<div style="border-top:1px solid var(--line);margin-top:28px"><div class="sec" style="max-width:1160px;margin:0 auto;padding:20px 20px 30px;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px;opacity:.75;text-align:center"><span>© 2026 {{nomeCompleto}}. Todos os direitos reservados.</span><span>Site por Harris Alexandre</span></div></div>
+</footer>
 
 <div class="bar" style="position:sticky;bottom:0;z-index:60;gap:10px;padding:10px 14px;box-sizing:border-box;background:var(--hero);color:var(--heroInk);border-top:var(--bw) solid var(--line)">
 <a class="cta" href="{{waHref}}" target="_blank" rel="noopener" style="flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:8px;background:#25D366;color:#052E12;border-radius:849px;padding:15px;font-weight:700;font-size:16px">{{waTexto}}</a>
@@ -375,13 +395,13 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 <script type="text/x-dc" data-dc-script data-props='{"shop":{"editor":"enum","default":"stylo","options":["stylo","depra","maggios","aqn","andress","maragato","reideespada","soares","holy","rarus","offbox"]},"$preview":{"width":1440,"height":6039}}'>
 class Component extends DCLogic {
 renderVals() {
-const PREC = 'R$ [preço]';
+const PREC = 'Valor pelo WhatsApp';
 const DEP = [
 { texto: '[Depoimento real do Google, com o ok do cliente]', autor: '[Nome do cliente]' },
 { texto: '[Depoimento real do Google, com o ok do cliente]', autor: '[Nome do cliente]' },
 { texto: '[Depoimento real do Google, com o ok do cliente]', autor: '[Nome do cliente]' }
 ];
-const CONF = '[confirmar]';
+const CONF = 'Consulte pelo WhatsApp';
 const DATA = {
 stylo: { nome: 'Stylo', sub: 'Barbearia & Kids', nomeCompleto: 'Stylo Barbearia & Kids', cidadeLinha: 'Centro de Santa Maria · RS',
 h1: 'Corte de adulto e de *criança,* no mesmo endereço.',
@@ -389,7 +409,7 @@ lead: 'Há mais de 15 anos na Rua Pinheiro Machado, 2781. Nota 5,0 no Google e u
 nota: '5,0', aval: '1.432', chip2: 'Espaço Kids',
 ag: ['09:00 · Corte adulto', '09:30 · Corte Kids', '10:00 · Barba', 'Corte Kids'],
 fatos: [['5,0', 'nota no Google'], ['1.432', 'avaliações de clientes'], ['15+', 'anos no Centro de Santa Maria'], ['8,8 mil', 'seguidores no Instagram']],
-servTitulo: 'O que a gente faz, com preço na frente.', servNota: 'Lista completa de extras: [confirmar no AppBarber da Stylo].',
+servTitulo: 'O que a gente faz, com preço na frente.', servNota: '',
 servicos: ['Corte adulto', 'Barba', 'Corte e barba', 'Corte Kids'],
 agTitulo: 'Escolha o profissional e reserve pelo celular.', agTexto: 'A Stylo já atende por agendamento online, com programa de fidelidade, pacotes e assinaturas. Sem ligar, sem esperar resposta.', agBotao: 'Agendar agora',
 kids: { t: 'A barbearia da criançada.', x: 'Um espaço exclusivo dentro da Stylo, pensado para o conforto das crianças. O corte vira uma experiência tranquila, para os pequenos e para quem leva.', n: 'Segundo o perfil da Stylo no Instagram, é a única barbearia kids de Santa Maria.' },
@@ -403,7 +423,7 @@ lead: 'Barbearia na Torre Bondade, Venâncio Aires, 1434. Nota 5,0 em 147 avalia
 nota: '5,0', aval: '147', chip2: 'Agenda online',
 ag: ['09:00 · Corte', '09:45 · Barba', '10:30 · Corte e barba', 'Corte'],
 fatos: [['5,0', 'nota no Google'], ['147', 'avaliações de clientes'], ['2,8 mil', 'seguidores no Instagram'], ['Online', 'agendamento pelo celular']],
-servTitulo: 'Serviços e valores, sem surpresa.', servNota: 'Lista completa e valores: [confirmar com o cliente].',
+servTitulo: 'Serviços e valores, sem surpresa.', servNota: '',
 servicos: ['Corte', 'Barba', 'Corte e barba', 'Sobrancelha'],
 agTitulo: 'Reserve seu horário em poucos toques.', agTexto: 'A Deprá atende por agendamento online. Escolha o barbeiro e o horário sem precisar ligar.', agBotao: 'Agendar agora',
 avalTitulo: '5,0 em 147 avaliações no Google.',
@@ -416,7 +436,7 @@ lead: 'Cortes adultos e infantis, barba, coloração, limpeza de pele e sobrance
 nota: '4,8', aval: '98', chip2: 'Desde 9 anos',
 ag: ['09:00 · Corte adulto', '09:40 · Corte infantil', '10:20 · Barba', 'Corte infantil'],
 fatos: [['4,8', 'nota no Google'], ['98', 'avaliações de clientes'], ['9 anos', 'de história em Santa Maria'], ['2,3 mil', 'seguidores no Instagram']],
-servTitulo: 'Tudo para cabelo, barba e pele.', servNota: 'Valores: [confirmar com o cliente].',
+servTitulo: 'Tudo para cabelo, barba e pele.', servNota: '',
 servicos: ['Cortes adultos e infantis', 'Barbas', 'Coloração e descoloração', 'Limpeza de pele e sobrancelha'],
 agTitulo: 'Agende pelo app ou pelo WhatsApp.', agTexto: 'A Maggio\'s tem aplicativo próprio para agendar. Escolha o serviço, o barbeiro e o horário.', agBotao: 'Agendar agora',
 avalTitulo: '4,8 em 98 avaliações no Google.',
@@ -429,7 +449,7 @@ lead: 'Barbearia na Avenida Dois de Novembro, 1395. Nota 5,0 em mais de 200 aval
 nota: '5,0', aval: '80', chip2: 'Agenda online',
 ag: ['10:00 · Cabelo', '10:40 · Barba', '11:20 · Bigode', 'Cabelo'],
 fatos: [['5,0', 'nota no Google'], ['203', 'avaliações no Booksy'], ['R$ 20 a 200', 'faixa de preço no Booksy'], ['10h às 22h', 'horário de hoje no Booksy']],
-servTitulo: 'Serviços e valores.', servNota: 'Valores exatos: [confirmar no Booksy da AQN].',
+servTitulo: 'Serviços e valores.', servNota: '',
 servicos: ['Cabelo', 'Barba', 'Bigode', 'Combos'],
 agTitulo: 'Agende 24 horas por dia.', agTexto: 'A AQN recebe agendamentos online pelo Booksy, a qualquer hora.', agBotao: 'Agendar agora',
 avalTitulo: '5,0 em 203 avaliações no Booksy.',
@@ -442,7 +462,7 @@ lead: 'Barbearia do Andress, no Calçadão Salvador Isaia, 1263. Mais de 15 mil 
 nota: '5,0', aval: '180', chip2: '15 mil no Instagram',
 ag: ['09:00 · Corte', '09:40 · Barba', '10:20 · Corte e barba', 'Corte'],
 fatos: [['5,0', 'nota no Google'], ['180', 'avaliações de clientes'], ['15 mil', 'seguidores no Instagram'], ['Calçadão', 'no coração do Centro']],
-servTitulo: 'Serviços e valores.', servNota: 'Lista e valores: [confirmar com o cliente].',
+servTitulo: 'Serviços e valores.', servNota: '',
 servicos: ['Corte', 'Barba', 'Corte e barba', 'Acabamento'],
 agTitulo: 'Agende seu horário.', agTexto: 'Escolha o serviço e o horário e garanta sua vaga na Barbearia do Andress.', agBotao: 'Agendar agora',
 avalTitulo: '5,0 em 180 avaliações no Google.',
@@ -455,7 +475,7 @@ lead: 'Corte e barba com tradição, na Rua Otávio Alves de Oliveira, 268. Nota
 nota: '5,0', aval: '190', chip2: 'Agenda online',
 ag: ['09:00 · Corte', '09:40 · Barba', '10:20 · Corte e barba', 'Corte'],
 fatos: [['5,0', 'nota no Google'], ['190', 'avaliações de clientes'], ['R$ 25 a 150', 'faixa de preço no Booksy'], ['2,4 mil', 'seguidores no Instagram']],
-servTitulo: 'Serviços e valores.', servNota: 'Valores exatos: [confirmar no Booksy da Maragato].',
+servTitulo: 'Serviços e valores.', servNota: '',
 servicos: ['Corte', 'Barba', 'Corte e barba', 'Bigode'],
 agTitulo: 'Reserve online, a qualquer hora.', agTexto: 'A Maragato recebe agendamentos pelo Booksy, 24 horas por dia.', agBotao: 'Agendar agora',
 avalTitulo: '5,0 em 190 avaliações no Google.',
@@ -468,7 +488,7 @@ lead: 'Barbearia na Rua André Marques, 598. Nota 4,9 no Google, 5,0 em 342 aval
 nota: '4,9', aval: '136', chip2: 'Agenda online',
 ag: ['09:00 · Corte', '09:40 · Barba', '10:20 · Corte e barba', 'Corte'],
 fatos: [['4,9', 'nota no Google'], ['342', 'avaliações no Booksy'], ['R$ 5 a 100', 'faixa de preço no Booksy'], ['2,9 mil', 'seguidores no Instagram']],
-servTitulo: 'Serviços e valores.', servNota: 'Valores exatos: [confirmar no Booksy da Rei de Espada].',
+servTitulo: 'Serviços e valores.', servNota: '',
 servicos: ['Corte', 'Barba', 'Corte e barba', 'Sobrancelha'],
 agTitulo: 'Escolha o barbeiro e o horário.', agTexto: 'A Rei de Espada recebe agendamentos online pelo Booksy.', agBotao: 'Agendar agora',
 avalTitulo: '4,9 em 136 avaliações no Google.',
@@ -481,7 +501,7 @@ lead: 'Barbearia na Avenida Ângelo Bolson, 417. Nota 5,0 no Google e agendament
 nota: '5,0', aval: '36', chip2: 'Agenda online',
 ag: ['09:00 · Corte', '09:40 · Barba', '10:20 · Corte e barba', 'Corte'],
 fatos: [['5,0', 'nota no Google'], ['36', 'avaliações de clientes'], ['9h às 19h', 'atendimento às segundas'], ['700', 'seguidores no Instagram']],
-servTitulo: 'Serviços e valores.', servNota: 'Lista e valores: [confirmar no AppBarber da Soares].',
+servTitulo: 'Serviços e valores.', servNota: '',
 servicos: ['Corte', 'Barba', 'Corte e barba', 'Sobrancelha'],
 agTitulo: 'Agende pelo app ou pelo WhatsApp.', agTexto: 'A Soares atende por agendamento no AppBarber e também pelo WhatsApp.', agBotao: 'Agendar agora',
 avalTitulo: '5,0 em 36 avaliações no Google.',
@@ -494,7 +514,7 @@ lead: 'Barbearia na Rua Dezenove de Novembro, 81. Nota 5,0 em 106 avaliações n
 nota: '5,0', aval: '106', chip2: 'Destaque 2024/2025',
 ag: ['09:00 · Corte', '09:40 · Barba', '10:20 · Corte e barba', 'Corte'],
 fatos: [['5,0', 'nota no Google'], ['106', 'avaliações de clientes'], ['1,4 mil', 'seguidores no Instagram'], ['2024/25', 'barbearia destaque, segundo o perfil']],
-servTitulo: 'Serviços e valores.', servNota: 'Lista e valores: [confirmar com o cliente].',
+servTitulo: 'Serviços e valores.', servNota: '',
 servicos: ['Corte na tesoura', 'Barba', 'Corte e barba', 'Degradê'],
 agTitulo: 'Agende pelo link ou pelo WhatsApp.', agTexto: 'A The Holy recebe agendamentos pelo link do Instagram e pelo WhatsApp.', agBotao: 'Agendar agora',
 avalTitulo: '5,0 em 106 avaliações no Google.',
@@ -507,20 +527,20 @@ lead: 'Barbearia e visagismo na Rua Coronel Niederauer, 1271. Nota 4,9 no Google
 nota: '4,9', aval: '64', chip2: 'Visagismo',
 ag: ['09:00 · Visagismo', '09:50 · Corte', '10:30 · Barba', 'Corte com visagismo'],
 fatos: [['4,9', 'nota no Google'], ['64', 'avaliações de clientes'], ['1,9 mil', 'seguidores no Instagram'], ['Visagismo', 'especialidade da casa']],
-servTitulo: 'Serviços e valores.', servNota: 'Lista e valores: [confirmar com o cliente].',
+servTitulo: 'Serviços e valores.', servNota: '',
 servicos: ['Consultoria de visagismo', 'Corte', 'Barba', 'Corte e barba'],
 agTitulo: 'Agende sua experiência.', agTexto: 'A Rarus recebe agendamentos pelo link do Instagram.', agBotao: 'Agendar agora',
 avalTitulo: '4,9 em 64 avaliações no Google.',
 horarios: [['Segunda-feira', 'reabre às 13h30'], ['Demais dias', CONF]],
 comodidades: ['Visagismo', 'Centro'], pagamentos: [CONF],
-end1: 'Rua Cel. Niederauer, 1271', end2: 'Centro · Santa Maria · RS', fone: '(55) 99133-45[confirmar]', ig: '@rarussantamaria' },
+end1: 'Rua Cel. Niederauer, 1271', end2: 'Centro · Santa Maria · RS', fone: '(55) 99133-45', ig: '@rarussantamaria' },
 offbox: { nome: 'Off Box', sub: 'Barbearia', nomeCompleto: 'Off Box Barbearia', cidadeLinha: 'Centro de Santa Maria · RS',
 h1: 'Barbearia no Centro, com *agenda direto no Instagram.*',
 lead: 'Barbearia na Rua dos Andradas, 1175. Nota 4,9 em 146 avaliações no Google. Agende pelo link, pelo Instagram ou pelo WhatsApp.',
 nota: '4,9', aval: '146', chip2: 'Agenda no Instagram',
 ag: ['09:00 · Corte', '09:40 · Barba', '10:20 · Corte e barba', 'Corte'],
 fatos: [['4,9', 'nota no Google'], ['146', 'avaliações de clientes'], ['2,1 mil', 'seguidores no Instagram'], ['Instagram', 'agendamento direto no perfil']],
-servTitulo: 'Serviços e valores.', servNota: 'Lista e valores: [confirmar com o cliente].',
+servTitulo: 'Serviços e valores.', servNota: '',
 servicos: ['Corte', 'Barba', 'Corte e barba', 'Depilação com cera'],
 agTitulo: 'Agende pelo link ou pelo Instagram.', agTexto: 'A Off Box recebe agendamentos pelo link do perfil, direto no Instagram e pelo WhatsApp.', agBotao: 'Agendar agora',
 avalTitulo: '4,9 em 146 avaliações no Google.',
@@ -533,8 +553,8 @@ const EXTRA = {
 stylo: { hero: 3, wa: '5555999247584', agenda: 'https://sites.appbarber.com.br/stylobarbeiaria-46j6', caps: true, bens: [['Família toda num lugar só', 'Corte de adulto e de criança no mesmo endereço, no Centro.'], ['Espaço Kids exclusivo', 'Ambiente pensado para o conforto das crianças.'], ['Agenda online', 'Fidelidade, pacotes e assinaturas no mesmo app.']], ov: {} },
 depra: { hero: 2, wa: '5555996873828', agenda: 'https://contate.me/deprabarbearia', caps: false, bens: [['10 anos de tradição', 'Tradição, cultura e atendimento de excelência.'], ['App próprio', 'Agende e acompanhe pelo App Deprá.'], ['Equipe de barbeiros', 'Escolha o profissional e o horário.']], ov: { h1: 'Tradição e atendimento de *excelência* há 10 anos.', lead: 'Barbearia na Torre Bondade, Venâncio Aires, 1434. Nota 5,0 em 147 avaliações no Google, app próprio e equipe de barbeiros.', chip2: 'App Deprá', fatos: [['5,0', 'nota no Google'], ['147', 'avaliações de clientes'], ['10 anos', 'consolidados no mercado'], ['2,8 mil', 'seguidores no Instagram']] } },
 maggios: { hero: 1, wa: '5551989467863', agenda: 'https://maggiosbarber.app.bemp.online', caps: false, bens: [['9 anos de casa', 'Referência em Santa Maria há 9 anos.'], ['Para a família', 'Cortes adultos e infantis.'], ['Mais que corte', 'Barba, coloração, limpeza de pele e sobrancelha.']], ov: { chip2: 'App próprio' } },
-aqn: { hero: 3, wa: '5555984368845', agenda: 'https://aqnbarbearia.booksy.com/a', caps: true, bens: [['Preço na mesa', 'Tabela de preços aberta, sem surpresa no caixa.'], ['Atende até as 22h', 'Horário de hoje no Booksy: 10h às 22h.'], ['Nota 5,0', '203 avaliações no Booksy.']], ov: { h1: 'Corte a partir de *R$ 44,90.* Agenda até as 22h.', lead: 'Barbearia na Av. Dois de Novembro, 1395, no Noal, desde 2016. Nota 5,0 em 203 avaliações no Booksy, preços claros e agenda online.', chip2: 'Desde 2016', fatos: [['5,0', 'nota no Google'], ['203', 'avaliações no Booksy'], ['Desde 2016', 'de estrada em Santa Maria'], ['R$ 44,90', 'o corte de cabelo']], servTitulo: 'Preço justo, tabela na mão.', servNota: 'Tabela publicada no Instagram da AQN em setembro de 2026. [Confirmar se segue atual.]', servicos: [['Cabelo', 'R$ 44,90'], ['Barba', 'R$ 34,90'], ['Cabelo + barba', 'R$ 74,90'], ['Cabelo + barba + sobrancelha', 'R$ 89,90'], ['Acabamento', 'R$ 29,90'], ['Sobrancelha', 'R$ 14,90'], ['Platinado', 'R$ 159,90'], ['Luzes', 'R$ 119,90'], ['Pigmentação', 'R$ 44,90']] } },
-andress: { hero: 2, wa: '5555984085326', agenda: 'https://online.maapp.com.br/BARBEARIADOANDRESS', caps: true, bens: [['Assinatura mensal', 'Mais de 600 membros no clube.'], ['Desde 2017', 'Experiência de verdade em Santa Maria.'], ['Referência no Instagram', 'Mais de 15 mil seguidores.']], ov: { h1: 'Sua barbearia *por assinatura.*', lead: 'Mais de 600 membros no clube de assinatura da Barbearia do Andress. Corte e barba com hora marcada, desde 2017.', chip2: '+600 membros', cidadeLinha: 'Santa Maria Shopping · RS', fatos: [['600+', 'membros da assinatura'], ['5,0', 'nota no Google'], ['2017', 'desde, em Santa Maria'], ['15 mil', 'seguidores no Instagram']], servicos: ['Assinatura mensal', 'Corte', 'Barba', 'Corte e barba'], end1: 'Santa Maria Shopping', end2: 'Santa Maria · RS · [confirmar endereço atual]' } },
+aqn: { hero: 3, wa: '5555984368845', agenda: 'https://aqnbarbearia.booksy.com/a', caps: true, bens: [['Preço na mesa', 'Tabela de preços aberta, sem surpresa no caixa.'], ['Atende até as 22h', 'Horário de hoje no Booksy: 10h às 22h.'], ['Nota 5,0', '203 avaliações no Booksy.']], ov: { h1: 'Corte a partir de *R$ 44,90.* Agenda até as 22h.', lead: 'Barbearia na Av. Dois de Novembro, 1395, no Noal, desde 2016. Nota 5,0 em 203 avaliações no Booksy, preços claros e agenda online.', chip2: 'Desde 2016', fatos: [['5,0', 'nota no Google'], ['203', 'avaliações no Booksy'], ['Desde 2016', 'de estrada em Santa Maria'], ['R$ 44,90', 'o corte de cabelo']], servTitulo: 'Preço justo, tabela na mão.', servNota: 'Tabela publicada no Instagram da AQN em setembro de 2026.', servicos: [['Cabelo', 'R$ 44,90'], ['Barba', 'R$ 34,90'], ['Cabelo + barba', 'R$ 74,90'], ['Cabelo + barba + sobrancelha', 'R$ 89,90'], ['Acabamento', 'R$ 29,90'], ['Sobrancelha', 'R$ 14,90'], ['Platinado', 'R$ 159,90'], ['Luzes', 'R$ 119,90'], ['Pigmentação', 'R$ 44,90']] } },
+andress: { hero: 2, wa: '5555984085326', agenda: 'https://online.maapp.com.br/BARBEARIADOANDRESS', caps: true, bens: [['Assinatura mensal', 'Mais de 600 membros no clube.'], ['Desde 2017', 'Experiência de verdade em Santa Maria.'], ['Referência no Instagram', 'Mais de 15 mil seguidores.']], ov: { h1: 'Sua barbearia *por assinatura.*', lead: 'Mais de 600 membros no clube de assinatura da Barbearia do Andress. Corte e barba com hora marcada, desde 2017.', chip2: '+600 membros', cidadeLinha: 'Santa Maria Shopping · RS', fatos: [['600+', 'membros da assinatura'], ['5,0', 'nota no Google'], ['2017', 'desde, em Santa Maria'], ['15 mil', 'seguidores no Instagram']], servicos: ['Assinatura mensal', 'Corte', 'Barba', 'Corte e barba'], end1: 'Santa Maria Shopping', end2: 'Santa Maria · RS ·' } },
 maragato: { hero: 3, wa: '', agenda: 'https://bit.ly/AgendaMaragatoBarbearia', caps: true, bens: [['Barbearia tradicional', 'Tesoura, navalha e atendimento de verdade.'], ['Corte guri e Dia do noivo', 'Serviços para a criançada e para o grande dia.'], ['Agenda online', 'Pelo link ou pelo aplicativo.']], ov: { h1: 'Teu corte, teu *estilo.* Com tradição.', lead: 'Corte e barba com tradição, na Rua Guilherme João Fabrin, 268. Nota 5,0 no Google e agendamento online.', cidadeLinha: 'Santa Maria · RS', servicos: ['Corte', 'Corte guri (infantil)', 'Barba', 'Dia do noivo'], end1: 'Rua Guilherme João Fabrin, 268', end2: 'Santa Maria · RS' } },
 reideespada: { hero: 1, wa: '', agenda: '', caps: true, bens: [['Clientes desde 2020', 'O perfil guarda histórias de clientes de 2020 a 2026.'], ['Agenda online', 'Booksy, com nota 5,0 em 342 avaliações.'], ['Nota 4,9 no Google', '136 avaliações de clientes.']], ov: { h1: 'Barba, cabelo e *amizade.*', lead: 'Barbearia na Rua André Marques, 598. Nota 4,9 no Google, 5,0 em 342 avaliações no Booksy e agenda online.' } },
 soares: { hero: 2, wa: '5555996791992', agenda: 'https://sites.appbarber.com.br/barbeariasoares-3jef', caps: false, bens: [['Agenda no app e no WhatsApp', 'Escolha como prefere marcar.'], ['Nota 5,0', '36 avaliações no Google.'], ['Atende às segundas', 'Das 9h às 19h.']], ov: { h1: 'Seu melhor *estilo,* na hora marcada.' } },
@@ -556,17 +576,17 @@ rarus: '--bg:#09090A;--card:#131314;--ink:#F3F0EA;--mut:#A9A7A2;--line:#27272B;-
 offbox: '--bg:#0B0B0B;--card:#151515;--ink:#F5F5F2;--mut:#B0B0AA;--line:#2B2B2B;--acc:#E5322D;--accInk:#FFFFFF;--hero:#070707;--heroInk:#F5F5F2;--wc:#FFFFFF;--wb:#E5322D;--fh:"Archivo Black",sans-serif;--r:0px;--bw:2px;--stripe:transparent;--ph1:#1A1A1A;--ph2:#111111;--phk:#8C8C86'
 };
 const FOTOS = {
-stylo: { hero: '/_blob/f4e2e4929b520572bbdb34a2a0efcc5e', g: ['/_blob/8782c3ec63e07ccb2a1d57792db7b3f7', '/_blob/fd14c0d823c6880237a79fa645a68b53', '/_blob/75fffb0788933c66b4cce532fd00d358'], logo: '/_blob/bf56bcbd7aee3aa6ccf41cb8c3e07ecc', kids: ['/_blob/6d57a1b704b227f0dc6674db30d4d711', '/_blob/75fffb0788933c66b4cce532fd00d358'] },
-depra: { hero: '/_blob/71a3ffb4cad997a3bc818097096876a0', g: ['/_blob/100e2a6d1f225fb9fff856dc3d968ff6', '/_blob/ac8bd9a4c29182995a9f0c097b99f0f8', '/_blob/d217ccf7df3afc3890b5c878524c1d22'], logo: '/_blob/daf92c130572540f8e89d1f41e7ac860' },
-maggios: { hero: '/_blob/b3056ba1ce9afcdce7abf4663dee3381', g: ['/_blob/81a732f24b65e479f6bfe659bb226ba3', '/_blob/d217ccf7df3afc3890b5c878524c1d22', '/_blob/6df1ae11223c7d976143b477d376a6c8'], logo: '/_blob/4aff9b7f2a711d68b3d88af19939cbd9' },
-aqn: { hero: '/_blob/7ba297aaa6836ff119caf75cffb4eea2', g: ['/_blob/6df1ae11223c7d976143b477d376a6c8', '/_blob/8594275cf2c1aee97f2c2f8e8ac6b386', '/_blob/12b5dd013575c502df4eaf32f55d7b2b'], logo: '/_blob/9db72efd1136ca0a8ecb10513f50eb5b' },
-andress: { hero: '/_blob/e37d5d7313fb4383acb894f30e086619', g: ['/_blob/9f100d29ab47e996410adb50c176ef6e', '/_blob/70f371f437564f0b329ac57674762855', '/_blob/9027f545786c8b2301cd2ccd26e7ddc3'], logo: '/_blob/6cea7258a7c42b0271c4873f8e9673c3' },
-maragato: { hero: '/_blob/bd87ea5d3f463599da6710bad7a132c6', g: ['/_blob/768371da44644d53ac1a74b4073bdf62', '/_blob/8594275cf2c1aee97f2c2f8e8ac6b386', '/_blob/d217ccf7df3afc3890b5c878524c1d22'], logo: '/_blob/7334c23187113b534e23f48fde069cca' },
-reideespada: { hero: '/_blob/8d5c3bda8c03e3fcbaeb31a5dcc75b78', g: ['/_blob/70eed9c6e2e74991248578beb6fdfd9b', '/_blob/ac8bd9a4c29182995a9f0c097b99f0f8', '/_blob/7ba297aaa6836ff119caf75cffb4eea2'], logo: '/_blob/91c792d3670e3870caf86879c0463b95' },
-soares: { hero: '/_blob/79f063d0b0691b8e34d19eed83c6e438', g: ['/_blob/53905b7633da48543278db67c944bf11', '/_blob/4fb7610043a6f5ff743b49874f9a421f', '/_blob/8594275cf2c1aee97f2c2f8e8ac6b386'], logo: '/_blob/764ed2bb674b782547971b6d589b881c' },
-holy: { hero: '/_blob/0fa7c32758070e0888ad19d9b60a0be5', g: ['/_blob/9027f545786c8b2301cd2ccd26e7ddc3', '/_blob/d217ccf7df3afc3890b5c878524c1d22', '/_blob/768371da44644d53ac1a74b4073bdf62'], logo: '/_blob/f08537e785f26089f517624674139717' },
-rarus: { hero: '/_blob/20f7334d79e2e49f234e8cbddede6e93', g: ['/_blob/fbd7d2233702740efcc81306d6cc92dc', '/_blob/7ba297aaa6836ff119caf75cffb4eea2', '/_blob/70f371f437564f0b329ac57674762855'], logo: '/_blob/b632934ae83f523dd653e64dbc43238a' },
-offbox: { hero: '/_blob/12b5dd013575c502df4eaf32f55d7b2b', g: ['/_blob/70f371f437564f0b329ac57674762855', '/_blob/bd87ea5d3f463599da6710bad7a132c6', '/_blob/8594275cf2c1aee97f2c2f8e8ac6b386'], logo: '/_blob/8f4c892f342df4ef7430dcb02f1ca202' }
+stylo: { hero: '/_blob/f4e2e4929b520572bbdb34a2a0efcc5e', g: ['/_blob/8782c3ec63e07ccb2a1d57792db7b3f7', '/_blob/fd14c0d823c6880237a79fa645a68b53', '/_blob/75fffb0788933c66b4cce532fd00d358'], logo: '/_blob/bf56bcbd7aee3aa6ccf41cb8c3e07ecc', mapa: '/_blob/b2d7c342670c628d61d6d1838f4749d9', kids: ['/_blob/6d57a1b704b227f0dc6674db30d4d711', '/_blob/75fffb0788933c66b4cce532fd00d358'] },
+depra: { hero: '/_blob/71a3ffb4cad997a3bc818097096876a0', g: ['/_blob/100e2a6d1f225fb9fff856dc3d968ff6', '/_blob/ac8bd9a4c29182995a9f0c097b99f0f8', '/_blob/d217ccf7df3afc3890b5c878524c1d22'], logo: '/_blob/daf92c130572540f8e89d1f41e7ac860', mapa: '/_blob/cb6a6cee28991ff3fc2033990ca8473e' },
+maggios: { hero: '/_blob/b3056ba1ce9afcdce7abf4663dee3381', g: ['/_blob/81a732f24b65e479f6bfe659bb226ba3', '/_blob/d217ccf7df3afc3890b5c878524c1d22', '/_blob/6df1ae11223c7d976143b477d376a6c8'], logo: '/_blob/4aff9b7f2a711d68b3d88af19939cbd9', mapa: '/_blob/b62c55a6dc63ede88d0c391e789ea80c' },
+aqn: { hero: '/_blob/7ba297aaa6836ff119caf75cffb4eea2', g: ['/_blob/6df1ae11223c7d976143b477d376a6c8', '/_blob/8594275cf2c1aee97f2c2f8e8ac6b386', '/_blob/12b5dd013575c502df4eaf32f55d7b2b'], logo: '/_blob/9db72efd1136ca0a8ecb10513f50eb5b', mapa: '/_blob/032f596e049af0d7034fcdf3c44a7d7d' },
+andress: { hero: '/_blob/e37d5d7313fb4383acb894f30e086619', g: ['/_blob/9f100d29ab47e996410adb50c176ef6e', '/_blob/70f371f437564f0b329ac57674762855', '/_blob/9027f545786c8b2301cd2ccd26e7ddc3'], logo: '/_blob/6cea7258a7c42b0271c4873f8e9673c3', mapa: '/_blob/da1d858dc558d4c804a98ce89db7d168' },
+maragato: { hero: '/_blob/bd87ea5d3f463599da6710bad7a132c6', g: ['/_blob/768371da44644d53ac1a74b4073bdf62', '/_blob/8594275cf2c1aee97f2c2f8e8ac6b386', '/_blob/d217ccf7df3afc3890b5c878524c1d22'], logo: '/_blob/7334c23187113b534e23f48fde069cca', mapa: '/_blob/d6060296837a9da31b3d835f1866e5a5' },
+reideespada: { hero: '/_blob/8d5c3bda8c03e3fcbaeb31a5dcc75b78', g: ['/_blob/70eed9c6e2e74991248578beb6fdfd9b', '/_blob/ac8bd9a4c29182995a9f0c097b99f0f8', '/_blob/7ba297aaa6836ff119caf75cffb4eea2'], logo: '/_blob/91c792d3670e3870caf86879c0463b95', mapa: '/_blob/ab51790adf239d82f4b061ef93aba933' },
+soares: { hero: '/_blob/79f063d0b0691b8e34d19eed83c6e438', g: ['/_blob/53905b7633da48543278db67c944bf11', '/_blob/4fb7610043a6f5ff743b49874f9a421f', '/_blob/8594275cf2c1aee97f2c2f8e8ac6b386'], logo: '/_blob/764ed2bb674b782547971b6d589b881c', mapa: '/_blob/5531f1c8446f2901629522c66d4b9140' },
+holy: { hero: '/_blob/0fa7c32758070e0888ad19d9b60a0be5', g: ['/_blob/9027f545786c8b2301cd2ccd26e7ddc3', '/_blob/d217ccf7df3afc3890b5c878524c1d22', '/_blob/768371da44644d53ac1a74b4073bdf62'], logo: '/_blob/f08537e785f26089f517624674139717', mapa: '/_blob/d13f56c75ca91dcb95f790aef4223485' },
+rarus: { hero: '/_blob/20f7334d79e2e49f234e8cbddede6e93', g: ['/_blob/fbd7d2233702740efcc81306d6cc92dc', '/_blob/7ba297aaa6836ff119caf75cffb4eea2', '/_blob/70f371f437564f0b329ac57674762855'], logo: '/_blob/b632934ae83f523dd653e64dbc43238a', mapa: '/_blob/ced40f5a678de584e44fa0d0aae3517f' },
+offbox: { hero: '/_blob/12b5dd013575c502df4eaf32f55d7b2b', g: ['/_blob/70f371f437564f0b329ac57674762855', '/_blob/bd87ea5d3f463599da6710bad7a132c6', '/_blob/8594275cf2c1aee97f2c2f8e8ac6b386'], logo: '/_blob/8f4c892f342df4ef7430dcb02f1ca202', mapa: '/_blob/a44bf83b6339fda170c4c16f38aee555' }
 };
 const sid = EXTRA[this.props.shop] ? this.props.shop : 'stylo';
 const fo = FOTOS[sid];
@@ -587,15 +607,15 @@ if (fim) acento = false;
 return it;
 });
 const faixa = d.servicos.map(nomeS).concat(d.comodidades);
-const pag = d.pagamentos[0] === '[confirmar]' ? '[confirmar com o cliente]' : d.pagamentos.join(', ') + '.';
+const pag = d.pagamentos[0] === '' ? '' : d.pagamentos.join(', ') + '.';
 return {
 vars: TEMAS[sid],
 inicial: d.nome.charAt(0), nome: d.nome, sub: d.sub, nomeCompleto: d.nomeCompleto, cidadeLinha: d.cidadeLinha,
-fK1: fo.kids ? fo.kids[0] : fo.g[0], fK2: fo.kids ? fo.kids[1] : fo.g[1], fHero: fo.hero, fG1: fo.g[0], fG2: fo.g[1], fG3: fo.g[2], logo: fo.logo, temGaleria: x.hero !== 3,
+fK1: fo.kids ? fo.kids[0] : fo.g[0], fK2: fo.kids ? fo.kids[1] : fo.g[1], fHero: fo.hero, fG1: fo.g[0], fG2: fo.g[1], fG3: fo.g[2], logo: fo.logo, temGaleria: x.hero !== 3, fMapa: fo.mapa, igHref: 'https://www.instagram.com/' + d.ig.replace('@', '') + '/', rodape: d.sub + ' · ' + d.cidadeLinha + '. Nota ' + d.nota + ' no Google, em ' + d.aval + ' avaliações.',
 hv1: x.hero === 1, hv2: x.hero === 2, hv3: x.hero === 3,
 h1: h1, h1Size: x.size || (x.hero === 3 ? 'clamp(42px,12vw,110px)' : 'clamp(38px,8.4vw,72px)'), h1Case: x.caps ? 'uppercase' : 'none',
 lead: d.lead, nota: d.nota, aval: d.aval, chip2: d.chip2,
-waHref: msg(base), waTexto: (x.wa || x.waDireto) ? 'Agendar no WhatsApp' : 'Agendar horário', waLinha: x.wa ? 'Abre o WhatsApp com a mensagem pronta. É só enviar.' : (x.waDireto ? 'Abre a conversa no WhatsApp da barbearia.' : (x.agenda ? 'Abre o agendamento online da barbearia.' : '[Link de agendamento a confirmar com o cliente]')),
+waHref: msg(base), waTexto: (x.wa || x.waDireto) ? 'Agendar no WhatsApp' : 'Agendar horário', waLinha: x.wa ? 'Abre o WhatsApp com a mensagem pronta. É só enviar.' : (x.waDireto ? 'Abre a conversa no WhatsApp da barbearia.' : (x.agenda ? 'Abre o agendamento online da barbearia.' : 'Abre o WhatsApp do negócio.')),
 temAgenda: !!x.agenda && !!(x.wa || x.waDireto), agHref: x.agenda || '#agendar',
 mapHref: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.nomeCompleto + ' ' + d.end1 + ' Santa Maria RS'),
 fatos: d.fatos.map((f) => ({ v: f[0], l: f[1] })),
@@ -607,7 +627,7 @@ servicos: d.servicos.map((n) => ({ nome: nomeS(n), preco: Array.isArray(n) ? n[1
 passos: [{ n: '1', t: 'Chame no WhatsApp', x: 'Um toque no botão abre a conversa com a mensagem pronta.' }, { n: '2', t: 'Escolha serviço e horário', x: 'Diga o que precisa e combine o melhor horário.' }, { n: '3', t: 'Chegue e corte', x: 'É só aparecer na hora marcada.' }],
 temKids: !!d.kids, kidsTitulo: d.kids ? d.kids.t : '', kidsTexto: d.kids ? d.kids.x : '', kidsNota: d.kids ? d.kids.n : '', kidsHref: msg('Oi! Vi o site da ' + d.nomeCompleto + ' e quero agendar um corte Kids.'),
 avalTitulo: d.avalTitulo, depoimentos: DEP,
-faq: [{ q: 'Preciso agendar?', a: 'Você pode agendar pelo WhatsApp (' + d.fone + ') ou pelo link da barbearia. [confirmar se também atende sem hora marcada]' }, { q: 'Onde fica?', a: d.end1 + ', ' + d.end2 + '.' }, { q: 'Quais as formas de pagamento?', a: pag }, { q: 'Qual o horário de atendimento?', a: d.horarios.map((h) => h[0] + ': ' + h[1]).join(' · ') }],
+faq: [{ q: 'Preciso agendar?', a: 'Você pode agendar pelo WhatsApp (' + d.fone + ') ou pelo link da barbearia.' }, { q: 'Onde fica?', a: d.end1 + ', ' + d.end2 + '.' }, { q: 'Quais as formas de pagamento?', a: pag }, { q: 'Qual o horário de atendimento?', a: d.horarios.map((h) => h[0] + ': ' + h[1]).join(' · ') }],
 horarios: d.horarios.map((h) => ({ dia: h[0], hora: h[1] })), comodidades: d.comodidades, pagamentos: d.pagamentos,
 end1: d.end1, end2: d.end2, fone: d.fone, ig: d.ig,
 finalTitulo: 'Garanta seu horário hoje.', finalTexto: 'Chame no WhatsApp e escolha o melhor horário para você na ' + d.nomeCompleto + '.'
