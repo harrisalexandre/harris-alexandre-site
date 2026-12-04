@@ -57,6 +57,10 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .fin{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:56px!important}
 .finb{font-size:20px!important;padding:22px 42px!important}
 .stat{font-size:clamp(48px,4.6vw,68px)!important}
+.loc{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:20px!important;align-items:stretch!important}
+.loc>div{flex:none!important;min-width:0}
+.hrs{flex:1 1 auto}
+.hrs>div{flex:1 1 0;align-items:center!important}
 .ftg{display:grid!important}
 }
 @media (max-width:760px){.bar{display:flex}.hm{display:none!important}}
@@ -116,6 +120,10 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .fin{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:56px!important}
 .finb{font-size:20px!important;padding:22px 42px!important}
 .stat{font-size:clamp(48px,4.6vw,68px)!important}
+.loc{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:20px!important;align-items:stretch!important}
+.loc>div{flex:none!important;min-width:0}
+.hrs{flex:1 1 auto}
+.hrs>div{flex:1 1 0;align-items:center!important}
 .ftg{display:grid!important}
 }
 @media (max-width:760px){.bar{display:flex}.hm{display:none!important}}
@@ -382,13 +390,14 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 </section>
 
 <section id="local" style="background:var(--bg)">
-<div class="sec sp" style="max-width:1160px;margin:0 auto;padding:56px 20px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:16px">
+<div class="sec sp loc" style="max-width:1160px;margin:0 auto;padding:56px 20px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:16px">
 <div style="flex:1 1 340px;min-width:0;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:18px">
 <b class="t3" style="font-family:var(--fh);font-weight:800;font-size:26px">Horários</b>
-<div style="display:flex;flex-direction:column">
+<div class="hrs" style="display:flex;flex-direction:column">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding:13px 0;border-top:1px solid var(--line);font-size:16px"><b>Segunda a sábado</b><span style="color:var(--mut);font-variant-numeric:tabular-nums">[confirmar]</span></div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding:13px 0;border-top:1px solid var(--line);font-size:16px"><b>Domingo</b><span style="color:var(--mut);font-variant-numeric:tabular-nums">[confirmar]</span></div>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:8px"><span style="border:var(--bw) solid var(--line);border-radius:849px;padding:6px 13px;font-size:14px">App de agendamento</span><span style="border:var(--bw) solid var(--line);border-radius:849px;padding:6px 13px;font-size:14px">Cortes infantis</span><span style="border:var(--bw) solid var(--line);border-radius:849px;padding:6px 13px;font-size:14px">Limpeza de pele</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600">Pagamento</span><div style="display:flex;flex-wrap:wrap;gap:8px"><span style="background:var(--acc);color:var(--accInk);border-radius:849px;padding:6px 13px;font-size:14px;font-weight:600">[confirmar]</span></div></div>
 </div>
 <div style="flex:1 1 340px;min-width:0;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:18px">
 <b style="font-family:var(--fh);font-weight:800;font-size:26px">Onde estamos</b>
