@@ -38,11 +38,27 @@
     <link rel="preload" href="/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/img/hero-bg.avif" as="image" type="image/avif" fetchpriority="high" />
     <link rel="preload" href="/img/harris.avif" as="image" type="image/avif" fetchpriority="high" />
+    <style>
+      html,body{margin:0;background:#092C1D}
+      .pre-seo{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+      .pre-load{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#092C1D}
+      .pre-load svg{width:64px;height:64px;animation:pre-pulso 1.1s ease-in-out infinite}
+      .pre-load i{position:absolute;margin-top:104px;width:84px;height:2px;background:rgba(216,173,120,.25);overflow:hidden}
+      .pre-load i::after{content:"";display:block;width:34px;height:100%;background:#D8AD78;animation:pre-barra 1s ease-in-out infinite}
+      @keyframes pre-pulso{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1)}}
+      @keyframes pre-barra{from{transform:translateX(-34px)}to{transform:translateX(84px)}}
+      @media (prefers-reduced-motion:reduce){.pre-load svg,.pre-load i::after{animation:none}}
+    </style>
     <script type="module" crossorigin src="/assets/index-BPej41CX.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-BobaIt51.css">
   </head>
   <body>
     <div id="root">
+      <div class="pre-load" role="status" aria-label="Carregando">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 4L36 36H28L20 19 12 36H4L20 4z" stroke="#D8AD78" stroke-width="2.4" stroke-linejoin="round"/><path d="M11 29h18" stroke="#D8AD78" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <i></i>
+      </div>
+      <div class="pre-seo">
       <header><p>Harris Alexandre · Tecnologia e Estratégia Digital</p></header>
       <main>
         <h1>Harris Alexandre: engenharia de software, design e estratégia digital</h1>
@@ -62,6 +78,7 @@
         </ul>
         <p><a href="https://wa.me/55991623923">Falar no WhatsApp</a> · <a href="https://www.linkedin.com/in/harris-alexandre/">LinkedIn</a> · <a href="https://github.com/harrisalexandre">GitHub</a> · <a href="https://www.instagram.com/_harrisalexandre/">Instagram</a></p>
       </main>
+      </div>
     </div>
   </body>
 </html>
