@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Landing Barbearia</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:wght@700;800&family=Alfa+Slab+One&family=Anton&family=Montserrat:wght@700;800&family=Oswald:wght@600;700&family=Barlow+Condensed:wght@600;700;800&family=DM+Serif+Display&family=Cormorant+Garamond:wght@600;700&family=Marcellus&family=Archivo+Black&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.lift{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}.lift:hover{transform:translateY(-6px);box-shadow:0 22px 36px -22px rgba(0,0,0,.55)}
+.cta{transition:transform .2s}.cta:hover{transform:translateY(-2px) scale(1.02)}
+.btn2{transition:transform .2s}.btn2:hover{transform:translateY(-2px)}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%,100%{box-shadow:0 0 0 16px rgba(37,211,102,0)}}
+@keyframes bob{50%{transform:translateY(-10px) rotate(1deg)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes flt{50%{transform:translate(-24px,22px) scale(1.05)}}
+.bar{display:none}
+.dk,.dkf{display:none}
+@media (min-width:1000px){
+.dk{display:block!important}
+.dkf{display:flex!important}
+.sec{max-width:1240px!important;padding-left:48px!important;padding-right:48px!important}
+.sp{padding-top:104px!important;padding-bottom:104px!important}
+.spt{padding-top:100px!important;padding-bottom:24px!important}
+.t2{font-size:clamp(44px,4.3vw,64px)!important}
+.hh{font-size:clamp(54px,5.4vw,84px)!important}
+.hdr{padding-top:16px!important;padding-bottom:16px!important}
+.hdr nav{gap:40px!important;font-size:16px!important}
+.h1w{min-height:780px;gap:80px!important}
+.h1c{flex:1 1 520px!important}
+.h1p{flex:1 1 520px!important}
+.h1photo{max-width:540px!important}
+.h2in{flex-direction:row!important;align-items:stretch!important;gap:72px!important;min-height:860px!important;padding-top:56px!important;padding-bottom:88px!important}
+.h2l{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:24px;justify-content:flex-end}
+.h2panel{flex:0 0 400px;align-self:flex-end}
+.h3in{display:grid!important;grid-template-columns:1.1fr 1fr!important;column-gap:72px!important;align-items:center;padding-top:72px!important;padding-bottom:88px!important}
+.h3t{grid-template-columns:1fr 1fr!important;margin-top:0!important;gap:14px!important}
+.h3t img:first-child{grid-row:span 2;aspect-ratio:3/4!important;height:100%}
+.bg2{flex-direction:row!important;gap:72px!important;align-items:center!important}
+.bl{flex:0 0 42%}
+.gal{grid-template-columns:1.4fr 1fr!important;grid-template-rows:repeat(2,330px)!important;gap:16px!important}
+.gal img{min-height:0!important;aspect-ratio:auto!important;height:100%!important}
+.gal img:first-child{grid-row:span 2}
+.svc{flex-direction:row!important;gap:32px!important;align-items:flex-start!important}
+.svg{flex:1;grid-template-columns:repeat(2,1fr)!important}
+.svp{flex:0 0 390px;position:sticky;top:104px}
+.rev{overflow:visible!important;display:grid!important;grid-template-columns:repeat(3,1fr)!important;scroll-snap-type:none!important;gap:20px!important}
+.faq{flex-direction:row!important;gap:80px!important;align-items:flex-start!important}
+.fl{flex:0 0 34%}
+.fin{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:56px!important}
+.finb{font-size:20px!important;padding:22px 42px!important}
+.stat{font-size:clamp(48px,4.6vw,68px)!important}
+.ftg{display:grid!important}
+}
+@media (max-width:760px){.bar{display:flex}.hm{display:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<!-- Layout: foco em conversão, mobile first. Três aberturas (dividida, foto cheia, tipografia gigante) e quatro temas, um por perfil de barbearia. Esqueleto igual: topo com botão, prova do Google, motivos, serviços com botão Agendar em cada um, passos, avaliações, perguntas, local com Como chegar, chamada final e barra fixa no celular. -->
+<div id="topo" style="{{vars}};width:100%;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif">
+
+<div style="height:8px;background:var(--stripe)"></div>
+
+<header style="position:sticky;top:0;z-index:50;background:var(--hero);color:var(--heroInk);border-bottom:var(--bw) solid var(--line)">
+<div class="sec hdr" style="max-width:1160px;margin:0 auto;padding:10px 20px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:14px">
+<a href="#topo" style="display:flex;align-items:center;gap:10px;min-width:0">
+<img src="{{logo}}" alt="Logo {{nomeCompleto}}" width="44" height="44" style="flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;display:block">
+<span style="display:flex;flex-direction:column;line-height:1.1;min-width:0"><b style="font-family:var(--fh);font-weight:800;font-size:17px">{{nome}}</b><span style="font-size:11px;opacity:.75;letter-spacing:.04em">{{sub}}</span></span>
+</a>
+<nav class="hm" style="display:flex;gap:26px;font-size:15px;font-weight:500"><a href="#servicos">Serviços</a><a href="#como">Como agendar</a><a href="#avaliacoes">Avaliações</a><a href="#local">Onde estamos</a></nav>
+<span class="dk" style="margin-left:auto;font-size:15px;opacity:.85;white-space:nowrap">{{fone}}</span><a class="cta" href="{{waHref}}" target="_blank" rel="noopener" style="flex:none;background:#25D366;color:#052E12;padding:11px 20px;border-radius:849px;font-weight:700;font-size:15px">Agendar</a>
+</div>
+</header>
+
+<sc-if value="{{hv1}}" hint-placeholder-val="{{true}}">
+<section style="position:relative;overflow:hidden;background:var(--hero);color:var(--heroInk)">
+<div style="position:absolute;width:560px;height:560px;right:-240px;top:-80px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--acc),transparent 70%);opacity:.35;animation:flt 14s ease-in-out infinite"></div>
+<div class="sec h1w" style="position:relative;max-width:1160px;margin:0 auto;padding:40px 20px 64px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+<div class="h1c" style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<span style="align-self:flex-start;background:var(--card);color:var(--ink);border:var(--bw) solid var(--line);border-radius:849px;padding:7px 14px;font-size:13px;font-weight:600">{{cidadeLinha}}</span>
+<h1 class="hh" style="margin:0;font-family:var(--fh);font-weight:800;font-size:{{h1Size}};line-height:1.02;letter-spacing:-.03em;text-transform:{{h1Case}};text-wrap:balance"><sc-for list="{{h1}}" as="h" hint-placeholder-count="8"><span style="display:inline-block;animation:up .8s {{h.d}} cubic-bezier(.2,.7,.2,1) backwards;color:{{h.c}};background:{{h.b}};padding:0 .12em;margin:0 -.04em">{{h.w}}</span> </sc-for></h1>
+<p style="margin:0;font-size:18px;line-height:1.55;max-width:50ch;opacity:.88">{{lead}}</p>
+<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+<a class="cta" href="{{waHref}}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#052E12;border-radius:849px;padding:17px 26px;font-weight:700;font-size:17px;box-sizing:border-box;animation:ring 2.4s infinite"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>{{waTexto}}</a>
+<span style="font-size:14px;opacity:.8">{{waLinha}} <sc-if value="{{temAgenda}}" hint-placeholder-val="{{true}}"><a href="{{agHref}}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:600">Ou agende online.</a></sc-if></span>
+</div>
+<div style="color:var(--heroInk)"><span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:15px"><span style="display:flex;gap:3px"><sc-for list="{{stars}}" as="st" hint-placeholder-count="5"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15,9 22,9.5 16.5,14.5 18.2,22 12,18 5.8,22 7.5,14.5 2,9.5 9,9" fill="#F2B327"/></svg></sc-for></span><span><b>{{nota}}</b> · {{aval}} avaliações no Google</span></span></div>
+</div>
+<div class="h1p" style="flex:1 1 320px;min-width:0;display:flex;justify-content:center">
+<div class="h1photo" style="position:relative;width:100%;max-width:460px">
+<img src="{{fHero}}" alt="Foto da {{nomeCompleto}}" style="display:block;aspect-ratio:4/4.8;width:100%;object-fit:cover;border-radius:var(--r);border:var(--bw) solid var(--line);box-sizing:border-box">
+<img class="dk" src="{{fG1}}" alt="" style="position:absolute;right:-70px;top:44px;width:40%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r);border:3px solid var(--hero);box-shadow:0 26px 40px -18px rgba(0,0,0,.7);animation:bob 9s ease-in-out infinite">
+<img class="dk" src="{{fG2}}" alt="" style="position:absolute;left:-86px;bottom:96px;width:34%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--r);border:3px solid var(--hero);box-shadow:0 26px 40px -18px rgba(0,0,0,.7);animation:bob 7s ease-in-out infinite reverse">
+<img src="{{logo}}" alt="" width="92" height="92" style="position:absolute;left:16px;bottom:-26px;width:92px;height:92px;border-radius:50%;border:3px solid var(--hero);box-shadow:0 14px 26px -10px rgba(0,0,0,.6);animation:bob 8s ease-in-out infinite">
+<div style="position:absolute;left:-6px;top:22px;background:var(--card);color:var(--ink);border-radius:849px;padding:10px 16px;font-size:13px;font-weight:700;box-shadow:0 14px 26px -12px rgba(0,0,0,.45);animation:bob 7s ease-in-out infinite">{{nota}} no Google</div>
+<div style="position:absolute;right:-6px;bottom:28px;background:var(--acc);color:var(--accInk);border-radius:849px;padding:10px 16px;font-size:13px;font-weight:700;box-shadow:0 14px 26px -12px rgba(0,0,0,.45);animation:bob 8s ease-in-out infinite reverse">{{chip2}}</div>
+</div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{hv2}}" hint-placeholder-val="{{false}}">
+<section style="position:relative;overflow:hidden;color:var(--heroInk);background:var(--hero)">
+<img src="{{fHero}}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%">
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.94) 100%)"></div>
+<div class="sec h2in" style="position:relative;max-width:1160px;margin:0 auto;padding:36px 20px 56px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px;min-height:680px;justify-content:flex-end">
+<div class="h2l" style="display:flex;flex-direction:column;gap:20px;flex:1 1 auto;min-width:0;justify-content:flex-end">
+<img src="{{logo}}" alt="Logo {{nomeCompleto}}" width="112" height="112" style="width:112px;height:112px;border-radius:50%;border:2px solid var(--acc);margin-bottom:auto;box-shadow:0 18px 30px -12px rgba(0,0,0,.7);animation:bob 8s ease-in-out infinite">
+<span style="align-self:flex-start;border:1px solid var(--acc);color:var(--acc);border-radius:849px;padding:7px 14px;font-size:13px;font-weight:600;background:rgba(0,0,0,.35)">{{cidadeLinha}}</span>
+<h1 class="hh" style="margin:0;font-family:var(--fh);font-weight:800;font-size:{{h1Size}};line-height:1.02;letter-spacing:-.03em;text-transform:{{h1Case}};text-wrap:balance"><sc-for list="{{h1}}" as="h" hint-placeholder-count="8"><span style="display:inline-block;animation:up .8s {{h.d}} cubic-bezier(.2,.7,.2,1) backwards;color:{{h.c}};background:{{h.b}};padding:0 .12em;margin:0 -.04em">{{h.w}}</span> </sc-for></h1>
+<p style="margin:0;font-size:18px;line-height:1.55;max-width:50ch;opacity:.9">{{lead}}</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px">
+<a class="cta" href="{{waHref}}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#052E12;border-radius:849px;padding:17px 26px;font-weight:700;font-size:17px;box-sizing:border-box;animation:ring 2.4s infinite"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>{{waTexto}}</a>
+<a class="btn2" href="#servicos" style="border:1.5px solid var(--heroInk);border-radius:849px;padding:15px 24px;font-weight:600;font-size:16px">Ver serviços</a>
+</div>
+<span style="font-size:14px;opacity:.8">{{waLinha}} <sc-if value="{{temAgenda}}" hint-placeholder-val="{{true}}"><a href="{{agHref}}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:600">Ou agende online.</a></sc-if></span>
+</div>
+<div class="dkf h2panel" style="background:rgba(8,8,8,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--r);padding:30px;display:none;flex-direction:column;gap:18px">
+<b style="font-family:var(--fh);font-weight:800;font-size:26px;letter-spacing:-.01em">Agende agora</b>
+<span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:15px"><span style="display:flex;gap:3px"><sc-for list="{{stars}}" as="st" hint-placeholder-count="5"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15,9 22,9.5 16.5,14.5 18.2,22 12,18 5.8,22 7.5,14.5 2,9.5 9,9" fill="#F2B327"/></svg></sc-for></span><span><b>{{nota}}</b> · {{aval}} avaliações</span></span>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{horarios}}" as="h" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px"><b>{{h.dia}}</b><span style="opacity:.8">{{h.hora}}</span></div></sc-for>
+</div>
+<a class="cta" href="{{waHref}}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#052E12;border-radius:849px;padding:16px 20px;font-weight:700;font-size:17px">{{waTexto}}</a>
+<a class="btn2" href="{{mapHref}}" target="_blank" rel="noopener" style="text-align:center;font-size:15px;font-weight:600;text-decoration:underline">Como chegar</a>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{hv3}}" hint-placeholder-val="{{false}}">
+<section style="position:relative;overflow:hidden;background:var(--hero);color:var(--heroInk)">
+<div class="sec h3in" style="max-width:1160px;margin:0 auto;padding:36px 20px 56px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px">
+<div class="h3l" style="display:flex;flex-direction:column;gap:22px;min-width:0">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px">
+<img src="{{logo}}" alt="Logo {{nomeCompleto}}" width="84" height="84" style="width:84px;height:84px;border-radius:50%;border:2px solid var(--ink);animation:bob 8s ease-in-out infinite"><span style="border:2px solid var(--ink);padding:7px 12px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">{{cidadeLinha}}</span>
+<span style="background:var(--acc);color:var(--accInk);border:2px solid var(--ink);padding:7px 12px;font-size:13px;font-weight:700;transform:rotate(-3deg);animation:bob 6s ease-in-out infinite">{{nota}} no Google · {{aval}} avaliações</span>
+</div>
+<h1 class="hh" style="margin:0;font-family:var(--fh);font-weight:800;font-size:{{h1Size}};line-height:1.02;letter-spacing:-.03em;text-transform:{{h1Case}};text-wrap:balance"><sc-for list="{{h1}}" as="h" hint-placeholder-count="8"><span style="display:inline-block;animation:up .8s {{h.d}} cubic-bezier(.2,.7,.2,1) backwards;color:{{h.c}};background:{{h.b}};padding:0 .12em;margin:0 -.04em">{{h.w}}</span> </sc-for></h1>
+<p style="margin:0;font-size:19px;line-height:1.5;max-width:46ch">{{lead}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center">
+<a class="cta" href="{{waHref}}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#052E12;border-radius:849px;padding:17px 26px;font-weight:700;font-size:17px;box-sizing:border-box;animation:ring 2.4s infinite"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>{{waTexto}}</a>
+<a class="btn2" href="#servicos" style="border:2px solid var(--ink);padding:14px 22px;font-weight:700;font-size:16px;background:var(--acc);color:var(--accInk)">Ver preços</a>
+</div>
+<span style="font-size:14px">{{waLinha}} <sc-if value="{{temAgenda}}" hint-placeholder-val="{{true}}"><a href="{{agHref}}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">Ou agende online.</a></sc-if></span>
+</div>
+<div class="h3t" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px">
+<img src="{{fHero}}" alt="" style="display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border:2px solid var(--ink)">
+<img src="{{fG1}}" alt="" style="display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border:2px solid var(--ink);margin-top:18px">
+<img src="{{fG2}}" alt="" style="display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border:2px solid var(--ink)">
+</div>
+</div>
+</section>
+</sc-if>
+
+<div style="background:var(--acc);color:var(--accInk);overflow:hidden;padding:14px 0;border-block:var(--bw) solid var(--line)">
+<div style="display:flex;width:max-content;animation:mq 30s linear infinite">
+<sc-for list="{{faixa}}" as="t" hint-placeholder-count="14"><span style="display:flex;align-items:center;gap:26px;padding-right:26px;font-family:var(--fh);font-weight:800;font-size:17px;white-space:nowrap;text-transform:uppercase;letter-spacing:.03em">{{t}}<i style="width:6px;height:6px;background:currentColor;display:block"></i></span></sc-for>
+</div>
+</div>
+
+<section style="background:var(--bg)">
+<div class="sec" style="max-width:1160px;margin:0 auto;padding:40px 20px 8px;box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px 28px">
+<sc-for list="{{fatos}}" as="f" hint-placeholder-count="4">
+<div style="border-left:3px solid var(--acc);padding:2px 0 2px 16px;display:flex;flex-direction:column;gap:4px">
+<b class="stat" style="font-family:var(--fh);font-weight:800;font-size:38px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums">{{f.v}}</b>
+<span style="font-size:14px;color:var(--mut);line-height:1.35">{{f.l}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="background:var(--bg)">
+<div class="sec spt" style="max-width:1160px;margin:0 auto;padding:56px 20px 8px;box-sizing:border-box;display:flex;flex-direction:column;gap:26px">
+<div class="bg2" style="display:flex;flex-direction:column;gap:26px">
+<div class="bl" style="display:flex;flex-direction:column;gap:28px">
+<h2 class="t2" style="margin:0;font-family:var(--fh);font-weight:800;font-size:clamp(28px,6vw,44px);line-height:1.08;letter-spacing:-.025em;max-width:16ch">{{porqueTitulo}}</h2>
+<div class="dk" style="display:none;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:28px">
+<div style="display:flex;align-items:baseline;gap:14px"><b style="font-family:var(--fh);font-weight:800;font-size:84px;line-height:1;color:var(--acc)">{{nota}}</b><span style="display:flex;gap:3px"><sc-for list="{{stars}}" as="st" hint-placeholder-count="5"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15,9 22,9.5 16.5,14.5 18.2,22 12,18 5.8,22 7.5,14.5 2,9.5 9,9" fill="#F2B327"/></svg></sc-for></span></div>
+<span style="display:block;margin-top:8px;font-size:16px;color:var(--mut)">{{aval}} avaliações de clientes no Google</span>
+</div>
+</div>
+<div style="flex:1 1 0;min-width:0;display:grid;grid-template-columns:1fr;gap:14px">
+<sc-for list="{{bens}}" as="b" hint-placeholder-count="3">
+<div class="lift" style="background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:row;align-items:flex-start;gap:16px">
+<span style="flex:none;width:40px;height:40px;display:grid;place-items:center;background:var(--acc);color:var(--accInk);border-radius:var(--r)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px"><b style="font-family:var(--fh);font-weight:800;font-size:19px;letter-spacing:-.01em;line-height:1.2">{{b.t}}</b>
+<span style="font-size:15px;line-height:1.5;color:var(--mut)">{{b.x}}</span></div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<sc-if value="{{temGaleria}}" hint-placeholder-val="{{true}}">
+<section style="background:var(--bg)">
+<div class="sec gal" style="max-width:1160px;margin:0 auto;padding:8px 20px 8px;box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+<img src="{{fG1}}" alt="" style="display:block;width:100%;height:100%;min-height:260px;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);border:var(--bw) solid var(--line)">
+<img src="{{fG2}}" alt="" style="display:block;width:100%;height:100%;min-height:260px;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);border:var(--bw) solid var(--line)">
+<img src="{{fG3}}" alt="" style="display:block;width:100%;height:100%;min-height:260px;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);border:var(--bw) solid var(--line)">
+</div>
+</section>
+</sc-if>
+
+<section id="servicos" style="background:var(--bg)">
+<div class="sec sp" style="max-width:1160px;margin:0 auto;padding:56px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:26px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h2 class="t2" style="margin:0;font-family:var(--fh);font-weight:800;font-size:clamp(28px,6vw,44px);line-height:1.08;letter-spacing:-.025em">{{servTitulo}}</h2>
+<p style="margin:0;color:var(--mut);font-size:15px">{{servNota}}</p>
+</div>
+<div class="svc" style="display:flex;flex-direction:column;gap:12px">
+<div class="svg" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;min-width:0">
+<sc-for list="{{servicos}}" as="s" hint-placeholder-count="4">
+<div class="lift" style="background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:row;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 150px;min-width:0;display:flex;flex-direction:column;gap:4px"><b style="font-family:var(--fh);font-weight:800;font-size:20px;letter-spacing:-.01em;line-height:1.2">{{s.nome}}</b><span style="font-size:17px;color:var(--mut);font-variant-numeric:tabular-nums">{{s.preco}}</span></div>
+<a class="cta" href="{{s.href}}" target="_blank" rel="noopener" style="flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;background:#25D366;color:#052E12;border-radius:849px;padding:12px 20px;font-weight:700;font-size:15px">Agendar</a>
+</div>
+</sc-for>
+</div>
+<div class="dk svp" style="display:none;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);overflow:hidden">
+<img src="{{fG2}}" alt="" style="display:block;width:100%;height:300px;object-fit:cover">
+<div style="padding:26px;display:flex;flex-direction:column;gap:14px">
+<b style="font-family:var(--fh);font-weight:800;font-size:24px;line-height:1.15">Escolheu? Agende em um toque.</b>
+<span style="font-size:15px;color:var(--mut);line-height:1.5">O WhatsApp abre com a mensagem pronta. É só enviar.</span>
+<a class="cta" href="{{waHref}}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;background:#25D366;color:#052E12;border-radius:849px;padding:16px 20px;font-weight:700;font-size:17px">{{waTexto}}</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="como" style="background:var(--card);border-block:var(--bw) solid var(--line)">
+<div class="sec sp" style="max-width:1160px;margin:0 auto;padding:56px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:26px">
+<h2 class="t2" style="margin:0;font-family:var(--fh);font-weight:800;font-size:clamp(28px,6vw,44px);line-height:1.08;letter-spacing:-.025em">Agendar leva menos de um minuto.</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
+<sc-for list="{{passos}}" as="p" hint-placeholder-count="3">
+<div style="background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:row;align-items:flex-start;gap:16px">
+<span style="flex:none;width:40px;height:40px;display:grid;place-items:center;background:var(--ink);color:var(--bg);border-radius:var(--r);font-family:var(--fh);font-weight:800;font-size:19px">{{p.n}}</span>
+<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px"><b style="font-family:var(--fh);font-weight:800;font-size:19px;line-height:1.2">{{p.t}}</b>
+<span style="font-size:15px;line-height:1.5;color:var(--mut)">{{p.x}}</span></div>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+<a class="cta" href="{{waHref}}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#052E12;border-radius:849px;padding:17px 26px;font-weight:700;font-size:17px;box-sizing:border-box;animation:ring 2.4s infinite"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>{{waTexto}}</a>
+</div>
+</div>
+</section>
+
+<sc-if value="{{temKids}}" hint-placeholder-val="{{false}}">
+<section style="background:var(--bg)">
+<div class="sec spt" style="max-width:1160px;margin:0 auto;padding:56px 20px 0;box-sizing:border-box">
+<div style="position:relative;overflow:hidden;background:var(--acc);color:var(--accInk);border-radius:var(--r);padding:36px 24px;display:flex;flex-wrap:wrap;gap:30px;align-items:center">
+<div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<span style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Espaço Kids</span>
+<h2 class="t2" style="margin:0;font-family:var(--fh);font-weight:800;font-size:clamp(28px,6vw,44px);line-height:1.08;letter-spacing:-.025em">{{kidsTitulo}}</h2>
+<p style="margin:0;font-size:17px;line-height:1.55;max-width:46ch">{{kidsTexto}}</p>
+<p style="margin:0;font-size:14px;opacity:.85">{{kidsNota}}</p>
+<a class="cta" href="{{kidsHref}}" target="_blank" rel="noopener" style="align-self:flex-start;display:inline-flex;background:#25D366;color:#052E12;border-radius:849px;padding:15px 24px;font-weight:700;font-size:16px">Agendar corte Kids</a>
+</div>
+<div style="flex:1 1 300px;min-width:0;position:relative;min-height:380px;padding-bottom:24px">
+<img src="{{fK1}}" alt="Mascote da Stylo Kids" style="display:block;width:60%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r);border:3px solid var(--accInk);transform:rotate(-3deg);animation:bob 8s ease-in-out infinite">
+<img src="{{fK2}}" alt="Espaço da Stylo Kids" style="position:absolute;right:0;bottom:0;width:54%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r);border:3px solid var(--accInk);transform:rotate(4deg);box-shadow:0 22px 36px -16px rgba(0,0,0,.6);animation:bob 9s ease-in-out infinite reverse">
+</div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<section id="avaliacoes" style="background:var(--bg)">
+<div class="sec sp" style="max-width:1160px;margin:0 auto;padding:56px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="display:flex;gap:3px"><sc-for list="{{stars}}" as="st" hint-placeholder-count="5"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15,9 22,9.5 16.5,14.5 18.2,22 12,18 5.8,22 7.5,14.5 2,9.5 9,9" fill="#F2B327"/></svg></sc-for></span>
+<h2 class="t2" style="margin:0;font-family:var(--fh);font-weight:800;font-size:clamp(28px,6vw,44px);line-height:1.08;letter-spacing:-.025em">{{avalTitulo}}</h2>
+</div>
+<div class="rev" style="display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;min-width:0">
+<sc-for list="{{depoimentos}}" as="d" hint-placeholder-count="3">
+<div class="lift" style="flex:0 0 min(82%,340px);scroll-snap-align:start;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box">
+<p style="margin:0;font-size:16px;line-height:1.55;color:var(--mut)">{{d.texto}}</p>
+<b style="font-size:14px">{{d.autor}}</b>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background:var(--card);border-block:var(--bw) solid var(--line)">
+<div class="sec sp faq" style="max-width:1160px;margin:0 auto;padding:56px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px">
+<div class="fl" style="display:flex;flex-direction:column;gap:20px">
+<h2 class="t2" style="margin:0;font-family:var(--fh);font-weight:800;font-size:clamp(28px,6vw,44px);line-height:1.08;letter-spacing:-.025em">Perguntas rápidas</h2>
+<p class="dk" style="display:none;margin:0;font-size:17px;line-height:1.55;color:var(--mut)">Ficou com dúvida? Chame no WhatsApp e responda na hora.</p>
+<a class="dkf cta" href="{{waHref}}" target="_blank" rel="noopener" style="display:none;align-self:flex-start;align-items:center;justify-content:center;background:#25D366;color:#052E12;border-radius:849px;padding:16px 28px;font-weight:700;font-size:17px">{{waTexto}}</a>
+</div>
+<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{faq}}" as="f" hint-placeholder-count="4">
+<details style="background:var(--bg);border:var(--bw) solid var(--line);border-radius:var(--r);padding:0 20px">
+<summary style="padding:18px 0;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:12px">{{f.q}}<span aria-hidden="true" style="color:var(--mut)">+</span></summary>
+<p style="margin:0 0 18px;color:var(--mut);font-size:16px;line-height:1.55">{{f.a}}</p>
+</details>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="local" style="background:var(--bg)">
+<div class="sec sp" style="max-width:1160px;margin:0 auto;padding:56px 20px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:16px">
+<div style="flex:1 1 340px;min-width:0;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:18px">
+<b class="t3" style="font-family:var(--fh);font-weight:800;font-size:26px">Horários</b>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{horarios}}" as="h" hint-placeholder-count="3"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding:13px 0;border-top:1px solid var(--line);font-size:16px"><b>{{h.dia}}</b><span style="color:var(--mut);font-variant-numeric:tabular-nums">{{h.hora}}</span></div></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{comodidades}}" as="c" hint-placeholder-count="3"><span style="border:var(--bw) solid var(--line);border-radius:849px;padding:6px 13px;font-size:14px">{{c}}</span></sc-for></div>
+</div>
+<div style="flex:1 1 340px;min-width:0;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:18px">
+<b style="font-family:var(--fh);font-weight:800;font-size:26px">Onde estamos</b>
+<div style="display:flex;flex-direction:column;gap:4px;font-size:17px;line-height:1.45"><b>{{end1}}</b><span style="color:var(--mut)">{{end2}}</span></div>
+<div role="img" aria-label="Espaço para o mapa" style="min-height:190px;flex:1 1 auto;border-radius:var(--r);background:repeating-linear-gradient(135deg,var(--ph1) 0 18px,var(--ph2) 18px 36px);border:var(--bw) solid var(--line);display:flex;align-items:flex-end;padding:12px;box-sizing:border-box"><span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--phk)">[ Mapa ]</span></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<a class="btn2" href="{{mapHref}}" target="_blank" rel="noopener" style="background:var(--ink);color:var(--bg);border-radius:849px;padding:15px 22px;font-weight:700;font-size:16px;text-align:center">Como chegar</a>
+<span style="font-size:14px;color:var(--mut)">WhatsApp {{fone}} · Instagram {{ig}}</span>
+</div>
+</div>
+<div class="dkf" style="flex:1 1 300px;min-width:0;background:var(--acc);color:var(--accInk);border-radius:var(--r);padding:28px;display:none;flex-direction:column;gap:16px;justify-content:space-between">
+<img src="{{logo}}" alt="" width="72" height="72" style="width:72px;height:72px;border-radius:50%">
+<b style="font-family:var(--fh);font-weight:800;font-size:30px;line-height:1.1">Fale com a gente.</b>
+<span style="font-size:16px;line-height:1.5">WhatsApp {{fone}}<br>Instagram {{ig}}</span>
+<a class="cta" href="{{waHref}}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;background:#25D366;color:#052E12;border-radius:849px;padding:16px 20px;font-weight:700;font-size:17px">{{waTexto}}</a>
+</div>
+</div>
+</section>
+
+<section style="position:relative;overflow:hidden;background:var(--hero);color:var(--heroInk)">
+<img src="{{fG3}}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45">
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.45))"></div>
+<div class="sec fin" style="position:relative;max-width:1160px;margin:0 auto;padding:64px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:22px;align-items:flex-start;min-width:0">
+<img src="{{logo}}" alt="Logo {{nomeCompleto}}" width="76" height="76" style="width:76px;height:76px;border-radius:50%">
+<h2 class="t2" style="margin:0;font-family:var(--fh);font-weight:800;font-size:clamp(34px,8vw,64px);line-height:1.02;letter-spacing:-.03em;max-width:16ch;text-wrap:balance">{{finalTitulo}}</h2>
+<p style="margin:0;font-size:18px;opacity:.85;max-width:44ch">{{finalTexto}}</p>
+</div>
+<a class="cta finb" href="{{waHref}}" target="_blank" rel="noopener" style="flex:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#052E12;border-radius:849px;padding:17px 26px;font-weight:700;font-size:17px;box-sizing:border-box;animation:ring 2.4s infinite"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>{{waTexto}}</a>
+</div>
+<div class="sec ftg" style="position:relative;max-width:1160px;margin:0 auto;padding:0 20px 36px;box-sizing:border-box;display:none;grid-template-columns:1.4fr 1fr 1.2fr;gap:48px;font-size:15px">
+<div style="display:flex;flex-direction:column;gap:12px"><b style="font-family:var(--fh);font-weight:800;font-size:22px">{{nomeCompleto}}</b><span style="opacity:.8;line-height:1.5;max-width:34ch">{{lead}}</span></div>
+<div style="display:flex;flex-direction:column;gap:10px"><b style="opacity:.6;font-size:13px;letter-spacing:.14em;text-transform:uppercase">Navegação</b><a href="#servicos">Serviços</a><a href="#como">Como agendar</a><a href="#avaliacoes">Avaliações</a><a href="#local">Onde estamos</a></div>
+<div style="display:flex;flex-direction:column;gap:10px"><b style="opacity:.6;font-size:13px;letter-spacing:.14em;text-transform:uppercase">Contato</b><span>WhatsApp {{fone}}</span><span>Instagram {{ig}}</span><span>{{end1}}<br>{{end2}}</span></div>
+</div>
+<div class="sec" style="position:relative;max-width:1160px;margin:0 auto;padding:0 20px 28px;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font-size:13px;opacity:.8"><span>© 2026 {{nomeCompleto}} · {{end1}}, {{end2}}</span><span>Site por Harris Alexandre</span></div>
+</section>
+
+<div class="bar" style="position:sticky;bottom:0;z-index:60;gap:10px;padding:10px 14px;box-sizing:border-box;background:var(--hero);color:var(--heroInk);border-top:var(--bw) solid var(--line)">
+<a class="cta" href="{{waHref}}" target="_blank" rel="noopener" style="flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:8px;background:#25D366;color:#052E12;border-radius:849px;padding:15px;font-weight:700;font-size:16px">{{waTexto}}</a>
+<a class="btn2" href="{{mapHref}}" target="_blank" rel="noopener" style="flex:0 0 auto;border:1.5px solid var(--heroInk);border-radius:849px;padding:13.5px 18px;font-weight:600;font-size:15px">Mapa</a>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"shop":{"editor":"enum","default":"stylo","options":["stylo","depra","maggios","aqn","andress","maragato","reideespada","soares","holy","rarus","offbox"]},"$preview":{"width":1440,"height":6400}}'>
+class Component extends DCLogic {
+renderVals() {
+const PREC = 'R$ [preço]';
+const DEP = [
+{ texto: '[Depoimento real do Google, com o ok do cliente]', autor: '[Nome do cliente]' },
+{ texto: '[Depoimento real do Google, com o ok do cliente]', autor: '[Nome do cliente]' },
+{ texto: '[Depoimento real do Google, com o ok do cliente]', autor: '[Nome do cliente]' }
+];
+const CONF = '[confirmar]';
+const DATA = {
+stylo: { nome: 'Stylo', sub: 'Barbearia & Kids', nomeCompleto: 'Stylo Barbearia & Kids', cidadeLinha: 'Centro de Santa Maria · RS',
+h1: 'Corte de adulto e de *criança,* no mesmo endereço.',
+lead: 'Há mais de 15 anos na Rua Pinheiro Machado, 2781. Nota 5,0 no Google e um espaço Kids só para a criançada.',
+nota: '5,0', aval: '1.432', chip2: 'Espaço Kids',
+ag: ['09:00 · Corte adulto', '09:30 · Corte Kids', '10:00 · Barba', 'Corte Kids'],
+fatos: [['5,0', 'nota no Google'], ['1.432', 'avaliações de clientes'], ['15+', 'anos no Centro de Santa Maria'], ['8,8 mil', 'seguidores no Instagram']],
+servTitulo: 'O que a gente faz, com preço na frente.', servNota: 'Lista completa de extras: [confirmar no AppBarber da Stylo].',
+servicos: ['Corte adulto', 'Barba', 'Corte e barba', 'Corte Kids'],
+agTitulo: 'Escolha o profissional e reserve pelo celular.', agTexto: 'A Stylo já atende por agendamento online, com programa de fidelidade, pacotes e assinaturas. Sem ligar, sem esperar resposta.', agBotao: 'Agendar agora',
+kids: { t: 'A barbearia da criançada.', x: 'Um espaço exclusivo dentro da Stylo, pensado para o conforto das crianças. O corte vira uma experiência tranquila, para os pequenos e para quem leva.', n: 'Segundo o perfil da Stylo no Instagram, é a única barbearia kids de Santa Maria.' },
+avalTitulo: '5,0 em 1.432 avaliações no Google.',
+horarios: [['Segunda a sexta', '9h às 12h · 13h30 às 19h30'], ['Sábado', '9h às 12h · 13h às 18h'], ['Domingo', CONF]],
+comodidades: ['Wi-Fi', 'Estacionamento', 'Acessibilidade', 'Atende crianças'], pagamentos: ['Dinheiro', 'Crédito', 'Débito', 'Pix'],
+end1: 'Rua Pinheiro Machado, 2781', end2: 'Centro · Santa Maria · RS', fone: '(55) 99924-7584', ig: '@stylobarbeariasm' },
+depra: { nome: 'Deprá', sub: 'Barber Club', nomeCompleto: 'Deprá Barber Club', cidadeLinha: 'Centro de Santa Maria · RS',
+h1: 'Seu corte de sempre, com *hora marcada* no Centro.',
+lead: 'Barbearia na Torre Bondade, Venâncio Aires, 1434. Nota 5,0 em 147 avaliações no Google e agendamento online.',
+nota: '5,0', aval: '147', chip2: 'Agenda online',
+ag: ['09:00 · Corte', '09:45 · Barba', '10:30 · Corte e barba', 'Corte'],
+fatos: [['5,0', 'nota no Google'], ['147', 'avaliações de clientes'], ['2,8 mil', 'seguidores no Instagram'], ['Online', 'agendamento pelo celular']],
+servTitulo: 'Serviços e valores, sem surpresa.', servNota: 'Lista completa e valores: [confirmar com o cliente].',
+servicos: ['Corte', 'Barba', 'Corte e barba', 'Sobrancelha'],
+agTitulo: 'Reserve seu horário em poucos toques.', agTexto: 'A Deprá atende por agendamento online. Escolha o barbeiro e o horário sem precisar ligar.', agBotao: 'Agendar agora',
+avalTitulo: '5,0 em 147 avaliações no Google.',
+horarios: [['Sexta-feira', 'abre às 9h'], ['Demais dias', CONF], ['Domingo', CONF]],
+comodidades: ['Agenda online', 'Equipe de barbeiros', 'Centro de Santa Maria'], pagamentos: [CONF],
+end1: 'Venâncio Aires, 1434 · Sala 104B1', end2: 'Torre Bondade · Centro · Santa Maria · RS', fone: '(55) 99687-3828', ig: '@deprabarberclub' },
+maggios: { nome: "Maggio's", sub: 'Barber', nomeCompleto: "Maggio's Barber", cidadeLinha: 'Camobi · Santa Maria · RS',
+h1: 'Há *9 anos* cortando em Camobi.',
+lead: 'Cortes adultos e infantis, barba, coloração, limpeza de pele e sobrancelha. Atendimento de segunda a sábado, com app para agendar.',
+nota: '4,8', aval: '98', chip2: 'Desde 9 anos',
+ag: ['09:00 · Corte adulto', '09:40 · Corte infantil', '10:20 · Barba', 'Corte infantil'],
+fatos: [['4,8', 'nota no Google'], ['98', 'avaliações de clientes'], ['9 anos', 'de história em Santa Maria'], ['2,3 mil', 'seguidores no Instagram']],
+servTitulo: 'Tudo para cabelo, barba e pele.', servNota: 'Valores: [confirmar com o cliente].',
+servicos: ['Cortes adultos e infantis', 'Barbas', 'Coloração e descoloração', 'Limpeza de pele e sobrancelha'],
+agTitulo: 'Agende pelo app ou pelo WhatsApp.', agTexto: 'A Maggio\'s tem aplicativo próprio para agendar. Escolha o serviço, o barbeiro e o horário.', agBotao: 'Agendar agora',
+avalTitulo: '4,8 em 98 avaliações no Google.',
+horarios: [['Segunda a sábado', CONF], ['Domingo', CONF]],
+comodidades: ['App de agendamento', 'Cortes infantis', 'Limpeza de pele'], pagamentos: [CONF],
+end1: 'Rua Erly de Almeida Lima, 160', end2: 'Camobi · Santa Maria · RS · ao lado da Eviglas', fone: '(55) 3317-4815', ig: '@maggiosbarber' },
+aqn: { nome: 'AQN', sub: 'Barbearia', nomeCompleto: 'AQN Barbearia', cidadeLinha: 'Noal · Santa Maria · RS',
+h1: 'Cabelo, barba e bigode levados *a sério.*',
+lead: 'Barbearia na Avenida Dois de Novembro, 1395. Nota 5,0 em mais de 200 avaliações no Booksy e agendamento online.',
+nota: '5,0', aval: '80', chip2: 'Agenda online',
+ag: ['10:00 · Cabelo', '10:40 · Barba', '11:20 · Bigode', 'Cabelo'],
+fatos: [['5,0', 'nota no Google'], ['203', 'avaliações no Booksy'], ['R$ 20 a 200', 'faixa de preço no Booksy'], ['10h às 22h', 'horário de hoje no Booksy']],
+servTitulo: 'Serviços e valores.', servNota: 'Valores exatos: [confirmar no Booksy da AQN].',
+servicos: ['Cabelo', 'Barba', 'Bigode', 'Combos'],
+agTitulo: 'Agende 24 horas por dia.', agTexto: 'A AQN recebe agendamentos online pelo Booksy, a qualquer hora.', agBotao: 'Agendar agora',
+avalTitulo: '5,0 em 203 avaliações no Booksy.',
+horarios: [['Todos os dias', '10h às 22h (Booksy)'], ['Domingo', CONF]],
+comodidades: ['Agenda online', 'Atende até as 22h'], pagamentos: [CONF],
+end1: 'Av. Dois de Novembro, 1395', end2: 'Noal · Santa Maria · RS', fone: '(55) 98436-8845', ig: '@aqn.barbearia' },
+andress: { nome: 'Andress', sub: 'Barbearia', nomeCompleto: 'Barbearia do Andress', cidadeLinha: 'Centro de Santa Maria · RS',
+h1: 'Corte de qualidade, bem no *Calçadão.*',
+lead: 'Barbearia do Andress, no Calçadão Salvador Isaia, 1263. Mais de 15 mil seguidores no Instagram e nota 5,0 no Google.',
+nota: '5,0', aval: '180', chip2: '15 mil no Instagram',
+ag: ['09:00 · Corte', '09:40 · Barba', '10:20 · Corte e barba', 'Corte'],
+fatos: [['5,0', 'nota no Google'], ['180', 'avaliações de clientes'], ['15 mil', 'seguidores no Instagram'], ['Calçadão', 'no coração do Centro']],
+servTitulo: 'Serviços e valores.', servNota: 'Lista e valores: [confirmar com o cliente].',
+servicos: ['Corte', 'Barba', 'Corte e barba', 'Acabamento'],
+agTitulo: 'Agende seu horário.', agTexto: 'Escolha o serviço e o horário e garanta sua vaga na Barbearia do Andress.', agBotao: 'Agendar agora',
+avalTitulo: '5,0 em 180 avaliações no Google.',
+horarios: [['Segunda a sábado', CONF], ['Domingo', CONF]],
+comodidades: ['Calçadão', 'Centro'], pagamentos: [CONF],
+end1: 'Calçadão Salvador Isaia, 1263 · Sala 112', end2: 'Centro · Santa Maria · RS', fone: '(55) 98408-5326', ig: '@barbeariadoandress' },
+maragato: { nome: 'Maragato', sub: 'Barbearia', nomeCompleto: 'Maragato Barbearia', cidadeLinha: 'Nossa Sra. de Lourdes · Santa Maria · RS',
+h1: 'Barbearia *tradicional,* com tesoura e navalha.',
+lead: 'Corte e barba com tradição, na Rua Otávio Alves de Oliveira, 268. Nota 5,0 no Google e agendamento online pelo Booksy.',
+nota: '5,0', aval: '190', chip2: 'Agenda online',
+ag: ['09:00 · Corte', '09:40 · Barba', '10:20 · Corte e barba', 'Corte'],
+fatos: [['5,0', 'nota no Google'], ['190', 'avaliações de clientes'], ['R$ 25 a 150', 'faixa de preço no Booksy'], ['2,4 mil', 'seguidores no Instagram']],
+servTitulo: 'Serviços e valores.', servNota: 'Valores exatos: [confirmar no Booksy da Maragato].',
+servicos: ['Corte', 'Barba', 'Corte e barba', 'Bigode'],
+agTitulo: 'Reserve online, a qualquer hora.', agTexto: 'A Maragato recebe agendamentos pelo Booksy, 24 horas por dia.', agBotao: 'Agendar agora',
+avalTitulo: '5,0 em 190 avaliações no Google.',
+horarios: [['Segunda a sábado', CONF], ['Domingo', CONF]],
+comodidades: ['Agenda online', 'Barbearia tradicional'], pagamentos: [CONF],
+end1: 'Rua Otávio Alves de Oliveira, 268', end2: 'Nossa Sra. de Lourdes · Santa Maria · RS', fone: CONF, ig: '@barbeariamaragato' },
+reideespada: { nome: 'Rei de Espada', sub: 'Barbearia', nomeCompleto: 'Barbearia Rei de Espada', cidadeLinha: 'Centro de Santa Maria · RS',
+h1: 'Corte e barba com *tratamento de rei.*',
+lead: 'Barbearia na Rua André Marques, 598. Nota 4,9 no Google, 5,0 em 342 avaliações no Booksy e agendamento online.',
+nota: '4,9', aval: '136', chip2: 'Agenda online',
+ag: ['09:00 · Corte', '09:40 · Barba', '10:20 · Corte e barba', 'Corte'],
+fatos: [['4,9', 'nota no Google'], ['342', 'avaliações no Booksy'], ['R$ 5 a 100', 'faixa de preço no Booksy'], ['2,9 mil', 'seguidores no Instagram']],
+servTitulo: 'Serviços e valores.', servNota: 'Valores exatos: [confirmar no Booksy da Rei de Espada].',
+servicos: ['Corte', 'Barba', 'Corte e barba', 'Sobrancelha'],
+agTitulo: 'Escolha o barbeiro e o horário.', agTexto: 'A Rei de Espada recebe agendamentos online pelo Booksy.', agBotao: 'Agendar agora',
+avalTitulo: '4,9 em 136 avaliações no Google.',
+horarios: [['Sexta-feira', 'abre às 9h'], ['Demais dias', CONF]],
+comodidades: ['Agenda online', 'Centro'], pagamentos: [CONF],
+end1: 'Rua André Marques, 598', end2: 'Centro · Santa Maria · RS', fone: CONF, ig: '@barbeariareideespada' },
+soares: { nome: 'Soares', sub: 'Barbearia', nomeCompleto: 'Barbearia Soares', cidadeLinha: 'Duque de Caxias · Santa Maria · RS',
+h1: 'Seu melhor estilo, com *agenda no celular.*',
+lead: 'Barbearia na Avenida Ângelo Bolson, 417. Nota 5,0 no Google e agendamento por WhatsApp ou aplicativo.',
+nota: '5,0', aval: '36', chip2: 'Agenda online',
+ag: ['09:00 · Corte', '09:40 · Barba', '10:20 · Corte e barba', 'Corte'],
+fatos: [['5,0', 'nota no Google'], ['36', 'avaliações de clientes'], ['9h às 19h', 'atendimento às segundas'], ['700', 'seguidores no Instagram']],
+servTitulo: 'Serviços e valores.', servNota: 'Lista e valores: [confirmar no AppBarber da Soares].',
+servicos: ['Corte', 'Barba', 'Corte e barba', 'Sobrancelha'],
+agTitulo: 'Agende pelo app ou pelo WhatsApp.', agTexto: 'A Soares atende por agendamento no AppBarber e também pelo WhatsApp.', agBotao: 'Agendar agora',
+avalTitulo: '5,0 em 36 avaliações no Google.',
+horarios: [['Segunda-feira', '9h às 19h'], ['Terça a sábado', CONF], ['Domingo', CONF]],
+comodidades: ['Agenda online', 'WhatsApp'], pagamentos: [CONF],
+end1: 'Av. Ângelo Bolson, 417', end2: 'Duque de Caxias · Santa Maria · RS', fone: '(55) 99679-1992', ig: '@barbeariasoares_sm' },
+holy: { nome: 'The Holy', sub: 'Barbearia', nomeCompleto: 'The Holy Barbearia', cidadeLinha: 'Nossa Sra. de Lourdes · Santa Maria · RS',
+h1: 'Corte na tesoura, *acabamento no detalhe.*',
+lead: 'Barbearia na Rua Dezenove de Novembro, 81. Nota 5,0 em 106 avaliações no Google. O perfil se apresenta como Barbearia Destaque 2024/2025.',
+nota: '5,0', aval: '106', chip2: 'Destaque 2024/2025',
+ag: ['09:00 · Corte', '09:40 · Barba', '10:20 · Corte e barba', 'Corte'],
+fatos: [['5,0', 'nota no Google'], ['106', 'avaliações de clientes'], ['1,4 mil', 'seguidores no Instagram'], ['2024/25', 'barbearia destaque, segundo o perfil']],
+servTitulo: 'Serviços e valores.', servNota: 'Lista e valores: [confirmar com o cliente].',
+servicos: ['Corte na tesoura', 'Barba', 'Corte e barba', 'Degradê'],
+agTitulo: 'Agende pelo link ou pelo WhatsApp.', agTexto: 'A The Holy recebe agendamentos pelo link do Instagram e pelo WhatsApp.', agBotao: 'Agendar agora',
+avalTitulo: '5,0 em 106 avaliações no Google.',
+horarios: [['Sexta-feira', 'abre às 9h'], ['Demais dias', CONF]],
+comodidades: ['Agenda por link', 'WhatsApp'], pagamentos: [CONF],
+end1: 'Rua Dezenove de Novembro, 81', end2: 'Nossa Sra. de Lourdes · próximo à Av. Fernando Ferrari', fone: '(55) 99120-6520', ig: '@theholybarbearia' },
+rarus: { nome: 'Rarus', sub: 'Barbearia e Visagismo', nomeCompleto: 'Rarus Barbearia e Visagismo', cidadeLinha: 'Centro de Santa Maria · RS',
+h1: 'O corte pensado para o *seu rosto.*',
+lead: 'Barbearia e visagismo na Rua Coronel Niederauer, 1271. Nota 4,9 no Google e agendamento pelo Instagram.',
+nota: '4,9', aval: '64', chip2: 'Visagismo',
+ag: ['09:00 · Visagismo', '09:50 · Corte', '10:30 · Barba', 'Corte com visagismo'],
+fatos: [['4,9', 'nota no Google'], ['64', 'avaliações de clientes'], ['1,9 mil', 'seguidores no Instagram'], ['Visagismo', 'especialidade da casa']],
+servTitulo: 'Serviços e valores.', servNota: 'Lista e valores: [confirmar com o cliente].',
+servicos: ['Consultoria de visagismo', 'Corte', 'Barba', 'Corte e barba'],
+agTitulo: 'Agende sua experiência.', agTexto: 'A Rarus recebe agendamentos pelo link do Instagram.', agBotao: 'Agendar agora',
+avalTitulo: '4,9 em 64 avaliações no Google.',
+horarios: [['Segunda-feira', 'reabre às 13h30'], ['Demais dias', CONF]],
+comodidades: ['Visagismo', 'Centro'], pagamentos: [CONF],
+end1: 'Rua Cel. Niederauer, 1271', end2: 'Centro · Santa Maria · RS', fone: '(55) 99133-45[confirmar]', ig: '@rarussantamaria' },
+offbox: { nome: 'Off Box', sub: 'Barbearia', nomeCompleto: 'Off Box Barbearia', cidadeLinha: 'Centro de Santa Maria · RS',
+h1: 'Barbearia no Centro, com *agenda direto no Instagram.*',
+lead: 'Barbearia na Rua dos Andradas, 1175. Nota 4,9 em 146 avaliações no Google. Agende pelo link, pelo Instagram ou pelo WhatsApp.',
+nota: '4,9', aval: '146', chip2: 'Agenda no Instagram',
+ag: ['09:00 · Corte', '09:40 · Barba', '10:20 · Corte e barba', 'Corte'],
+fatos: [['4,9', 'nota no Google'], ['146', 'avaliações de clientes'], ['2,1 mil', 'seguidores no Instagram'], ['Instagram', 'agendamento direto no perfil']],
+servTitulo: 'Serviços e valores.', servNota: 'Lista e valores: [confirmar com o cliente].',
+servicos: ['Corte', 'Barba', 'Corte e barba', 'Depilação com cera'],
+agTitulo: 'Agende pelo link ou pelo Instagram.', agTexto: 'A Off Box recebe agendamentos pelo link do perfil, direto no Instagram e pelo WhatsApp.', agBotao: 'Agendar agora',
+avalTitulo: '4,9 em 146 avaliações no Google.',
+horarios: [['Segunda a sábado', CONF], ['Domingo', CONF]],
+comodidades: ['Agenda por link', 'Instagram', 'WhatsApp'], pagamentos: [CONF],
+end1: 'Rua dos Andradas, 1175', end2: 'Centro · Santa Maria · RS · em frente ao prédio 1212', fone: '(55) 99716-9462', ig: '@offbox_barbearia' }
+};
+
+const EXTRA = {
+stylo: { hero: 3, wa: '5555999247584', agenda: 'https://mono.direct/stylobarbearia', caps: true, bens: [['Família toda num lugar só', 'Corte de adulto e de criança no mesmo endereço, no Centro.'], ['Espaço Kids exclusivo', 'Ambiente pensado para o conforto das crianças.'], ['Agenda online', 'Fidelidade, pacotes e assinaturas no mesmo app.']], ov: {} },
+depra: { hero: 2, wa: '5555996873828', agenda: 'https://contate.me/deprabarbearia', caps: false, bens: [['10 anos de tradição', 'Tradição, cultura e atendimento de excelência.'], ['App próprio', 'Agende e acompanhe pelo App Deprá.'], ['Equipe de barbeiros', 'Escolha o profissional e o horário.']], ov: { h1: 'Tradição e atendimento de *excelência* há 10 anos.', lead: 'Barbearia na Torre Bondade, Venâncio Aires, 1434. Nota 5,0 em 147 avaliações no Google, app próprio e equipe de barbeiros.', chip2: 'App Deprá', fatos: [['5,0', 'nota no Google'], ['147', 'avaliações de clientes'], ['10 anos', 'consolidados no mercado'], ['2,8 mil', 'seguidores no Instagram']] } },
+maggios: { hero: 1, wa: '5551989467863', agenda: 'https://maggiosbarber.app.bemp.online', caps: false, bens: [['9 anos de casa', 'Referência em Santa Maria há 9 anos.'], ['Para a família', 'Cortes adultos e infantis.'], ['Mais que corte', 'Barba, coloração, limpeza de pele e sobrancelha.']], ov: { chip2: 'App próprio' } },
+aqn: { hero: 3, wa: '5555984368845', agenda: 'https://aqnbarbearia.booksy.com/a', caps: true, bens: [['Preço na mesa', 'Tabela de preços aberta, sem surpresa no caixa.'], ['Atende até as 22h', 'Horário de hoje no Booksy: 10h às 22h.'], ['Nota 5,0', '203 avaliações no Booksy.']], ov: { h1: 'Corte a partir de *R$ 44,90.* Agenda até as 22h.', lead: 'Barbearia na Av. Dois de Novembro, 1395, no Noal, desde 2016. Nota 5,0 em 203 avaliações no Booksy, preços claros e agenda online.', chip2: 'Desde 2016', fatos: [['5,0', 'nota no Google'], ['203', 'avaliações no Booksy'], ['Desde 2016', 'de estrada em Santa Maria'], ['R$ 44,90', 'o corte de cabelo']], servTitulo: 'Preço justo, tabela na mão.', servNota: 'Tabela publicada no Instagram da AQN em setembro de 2026. [Confirmar se segue atual.]', servicos: [['Cabelo', 'R$ 44,90'], ['Barba', 'R$ 34,90'], ['Cabelo + barba', 'R$ 74,90'], ['Cabelo + barba + sobrancelha', 'R$ 89,90'], ['Acabamento', 'R$ 29,90'], ['Sobrancelha', 'R$ 14,90'], ['Platinado', 'R$ 159,90'], ['Luzes', 'R$ 119,90'], ['Pigmentação', 'R$ 44,90']] } },
+andress: { hero: 2, wa: '5555984085326', agenda: 'https://online.maapp.com.br/BARBEARIADOANDRESS', caps: true, bens: [['Assinatura mensal', 'Mais de 600 membros no clube.'], ['Desde 2017', 'Experiência de verdade em Santa Maria.'], ['Referência no Instagram', 'Mais de 15 mil seguidores.']], ov: { h1: 'Sua barbearia *por assinatura.*', lead: 'Mais de 600 membros no clube de assinatura da Barbearia do Andress. Corte e barba com hora marcada, desde 2017.', chip2: '+600 membros', cidadeLinha: 'Santa Maria Shopping · RS', fatos: [['600+', 'membros da assinatura'], ['5,0', 'nota no Google'], ['2017', 'desde, em Santa Maria'], ['15 mil', 'seguidores no Instagram']], servicos: ['Assinatura mensal', 'Corte', 'Barba', 'Corte e barba'], end1: 'Santa Maria Shopping', end2: 'Santa Maria · RS · [confirmar endereço atual]' } },
+maragato: { hero: 3, wa: '', agenda: 'https://bit.ly/AgendaMaragatoBarbearia', caps: true, bens: [['Barbearia tradicional', 'Tesoura, navalha e atendimento de verdade.'], ['Corte guri e Dia do noivo', 'Serviços para a criançada e para o grande dia.'], ['Agenda online', 'Pelo link ou pelo aplicativo.']], ov: { h1: 'Teu corte, teu *estilo.* Com tradição.', lead: 'Corte e barba com tradição, na Rua Guilherme João Fabrin, 268. Nota 5,0 no Google e agendamento online.', cidadeLinha: 'Santa Maria · RS', servicos: ['Corte', 'Corte guri (infantil)', 'Barba', 'Dia do noivo'], end1: 'Rua Guilherme João Fabrin, 268', end2: 'Santa Maria · RS' } },
+reideespada: { hero: 1, wa: '', agenda: '', caps: true, bens: [['Clientes desde 2020', 'O perfil guarda histórias de clientes de 2020 a 2026.'], ['Agenda online', 'Booksy, com nota 5,0 em 342 avaliações.'], ['Nota 4,9 no Google', '136 avaliações de clientes.']], ov: { h1: 'Barba, cabelo e *amizade.*', lead: 'Barbearia na Rua André Marques, 598. Nota 4,9 no Google, 5,0 em 342 avaliações no Booksy e agenda online.' } },
+soares: { hero: 2, wa: '5555996791992', agenda: 'https://linktr.ee/soaresbarbearia2018', caps: false, bens: [['Agenda no app e no WhatsApp', 'Escolha como prefere marcar.'], ['Nota 5,0', '36 avaliações no Google.'], ['Atende às segundas', 'Das 9h às 19h.']], ov: { h1: 'Seu melhor *estilo,* na hora marcada.' } },
+holy: { hero: 2, wa: '5555991206520', agenda: 'https://client.tuagenda.com/c/TheHolyBarbearia', caps: false, size: 'clamp(46px,10vw,88px)', bens: [['Barbearia destaque', 'Se apresenta como destaque 2024/2025.'], ['The Holy Kids', 'Atendimento infantil no mesmo lugar.'], ['Agenda pelo link', 'Ou direto no WhatsApp.']], ov: { servicos: ['Corte na tesoura', 'Barba', 'Corte e barba', 'Corte Kids'] } },
+rarus: { hero: 1, wa: '', waDireto: 'https://wa.me/message/FHM6XANNCGMNK1', agenda: '', caps: false, bens: [['Visagismo', 'O corte pensado para o formato do seu rosto.'], ['Experiência completa', 'Barbearia e visagismo no Centro.'], ['Nota 4,9 no Google', '64 avaliações de clientes.']], ov: { end1: 'Rua Cel. Niederauer, 1271', fone: '[número a confirmar]' } },
+offbox: { hero: 3, wa: '5555997169462', agenda: 'https://cutt.ly/VmtYPIX', caps: true, bens: [['Agenda no Instagram', 'Pelo link, no direct ou no WhatsApp.'], ['Nota 4,9 no Google', '146 avaliações de clientes.'], ['No Centro', 'Rua dos Andradas, 1175.']], ov: { h1: 'Corte e barba com *atitude,* no Centro.', lead: 'Barbearia na Rua dos Andradas, 1175, em frente ao prédio 1212. Nota 4,9 em 146 avaliações no Google. Agende pelo link, pelo Instagram ou pelo WhatsApp.' } }
+};
+const TEMAS = {
+stylo: '--bg:#060C1C;--card:#0E1A38;--ink:#F5F2EA;--mut:#A7B3CC;--line:#1E2F5A;--acc:#F2C14E;--accInk:#0B1330;--hero:#040919;--heroInk:#F5F2EA;--wc:#0B1330;--wb:#F2C14E;--fh:Montserrat,sans-serif;--r:6px;--bw:2px;--stripe:repeating-linear-gradient(135deg,#E03A3A 0 14px,#F5F2EA 14px 28px,#2038C8 28px 42px,#F5F2EA 42px 56px);--ph1:#0E1A38;--ph2:#0A1530;--phk:#8FA3BF',
+depra: '--bg:#0B0A09;--card:#151311;--ink:#EFE6D2;--mut:#ABA08C;--line:#2B2722;--acc:#D9822B;--accInk:#130B03;--hero:#080706;--heroInk:#EFE6D2;--wc:#E8923A;--wb:transparent;--fh:"Playfair Display",serif;--r:2px;--bw:1px;--stripe:transparent;--ph1:#1A1713;--ph2:#12100D;--phk:#8C8271',
+maggios: '--bg:#0C0D0B;--card:#151712;--ink:#F1EBDD;--mut:#AAA793;--line:#2A2D22;--acc:#D8A532;--accInk:#15110A;--hero:#090A08;--heroInk:#F1EBDD;--wc:#D8A532;--wb:transparent;--fh:"Alfa Slab One",serif;--r:4px;--bw:1px;--stripe:transparent;--ph1:#1B1E16;--ph2:#13150F;--phk:#8F8C78',
+aqn: '--bg:#0D0D0D;--card:#171717;--ink:#FFFFFF;--mut:#B3B3B3;--line:#2E2E2E;--acc:#FFC400;--accInk:#111111;--hero:#0A0A0A;--heroInk:#FFFFFF;--wc:#111111;--wb:#FFC400;--fh:Anton,sans-serif;--r:2px;--bw:2px;--stripe:transparent;--ph1:#1C1C1C;--ph2:#141414;--phk:#8A8A8A',
+andress: '--bg:#080808;--card:#121212;--ink:#F2F2F2;--mut:#A6A6A6;--line:#2A2A2A;--acc:#F2F2F2;--accInk:#0A0A0A;--hero:#000000;--heroInk:#F2F2F2;--wc:#0A0A0A;--wb:#F2F2F2;--fh:Montserrat,sans-serif;--r:2px;--bw:1px;--stripe:transparent;--ph1:#161616;--ph2:#0F0F0F;--phk:#8A8A8A',
+maragato: '--bg:#0B0909;--card:#161111;--ink:#F5EEEE;--mut:#B3A7A7;--line:#2D2222;--acc:#C4161C;--accInk:#FFFFFF;--hero:#070505;--heroInk:#F5EEEE;--wc:#FFFFFF;--wb:#C4161C;--fh:Oswald,sans-serif;--r:2px;--bw:2px;--stripe:transparent;--ph1:#1B1313;--ph2:#130D0D;--phk:#9A8A8A',
+reideespada: '--bg:#0A0A0A;--card:#141414;--ink:#F1EFE9;--mut:#A9A69E;--line:#2B2B2B;--acc:#E9E4D6;--accInk:#0A0A0A;--hero:#050505;--heroInk:#F1EFE9;--wc:#E2453F;--wb:transparent;--fh:"Barlow Condensed",sans-serif;--r:3px;--bw:1px;--stripe:transparent;--ph1:#181818;--ph2:#101010;--phk:#8F8C84',
+soares: '--bg:#0A0A0B;--card:#141416;--ink:#F4F2EF;--mut:#A8A7A5;--line:#29292C;--acc:#D32F2F;--accInk:#FFFFFF;--hero:#070708;--heroInk:#F4F2EF;--wc:#FF6060;--wb:transparent;--fh:"DM Serif Display",serif;--r:2px;--bw:1px;--stripe:repeating-linear-gradient(135deg,#D32F2F 0 14px,#F4F2EF 14px 28px,#1D4E9C 28px 42px,#F4F2EF 42px 56px);--ph1:#18181B;--ph2:#101012;--phk:#8D8C8A',
+holy: '--bg:#0A0907;--card:#15110D;--ink:#F1E7D6;--mut:#AC9F8B;--line:#2C241B;--acc:#C48B3F;--accInk:#150E05;--hero:#070605;--heroInk:#F1E7D6;--wc:#D9A056;--wb:transparent;--fh:"Cormorant Garamond",serif;--r:2px;--bw:1px;--stripe:transparent;--ph1:#1A1510;--ph2:#120E0A;--phk:#8F8168',
+rarus: '--bg:#09090A;--card:#131314;--ink:#F3F0EA;--mut:#A9A7A2;--line:#27272B;--acc:#D8C28A;--accInk:#14110A;--hero:#060607;--heroInk:#F3F0EA;--wc:#D8C28A;--wb:transparent;--fh:Marcellus,serif;--r:2px;--bw:1px;--stripe:transparent;--ph1:#171718;--ph2:#0F0F10;--phk:#8E8C87',
+offbox: '--bg:#0B0B0B;--card:#151515;--ink:#F5F5F2;--mut:#B0B0AA;--line:#2B2B2B;--acc:#E5322D;--accInk:#FFFFFF;--hero:#070707;--heroInk:#F5F5F2;--wc:#FFFFFF;--wb:#E5322D;--fh:"Archivo Black",sans-serif;--r:0px;--bw:2px;--stripe:transparent;--ph1:#1A1A1A;--ph2:#111111;--phk:#8C8C86'
+};
+const FOTOS = {
+stylo: { hero: '/_blob/f4e2e4929b520572bbdb34a2a0efcc5e', g: ['/_blob/8782c3ec63e07ccb2a1d57792db7b3f7', '/_blob/fd14c0d823c6880237a79fa645a68b53', '/_blob/75fffb0788933c66b4cce532fd00d358'], logo: '/_blob/bf56bcbd7aee3aa6ccf41cb8c3e07ecc', kids: ['/_blob/6d57a1b704b227f0dc6674db30d4d711', '/_blob/75fffb0788933c66b4cce532fd00d358'] },
+depra: { hero: '/_blob/71a3ffb4cad997a3bc818097096876a0', g: ['/_blob/100e2a6d1f225fb9fff856dc3d968ff6', '/_blob/ac8bd9a4c29182995a9f0c097b99f0f8', '/_blob/d217ccf7df3afc3890b5c878524c1d22'], logo: '/_blob/daf92c130572540f8e89d1f41e7ac860' },
+maggios: { hero: '/_blob/b3056ba1ce9afcdce7abf4663dee3381', g: ['/_blob/81a732f24b65e479f6bfe659bb226ba3', '/_blob/d217ccf7df3afc3890b5c878524c1d22', '/_blob/6df1ae11223c7d976143b477d376a6c8'], logo: '/_blob/4aff9b7f2a711d68b3d88af19939cbd9' },
+aqn: { hero: '/_blob/7ba297aaa6836ff119caf75cffb4eea2', g: ['/_blob/6df1ae11223c7d976143b477d376a6c8', '/_blob/8594275cf2c1aee97f2c2f8e8ac6b386', '/_blob/12b5dd013575c502df4eaf32f55d7b2b'], logo: '/_blob/9db72efd1136ca0a8ecb10513f50eb5b' },
+andress: { hero: '/_blob/e37d5d7313fb4383acb894f30e086619', g: ['/_blob/9f100d29ab47e996410adb50c176ef6e', '/_blob/70f371f437564f0b329ac57674762855', '/_blob/9027f545786c8b2301cd2ccd26e7ddc3'], logo: '/_blob/6cea7258a7c42b0271c4873f8e9673c3' },
+maragato: { hero: '/_blob/bd87ea5d3f463599da6710bad7a132c6', g: ['/_blob/768371da44644d53ac1a74b4073bdf62', '/_blob/8594275cf2c1aee97f2c2f8e8ac6b386', '/_blob/d217ccf7df3afc3890b5c878524c1d22'], logo: '/_blob/7334c23187113b534e23f48fde069cca' },
+reideespada: { hero: '/_blob/8d5c3bda8c03e3fcbaeb31a5dcc75b78', g: ['/_blob/70eed9c6e2e74991248578beb6fdfd9b', '/_blob/ac8bd9a4c29182995a9f0c097b99f0f8', '/_blob/7ba297aaa6836ff119caf75cffb4eea2'], logo: '/_blob/91c792d3670e3870caf86879c0463b95' },
+soares: { hero: '/_blob/79f063d0b0691b8e34d19eed83c6e438', g: ['/_blob/53905b7633da48543278db67c944bf11', '/_blob/4fb7610043a6f5ff743b49874f9a421f', '/_blob/8594275cf2c1aee97f2c2f8e8ac6b386'], logo: '/_blob/764ed2bb674b782547971b6d589b881c' },
+holy: { hero: '/_blob/0fa7c32758070e0888ad19d9b60a0be5', g: ['/_blob/9027f545786c8b2301cd2ccd26e7ddc3', '/_blob/d217ccf7df3afc3890b5c878524c1d22', '/_blob/768371da44644d53ac1a74b4073bdf62'], logo: '/_blob/f08537e785f26089f517624674139717' },
+rarus: { hero: '/_blob/20f7334d79e2e49f234e8cbddede6e93', g: ['/_blob/fbd7d2233702740efcc81306d6cc92dc', '/_blob/7ba297aaa6836ff119caf75cffb4eea2', '/_blob/70f371f437564f0b329ac57674762855'], logo: '/_blob/b632934ae83f523dd653e64dbc43238a' },
+offbox: { hero: '/_blob/12b5dd013575c502df4eaf32f55d7b2b', g: ['/_blob/70f371f437564f0b329ac57674762855', '/_blob/bd87ea5d3f463599da6710bad7a132c6', '/_blob/8594275cf2c1aee97f2c2f8e8ac6b386'], logo: '/_blob/8f4c892f342df4ef7430dcb02f1ca202' }
+};
+const sid = EXTRA[this.props.shop] ? this.props.shop : 'stylo';
+const fo = FOTOS[sid];
+const x = EXTRA[sid];
+const d = Object.assign({}, DATA[sid], x.ov);
+const msg = (t) => x.wa ? 'https://wa.me/' + x.wa + '?text=' + encodeURIComponent(t) : (x.waDireto || x.agenda || '#agendar');
+const nomeS = (n) => Array.isArray(n) ? n[0] : n;
+const base = 'Oi! Vi o site da ' + d.nomeCompleto + ' e quero agendar um horário.';
+const palavras = d.h1.split(' ');
+let acento = false;
+const h1 = palavras.map((p, i) => {
+let w = p;
+if (w.charAt(0) === '*') { acento = true; w = w.slice(1); }
+const fim = w.charAt(w.length - 1) === '*';
+if (fim) w = w.slice(0, -1);
+const it = { w: w, d: (0.1 + i * 0.07).toFixed(2) + 's', c: acento ? 'var(--wc)' : 'inherit', b: acento ? 'var(--wb)' : 'transparent' };
+if (fim) acento = false;
+return it;
+});
+const faixa = d.servicos.map(nomeS).concat(d.comodidades);
+const pag = d.pagamentos[0] === '[confirmar]' ? '[confirmar com o cliente]' : d.pagamentos.join(', ') + '.';
+return {
+vars: TEMAS[sid],
+inicial: d.nome.charAt(0), nome: d.nome, sub: d.sub, nomeCompleto: d.nomeCompleto, cidadeLinha: d.cidadeLinha,
+fK1: fo.kids ? fo.kids[0] : fo.g[0], fK2: fo.kids ? fo.kids[1] : fo.g[1], fHero: fo.hero, fG1: fo.g[0], fG2: fo.g[1], fG3: fo.g[2], logo: fo.logo, temGaleria: x.hero !== 3,
+hv1: x.hero === 1, hv2: x.hero === 2, hv3: x.hero === 3,
+h1: h1, h1Size: x.size || (x.hero === 3 ? 'clamp(42px,12vw,110px)' : 'clamp(38px,8.4vw,72px)'), h1Case: x.caps ? 'uppercase' : 'none',
+lead: d.lead, nota: d.nota, aval: d.aval, chip2: d.chip2,
+waHref: msg(base), waTexto: (x.wa || x.waDireto) ? 'Agendar no WhatsApp' : 'Agendar horário', waLinha: x.wa ? 'Abre o WhatsApp com a mensagem pronta. É só enviar.' : (x.waDireto ? 'Abre a conversa no WhatsApp da barbearia.' : (x.agenda ? 'Abre o agendamento online da barbearia.' : '[Link de agendamento a confirmar com o cliente]')),
+temAgenda: !!x.agenda && !!(x.wa || x.waDireto), agHref: x.agenda || '#agendar',
+mapHref: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.nomeCompleto + ' ' + d.end1 + ' Santa Maria RS'),
+fatos: d.fatos.map((f) => ({ v: f[0], l: f[1] })),
+stars: [1, 2, 3, 4, 5], faixa: faixa.concat(faixa),
+porqueTitulo: 'Por que cortar na ' + d.nome + '.',
+bens: x.bens.map((b) => ({ t: b[0], x: b[1] })),
+servTitulo: d.servTitulo, servNota: d.servNota,
+servicos: d.servicos.map((n) => ({ nome: nomeS(n), preco: Array.isArray(n) ? n[1] : PREC, href: msg('Oi! Vi o site da ' + d.nomeCompleto + ' e quero agendar: ' + nomeS(n) + '.') })),
+passos: [{ n: '1', t: 'Chame no WhatsApp', x: 'Um toque no botão abre a conversa com a mensagem pronta.' }, { n: '2', t: 'Escolha serviço e horário', x: 'Diga o que precisa e combine o melhor horário.' }, { n: '3', t: 'Chegue e corte', x: 'É só aparecer na hora marcada.' }],
+temKids: !!d.kids, kidsTitulo: d.kids ? d.kids.t : '', kidsTexto: d.kids ? d.kids.x : '', kidsNota: d.kids ? d.kids.n : '', kidsHref: msg('Oi! Vi o site da ' + d.nomeCompleto + ' e quero agendar um corte Kids.'),
+avalTitulo: d.avalTitulo, depoimentos: DEP,
+faq: [{ q: 'Preciso agendar?', a: 'Você pode agendar pelo WhatsApp (' + d.fone + ') ou pelo link da barbearia. [confirmar se também atende sem hora marcada]' }, { q: 'Onde fica?', a: d.end1 + ', ' + d.end2 + '.' }, { q: 'Quais as formas de pagamento?', a: pag }, { q: 'Qual o horário de atendimento?', a: d.horarios.map((h) => h[0] + ': ' + h[1]).join(' · ') }],
+horarios: d.horarios.map((h) => ({ dia: h[0], hora: h[1] })), comodidades: d.comodidades,
+end1: d.end1, end2: d.end2, fone: d.fone, ig: d.ig,
+finalTitulo: 'Garanta seu horário hoje.', finalTexto: 'Chame no WhatsApp e escolha o melhor horário para você na ' + d.nomeCompleto + '.'
+};
+}
+}
+</script>
+</body>
+</html>
