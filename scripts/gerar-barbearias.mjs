@@ -112,7 +112,7 @@ for (const [id, pasta] of Object.entries(LOJAS)) {
 <meta name="theme-color" content="#000000">
 <title>${esc(vals.nomeCompleto)} · Santa Maria</title>
 ${helmet.trim()}
-<style>html{background:${bg}}body{overflow-x:hidden;background:${bg};width:100%}</style>
+<style>html{background:${bg};overscroll-behavior-x:none}body{overflow-x:hidden;overscroll-behavior-x:none;background:${bg};width:100%}</style>
 </head>
 <body>
 ${pagina.trim()}
