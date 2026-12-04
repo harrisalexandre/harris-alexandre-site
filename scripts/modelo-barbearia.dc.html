@@ -66,7 +66,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .ftg{display:grid!important}
 }
 @media (max-width:760px){.bar{display:flex}.hm{display:none!important}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.mq{animation:mq 70s linear infinite!important}}
 </style>
 </helmet>
 <!-- Layout: foco em conversão, mobile first. Três aberturas (dividida, foto cheia, tipografia gigante) e quatro temas, um por perfil de barbearia. Esqueleto igual: topo com botão, prova do Google, motivos, serviços com botão Agendar em cada um, passos, avaliações, perguntas, local com Como chegar, chamada final e barra fixa no celular. -->
@@ -168,7 +168,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 </sc-if>
 
 <div style="background:var(--acc);color:var(--accInk);overflow:hidden;padding:14px 0;border-block:var(--bw) solid var(--line)">
-<div style="display:flex;width:max-content;animation:mq 30s linear infinite">
+<div class="mq" style="display:flex;width:max-content;animation:mq 30s linear infinite">
 <sc-for list="{{faixa}}" as="t" hint-placeholder-count="14"><span style="display:flex;align-items:center;gap:26px;padding-right:26px;font-family:var(--fh);font-weight:800;font-size:17px;white-space:nowrap;text-transform:uppercase;letter-spacing:.03em">{{t}}<i style="width:6px;height:6px;background:currentColor;display:block"></i></span></sc-for>
 </div>
 </div>
@@ -372,7 +372,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"shop":{"editor":"enum","default":"stylo","options":["stylo","depra","maggios","aqn","andress","maragato","reideespada","soares","holy","rarus","offbox"]},"$preview":{"width":1440,"height":6400}}'>
+<script type="text/x-dc" data-dc-script data-props='{"shop":{"editor":"enum","default":"stylo","options":["stylo","depra","maggios","aqn","andress","maragato","reideespada","soares","holy","rarus","offbox"]},"$preview":{"width":1440,"height":6039}}'>
 class Component extends DCLogic {
 renderVals() {
 const PREC = 'R$ [preço]';
