@@ -102,6 +102,7 @@ for (const [id, pasta] of Object.entries(LOJAS)) {
     usadas.add(arq);
     return `/a/_img/${arq}`;
   });
+  const bg = (/--bg:(#[0-9a-fA-F]{3,8})/.exec(vals.vars) || [])[1] || '#000';
   const doc = `<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -111,6 +112,7 @@ for (const [id, pasta] of Object.entries(LOJAS)) {
 <meta name="theme-color" content="#000000">
 <title>${esc(vals.nomeCompleto)} · Santa Maria</title>
 ${helmet.trim()}
+<style>html{background:${bg}}body{overflow-x:hidden;background:${bg};width:100%}</style>
 </head>
 <body>
 ${pagina.trim()}
