@@ -380,3 +380,14 @@ h1,h2,h3,h4{font-weight:800;line-height:1.1;letter-spacing:-.025em;text-wrap:bal
   .ft-in>div:last-child .handle{margin:0 0 0 auto;padding-left:8px;border-left:1px solid rgba(245,238,227,.16);font-size:11.5px;white-space:nowrap}
   .ft .copy{margin-top:0;font-size:12.5px;text-align:center}
 }
+
+/* professor */
+.prof{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;margin-top:56px;padding:40px 44px;background:var(--v1);color:#fff;border-radius:14px;border:1px solid rgba(216,173,120,.35)}
+.prof-n{display:flex;flex-direction:column;align-items:center;gap:6px;padding-right:40px;border-right:1px solid rgba(255,255,255,.2);text-align:center}
+.prof-n svg{color:var(--ouro)}.prof-n b{font-size:44px;font-weight:800;line-height:1;color:var(--ouro)}.prof-n span{font-size:14px;opacity:.85}
+.prof-t .kicker{color:var(--ouro)}
+.prof-t h3{font-size:26px;margin-bottom:12px}
+.prof-t p:not(.kicker){opacity:.9;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips li{font-size:13px;font-weight:600;padding:6px 14px;border:1px solid rgba(216,173,120,.5);border-radius:999px;color:var(--ouro)}
+@media (max-width:760px){.prof{grid-template-columns:1fr;gap:22px;padding:28px 22px}.prof-n{flex-direction:row;justify-content:flex-start;gap:14px;padding:0 0 20px;border-right:0;border-bottom:1px solid rgba(255,255,255,.2)}.prof-n b{font-size:34px}.prof-t h3{font-size:22px}}

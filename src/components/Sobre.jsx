@@ -22,7 +22,17 @@ export default function Sobre() {
           </div>
         </Reveal>
 
-        
+        <Reveal className="prof">
+          <div className="prof-n"><Icon n="robot" size={40} /><b>2 anos</b><span>em sala de aula</span></div>
+          <div className="prof-t">
+            <p className="kicker">Também ensino</p>
+            <h3>Professor de programação e robótica no CNA</h3>
+            <p>Há 2 anos levo lógica, jogos, Arduino, Micro:bit, web e dados para jovens de 7 a 17 anos. Explicar tecnologia para quem está começando me fez comunicar melhor com clientes e equipes.</p>
+            <ul className="chips">
+              {['Lógica de programação', 'Criação de jogos', 'Arduino', 'Micro:bit', 'Web', 'Dados'].map(t => <li key={t}>{t}</li>)}
+            </ul>
+          </div>
+        </Reveal>
 
         <Reveal className="sobre-2">
           <div>

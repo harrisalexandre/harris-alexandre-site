@@ -15,6 +15,7 @@ export const competencias = [
 
 export const infos = [
   ['briefcase', 'Engenheiro de Software'],
+  ['robot', 'Professor de programação e robótica'],
   ['layers', 'Design & Branding'], ['megaphone', 'Estratégia Digital'],
 ];
 
@@ -106,7 +107,7 @@ export const trajetoria = [
   { ano: '2016 a 2021', onde: 'Grupo Guasso', papel: 'Suporte e infraestrutura de TI', txt: 'Servidores, redes, banco de dados e PDV, mais o projeto GNI Mídias Digitais, com transmissões de eventos em várias plataformas.' },
   { ano: '2021 até hoje', onde: 'Compass UOL', papel: 'De trainee a desenvolvedor pleno', txt: 'Integrações escaláveis e seguras com MuleSoft e Java para Ailos e Ipiranga, do requisito ao deploy.' },
   { ano: '2023 até hoje', onde: 'Alliance Marcas', papel: 'CTO', txt: 'Site, redes sociais, artes e campanhas digitais de uma empresa de registro de marcas.' },
-  { ano: '2025 até hoje', onde: 'CNA+ Ctrl Play', papel: 'Professor de programação e robótica', txt: 'Aulas de lógica, jogos, Arduino, Micro:bit, web e dados para jovens de 7 a 17 anos.' },
+  { ano: '2025 até hoje', onde: 'CNA+ Ctrl Play', papel: 'Professor de programação e robótica', txt: 'Há 2 anos ensino lógica, jogos, Arduino, Micro:bit, web e dados para jovens de 7 a 17 anos.' },
 ];
 
 export const formacaoOld = [

@@ -6,7 +6,7 @@ Site: https://www.harrisalexandre.com.br/
 
 ## Perfil
 - Formação: Tecnólogo em Análise e Desenvolvimento de Sistemas (UNOPAR) e Bacharelado em Ciência da Computação (URI).
-- Atuação: integrações corporativas com MuleSoft e Java; CTO da Alliance Marcas; professor de programação e robótica.
+- Atuação: integrações corporativas com MuleSoft e Java; CTO da Alliance Marcas; professor de programação e robótica no CNA há 2 anos (Arduino, Micro:bit, lógica, jogos, web e dados para jovens de 7 a 17 anos).
 - Áreas: engenharia de software, integração de sistemas, design e identidade visual, social media e conteúdo.
 
 ## Cases
