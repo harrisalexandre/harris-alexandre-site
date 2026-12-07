@@ -243,6 +243,24 @@ function renderiza(txt, escopo) {
 }
 const buracos = (txt, escopo) => txt.replace(/\{\{\s*([\w$.]+)\s*\}\}/g, (_, c) => esc(pega(escopo, c)));
 
+// Entrada ao rolar: o modelo só anima o topo, e a página estática não tem o JS do design.
+// Só esconde o que está abaixo da tela e só via JS (sem JS tudo aparece). Com "reduzir movimento", só esmaece.
+const ANIMA = `<style>.rv{opacity:0;translate:0 44px}.rv.rv-l{translate:-40px 0}.rv.rv-z{translate:0 30px;scale:.9}
+.rv.on{opacity:1;translate:0 0;scale:1;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1),scale .7s cubic-bezier(.2,.7,.2,1)!important;transition-delay:var(--rd,0s)!important}
+@media (prefers-reduced-motion:reduce){.rv,.rv.rv-l,.rv.rv-z{translate:0 0;scale:1}}</style>
+<script>(()=>{if(!('IntersectionObserver' in window))return;
+const blocos=[...document.querySelectorAll('section,footer')].slice(1),alvos=new Set();
+const serve=e=>{const c=getComputedStyle(e);return !['absolute','fixed','sticky'].includes(c.position)&&c.animationName==='none'&&c.display!=='none'&&!/^(STYLE|SCRIPT|BR)$/.test(e.tagName)};
+const anda=(e,n)=>{const f=[...e.children].filter(serve),c=getComputedStyle(e);
+if(n<4&&f.length&&(f.length===1||e.offsetHeight>innerHeight*.6||/grid/.test(c.display)))f.forEach(x=>anda(x,n+1));else alvos.add(e)};
+blocos.forEach(b=>[...b.children].filter(serve).forEach(x=>anda(x,0)));
+const io=new IntersectionObserver(v=>v.filter(x=>x.isIntersecting).forEach((x,i)=>{const e=x.target;io.unobserve(e);
+e.style.setProperty('--rd',Math.min(i,5)*.09+'s');e.classList.add('on');
+setTimeout(()=>{e.classList.remove('rv','rv-l','rv-z','on');e.style.removeProperty('--rd')},1400)}));
+let k=0;alvos.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)return;
+e.classList.add('rv');if(e.querySelector(':scope>img')||e.tagName==='IMG')e.classList.add('rv-z');else if(/^(H2|H3)$/.test(e.tagName))e.classList.add('rv-l');k++;io.observe(e)});
+})()</script>`;
+
 mkdirSync(IMG_DESTINO, { recursive: true });
 const usadas = new Set();
 const filtro = process.argv.slice(2);
@@ -268,10 +286,11 @@ for (const [id, pasta] of Object.entries(lojas)) {
 <meta name="theme-color" content="#000000">
 <title>${esc(vals.nomeCompleto)} · ${/Santiago/.test(vals.cidadeLinha + vals.end2) ? 'Santiago' : 'Santa Maria'}</title>
 ${helmet.trim()}
-<style>html{background:${bg};overscroll-behavior-x:none}body{overflow-x:hidden;overscroll-behavior-x:none;background:${bg};width:100%}</style>
+<style>html,body{background:${bg};overscroll-behavior:none;overflow-x:hidden;overflow-x:clip}body{width:100%}</style>
 </head>
 <body>
 ${pagina.trim()}
+${ANIMA}
 </body>
 </html>
 `;

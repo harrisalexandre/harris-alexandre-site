@@ -125,7 +125,7 @@ body{margin:0}
 }
 @media (prefers-reduced-motion:reduce){.bz *{animation:none!important}}
 </style>
-<style>html{background:#fff;overscroll-behavior-x:none}body{overflow-x:hidden;overscroll-behavior-x:none;background:#fff;width:100%}</style>
+<style>html,body{background:#fff;overscroll-behavior:none;overflow-x:hidden;overflow-x:clip}body{width:100%}</style>
 </head>
 <body>
 <helmet>
@@ -291,5 +291,20 @@ body{margin:0}
 </div><div class="copy">© 2026 Estação do Cabelo e Corpo. Todos os direitos reservados. · <a href="https://www.harrisalexandre.com.br/" target="_blank" rel="noopener">Site por Harris Alexandre</a></div></footer>
 <div class="barra"><a class="bt" href="https://wa.me/555532516810?text=Oi!%20Vi%20o%20site%20da%20Esta%C3%A7%C3%A3o%20do%20Cabelo%20e%20Corpo%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg> Agendar horário</a></div>
 </div>
+<style>.rv{opacity:0;translate:0 44px}.rv.rv-l{translate:-40px 0}.rv.rv-z{translate:0 30px;scale:.9}
+.rv.on{opacity:1;translate:0 0;scale:1;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1),scale .7s cubic-bezier(.2,.7,.2,1)!important;transition-delay:var(--rd,0s)!important}
+@media (prefers-reduced-motion:reduce){.rv,.rv.rv-l,.rv.rv-z{translate:0 0;scale:1}}</style>
+<script>(()=>{if(!('IntersectionObserver' in window))return;
+const blocos=[...document.querySelectorAll('section,footer')].slice(1),alvos=new Set();
+const serve=e=>{const c=getComputedStyle(e);return !['absolute','fixed','sticky'].includes(c.position)&&c.animationName==='none'&&c.display!=='none'&&!/^(STYLE|SCRIPT|BR)$/.test(e.tagName)};
+const anda=(e,n)=>{const f=[...e.children].filter(serve),c=getComputedStyle(e);
+if(n<4&&f.length&&(f.length===1||e.offsetHeight>innerHeight*.6||/grid/.test(c.display)))f.forEach(x=>anda(x,n+1));else alvos.add(e)};
+blocos.forEach(b=>[...b.children].filter(serve).forEach(x=>anda(x,0)));
+const io=new IntersectionObserver(v=>v.filter(x=>x.isIntersecting).forEach((x,i)=>{const e=x.target;io.unobserve(e);
+e.style.setProperty('--rd',Math.min(i,5)*.09+'s');e.classList.add('on');
+setTimeout(()=>{e.classList.remove('rv','rv-l','rv-z','on');e.style.removeProperty('--rd')},1400)}));
+let k=0;alvos.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)return;
+e.classList.add('rv');if(e.querySelector(':scope>img')||e.tagName==='IMG')e.classList.add('rv-z');else if(/^(H2|H3)$/.test(e.tagName))e.classList.add('rv-l');k++;io.observe(e)});
+})()</script>
 </body>
 </html>

@@ -68,7 +68,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 @media (max-width:760px){.bar{display:flex}.hm{display:none!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.mq{animation:mq 70s linear infinite!important}}
 </style>
-<style>html{background:#0B0A09;overscroll-behavior-x:none}body{overflow-x:hidden;overscroll-behavior-x:none;background:#0B0A09;width:100%}</style>
+<style>html,body{background:#0B0A09;overscroll-behavior:none;overflow-x:hidden;overflow-x:clip}body{width:100%}</style>
 </head>
 <body>
 <helmet>
@@ -457,5 +457,20 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 </div>
 
 </div>
+<style>.rv{opacity:0;translate:0 44px}.rv.rv-l{translate:-40px 0}.rv.rv-z{translate:0 30px;scale:.9}
+.rv.on{opacity:1;translate:0 0;scale:1;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1),scale .7s cubic-bezier(.2,.7,.2,1)!important;transition-delay:var(--rd,0s)!important}
+@media (prefers-reduced-motion:reduce){.rv,.rv.rv-l,.rv.rv-z{translate:0 0;scale:1}}</style>
+<script>(()=>{if(!('IntersectionObserver' in window))return;
+const blocos=[...document.querySelectorAll('section,footer')].slice(1),alvos=new Set();
+const serve=e=>{const c=getComputedStyle(e);return !['absolute','fixed','sticky'].includes(c.position)&&c.animationName==='none'&&c.display!=='none'&&!/^(STYLE|SCRIPT|BR)$/.test(e.tagName)};
+const anda=(e,n)=>{const f=[...e.children].filter(serve),c=getComputedStyle(e);
+if(n<4&&f.length&&(f.length===1||e.offsetHeight>innerHeight*.6||/grid/.test(c.display)))f.forEach(x=>anda(x,n+1));else alvos.add(e)};
+blocos.forEach(b=>[...b.children].filter(serve).forEach(x=>anda(x,0)));
+const io=new IntersectionObserver(v=>v.filter(x=>x.isIntersecting).forEach((x,i)=>{const e=x.target;io.unobserve(e);
+e.style.setProperty('--rd',Math.min(i,5)*.09+'s');e.classList.add('on');
+setTimeout(()=>{e.classList.remove('rv','rv-l','rv-z','on');e.style.removeProperty('--rd')},1400)}));
+let k=0;alvos.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)return;
+e.classList.add('rv');if(e.querySelector(':scope>img')||e.tagName==='IMG')e.classList.add('rv-z');else if(/^(H2|H3)$/.test(e.tagName))e.classList.add('rv-l');k++;io.observe(e)});
+})()</script>
 </body>
 </html>
