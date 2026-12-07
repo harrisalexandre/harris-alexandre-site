@@ -24,7 +24,7 @@ const LOJAS = {
   peritus: 'peritus-barbearia',
   n03: 'barbearia-03-de-novembro',
   rodeio: 'barbearia-rodeio',
-  meb: 'salao-meb',
+  // meb: página própria em scripts/gerar-meb.py
   mariana: 'mariana-kucera-estudio-de-beleza',
   raquel: 'raquel-jornada-cabeleireiros',
   king: 'barbearia-king',
