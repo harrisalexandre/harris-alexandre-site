@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<title>Liane Alves Centro de Beleza · Santiago</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;0,900;1,900&display=swap">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0}
+.bz{width:100%;overflow:hidden;overflow:clip;background:#fff;color:#1d1418;font:500 15px/1.55 Montserrat,system-ui,sans-serif}
+.bz *{box-sizing:border-box}
+.bz a{color:inherit;text-decoration:none}
+.bz h1,.bz h2,.bz h3,.bz p{margin:0}
+.bz h1,.bz h2{font-weight:900;letter-spacing:-.035em;line-height:.98}
+.bz h2{font-size:clamp(32px,7.6vw,54px)}
+.w{max-width:1200px;margin:0 auto;padding-left:18px;padding-right:18px}
+.promo{background:var(--dk);color:#fff;text-align:center;font-size:12px;font-weight:700;padding:9px 12px}
+.top{position:sticky;top:0;z-index:40;background:#ffffffee;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 20px #0000000d}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:10px;height:70px}
+.marca{display:flex;align-items:center;gap:10px;min-width:0}
+.marca img{width:44px;height:44px;border-radius:50%;object-fit:cover;padding:2px;border:2px solid var(--c)}
+.marca b{display:block;font-size:17px;font-weight:900;letter-spacing:-.03em;line-height:1.1;color:var(--c)}
+.marca small{display:block;font-size:10px;font-weight:700;color:#8b7a81}
+.nav{display:none}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:99px;background:var(--c);color:#fff!important;padding:15px 26px;font-weight:800;font-size:14px;box-shadow:0 10px 24px color-mix(in srgb,var(--c) 35%,transparent);transition:transform .25s}
+.bt:hover{transform:translateY(-3px)}
+.bt.br{background:#fff;color:var(--c)!important;box-shadow:0 12px 30px #0003}
+.bt.sm{padding:10px 18px;font-size:13px}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(90% 70% at 85% 20%,var(--c2),transparent 70%),linear-gradient(135deg,var(--dk),var(--c) 55%,var(--c2))}
+.bola{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffffff66,#ffffff0d 60%,transparent 70%);animation:flut 7s ease-in-out infinite alternate;pointer-events:none}
+.b1{width:190px;height:190px;left:-60px;top:20px}.b2{width:90px;height:90px;right:8%;top:42%;animation-delay:-3s}.b3{width:260px;height:260px;right:-90px;bottom:-80px;animation-delay:-5s}
+.hero .w{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:30px;padding-top:34px;padding-bottom:44px}
+.htx{display:flex;flex-direction:column;align-items:center;gap:18px}
+.tag{display:inline-block;border-radius:99px;background:#ffffff2e;padding:7px 15px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.bz h1{font-size:clamp(46px,13.4vw,100px);text-transform:uppercase}
+.bz h1 span{display:block;animation:sobe .8s cubic-bezier(.2,.8,.2,1) backwards}
+.bz h1 span+span{animation-delay:.12s;font-style:italic;color:#ffe1ec}
+.htx p{max-width:34ch;font-size:16px}
+.foto{position:relative;width:100%;max-width:400px}
+.foto>img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:180px 180px 30px 30px;border:7px solid #fff;box-shadow:0 30px 60px #0006}
+.selo{position:absolute;background:#fff;color:#1d1418;border-radius:20px;padding:11px 15px;font-weight:800;font-size:12px;text-align:left;box-shadow:0 14px 30px #0004;animation:flut 4s ease-in-out infinite alternate}
+.selo b{display:block;font-size:24px;font-weight:900;color:var(--c);line-height:1.1}
+.s1{left:-8px;bottom:42px}
+.foto>img.mini{position:absolute;right:-10px;top:56px;width:104px;height:104px;aspect-ratio:1;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 14px 30px #0005;animation:flut 5s ease-in-out infinite alternate}
+.sec{padding-top:56px;padding-bottom:56px}
+.tit{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:30px}
+.tit p{color:#7a6a71;max-width:40ch}
+.bz em{font-style:normal;color:var(--c)}
+.rolo{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 22px;margin:0 -18px;scrollbar-width:none}
+.rolo>*{scroll-snap-align:center;flex:none}
+.bolas a{width:108px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-weight:800;font-size:12px;line-height:1.3}
+.bolas i{width:96px;height:96px;border-radius:50%;padding:4px;background:linear-gradient(140deg,var(--c),var(--c2))}
+.bolas img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff;transition:transform .3s}
+.bolas a:hover img{transform:scale(.93)}
+.vit{background:var(--soft)}
+.card{width:78%;max-width:340px;background:#fff;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 34px #0000001a;transition:transform .3s}
+.card:hover{transform:translateY(-8px)}
+.card>img{width:100%;aspect-ratio:4/4.3;object-fit:cover;display:block}
+.card div{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:19px;font-weight:900;letter-spacing:-.02em;line-height:1.2}
+.card p{color:#7a6a71;font-size:14px}
+.card .bt{margin-top:auto}
+.serv{display:grid;gap:10px}
+.serv a{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:99px;background:var(--soft);padding:9px 9px 9px 22px;font-weight:800;transition:background .3s,color .3s}
+.serv a span{flex:none;border-radius:99px;background:var(--c);color:#fff;padding:10px 16px;font-size:12px}
+.serv a:hover{background:var(--c);color:#fff}
+.serv a:hover span{background:#fff;color:var(--c)}
+.camp{border-radius:32px;overflow:hidden;color:#fff;background:linear-gradient(120deg,var(--c),var(--c2));display:grid}
+.camp div{padding:34px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:18px;justify-content:center}
+.camp img{width:100%;height:100%;min-height:300px;max-height:420px;object-fit:cover}
+.nota{background:var(--dk);color:#fff;text-align:center}
+.nota .w{display:flex;flex-direction:column;align-items:center;gap:14px}
+.num{font-size:clamp(100px,30vw,180px);font-weight:900;line-height:.9;letter-spacing:-.06em}
+.est{color:#ffc93c;font-size:30px;letter-spacing:6px}
+.vis{display:grid;gap:16px}
+.bloco{border-radius:26px;background:var(--soft);padding:24px;display:flex;flex-direction:column;gap:14px}
+.bloco b{display:block;color:var(--c);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}
+.bloco .bt{margin-top:auto}
+.mapa{display:block;position:relative;min-height:300px;border-radius:26px;overflow:hidden}
+.mapa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mapa span{position:absolute;right:8px;bottom:6px;font-size:10px;background:#fffd;border-radius:9px;padding:0 7px}
+.fim{position:relative;overflow:hidden;color:#fff;text-align:center;background:linear-gradient(135deg,var(--dk),var(--c) 60%,var(--c2))}
+.fim .w{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:70px;padding-bottom:70px}
+.fim h2{text-transform:uppercase;max-width:14ch}
+.rod{padding-top:44px;padding-bottom:96px;font-size:13px}
+.rg{display:grid;gap:30px;padding-bottom:28px;border-bottom:1px solid #0001}
+.cols{display:grid;grid-template-columns:1fr 1.3fr;gap:18px}
+.cols h4{margin:0 0 12px;font-size:12px;font-weight:900;text-transform:uppercase;padding-bottom:8px;background:linear-gradient(var(--c),var(--c)) left bottom/30px 3px no-repeat}
+.cols a{display:flex;gap:8px;align-items:center;padding:5px 0;overflow-wrap:anywhere}
+.cols svg{flex:none;color:var(--c)}
+.soc{display:flex;gap:10px;margin-top:12px}
+.soc a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--c)}
+.copy{text-align:center;color:#8b7a81;font-size:12px;padding-top:20px}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fffffff2;box-shadow:0 -6px 20px #00000014}
+.barra .bt{width:100%}
+@keyframes sobe{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes flut{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+@media (min-width:1000px){
+.w{padding-left:48px;padding-right:48px}
+.barra{display:none}
+.top .w{height:84px}
+.marca{flex:0 0 270px}
+.nav{display:flex;flex:1;justify-content:center;gap:8px;font-weight:800;font-size:13px}
+.nav a{border-radius:99px;padding:10px 18px}
+.nav a:hover{background:var(--soft);color:var(--c)}
+.acao{flex:0 0 270px;display:flex;justify-content:flex-end}
+.hero .w{display:grid;grid-template-columns:1.2fr 1fr;text-align:left;gap:60px;padding-top:56px;padding-bottom:64px;min-height:640px;align-items:center}
+.htx{align-items:flex-start}
+.bz h1{font-size:90px}
+.foto{max-width:420px;justify-self:center}
+.s1{left:-60px}.foto>img.mini{right:-60px;width:140px;height:140px}
+.sec{padding-top:88px;padding-bottom:88px}
+.rolo{justify-content:center;margin:0;padding-left:0;padding-right:0;gap:28px}
+.bolas a{width:150px;font-size:14px}.bolas i{width:136px;height:136px}
+.card{width:340px}
+.serv{grid-template-columns:1fr 1fr;gap:14px}
+.camp{grid-template-columns:1.2fr 1fr}
+.camp div{padding:60px}
+.vis{grid-template-columns:1fr 1.4fr}
+.rod{padding-bottom:36px}
+.rg{grid-template-columns:1.3fr 1.4fr .8fr;gap:56px}
+}
+@media (prefers-reduced-motion:reduce){.bz *{animation:none!important}}
+</style>
+<style>html{background:#fff;overscroll-behavior-x:none}body{overflow-x:hidden;overscroll-behavior-x:none;background:#fff;width:100%}</style>
+</head>
+<body>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;0,900;1,900&display=swap">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0}
+.bz{width:100%;overflow:hidden;overflow:clip;background:#fff;color:#1d1418;font:500 15px/1.55 Montserrat,system-ui,sans-serif}
+.bz *{box-sizing:border-box}
+.bz a{color:inherit;text-decoration:none}
+.bz h1,.bz h2,.bz h3,.bz p{margin:0}
+.bz h1,.bz h2{font-weight:900;letter-spacing:-.035em;line-height:.98}
+.bz h2{font-size:clamp(32px,7.6vw,54px)}
+.w{max-width:1200px;margin:0 auto;padding-left:18px;padding-right:18px}
+.promo{background:var(--dk);color:#fff;text-align:center;font-size:12px;font-weight:700;padding:9px 12px}
+.top{position:sticky;top:0;z-index:40;background:#ffffffee;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 20px #0000000d}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:10px;height:70px}
+.marca{display:flex;align-items:center;gap:10px;min-width:0}
+.marca img{width:44px;height:44px;border-radius:50%;object-fit:cover;padding:2px;border:2px solid var(--c)}
+.marca b{display:block;font-size:17px;font-weight:900;letter-spacing:-.03em;line-height:1.1;color:var(--c)}
+.marca small{display:block;font-size:10px;font-weight:700;color:#8b7a81}
+.nav{display:none}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:99px;background:var(--c);color:#fff!important;padding:15px 26px;font-weight:800;font-size:14px;box-shadow:0 10px 24px color-mix(in srgb,var(--c) 35%,transparent);transition:transform .25s}
+.bt:hover{transform:translateY(-3px)}
+.bt.br{background:#fff;color:var(--c)!important;box-shadow:0 12px 30px #0003}
+.bt.sm{padding:10px 18px;font-size:13px}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(90% 70% at 85% 20%,var(--c2),transparent 70%),linear-gradient(135deg,var(--dk),var(--c) 55%,var(--c2))}
+.bola{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffffff66,#ffffff0d 60%,transparent 70%);animation:flut 7s ease-in-out infinite alternate;pointer-events:none}
+.b1{width:190px;height:190px;left:-60px;top:20px}.b2{width:90px;height:90px;right:8%;top:42%;animation-delay:-3s}.b3{width:260px;height:260px;right:-90px;bottom:-80px;animation-delay:-5s}
+.hero .w{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:30px;padding-top:34px;padding-bottom:44px}
+.htx{display:flex;flex-direction:column;align-items:center;gap:18px}
+.tag{display:inline-block;border-radius:99px;background:#ffffff2e;padding:7px 15px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.bz h1{font-size:clamp(46px,13.4vw,100px);text-transform:uppercase}
+.bz h1 span{display:block;animation:sobe .8s cubic-bezier(.2,.8,.2,1) backwards}
+.bz h1 span+span{animation-delay:.12s;font-style:italic;color:#ffe1ec}
+.htx p{max-width:34ch;font-size:16px}
+.foto{position:relative;width:100%;max-width:400px}
+.foto>img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:180px 180px 30px 30px;border:7px solid #fff;box-shadow:0 30px 60px #0006}
+.selo{position:absolute;background:#fff;color:#1d1418;border-radius:20px;padding:11px 15px;font-weight:800;font-size:12px;text-align:left;box-shadow:0 14px 30px #0004;animation:flut 4s ease-in-out infinite alternate}
+.selo b{display:block;font-size:24px;font-weight:900;color:var(--c);line-height:1.1}
+.s1{left:-8px;bottom:42px}
+.foto>img.mini{position:absolute;right:-10px;top:56px;width:104px;height:104px;aspect-ratio:1;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 14px 30px #0005;animation:flut 5s ease-in-out infinite alternate}
+.sec{padding-top:56px;padding-bottom:56px}
+.tit{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:30px}
+.tit p{color:#7a6a71;max-width:40ch}
+.bz em{font-style:normal;color:var(--c)}
+.rolo{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 22px;margin:0 -18px;scrollbar-width:none}
+.rolo>*{scroll-snap-align:center;flex:none}
+.bolas a{width:108px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-weight:800;font-size:12px;line-height:1.3}
+.bolas i{width:96px;height:96px;border-radius:50%;padding:4px;background:linear-gradient(140deg,var(--c),var(--c2))}
+.bolas img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff;transition:transform .3s}
+.bolas a:hover img{transform:scale(.93)}
+.vit{background:var(--soft)}
+.card{width:78%;max-width:340px;background:#fff;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 34px #0000001a;transition:transform .3s}
+.card:hover{transform:translateY(-8px)}
+.card>img{width:100%;aspect-ratio:4/4.3;object-fit:cover;display:block}
+.card div{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:19px;font-weight:900;letter-spacing:-.02em;line-height:1.2}
+.card p{color:#7a6a71;font-size:14px}
+.card .bt{margin-top:auto}
+.serv{display:grid;gap:10px}
+.serv a{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:99px;background:var(--soft);padding:9px 9px 9px 22px;font-weight:800;transition:background .3s,color .3s}
+.serv a span{flex:none;border-radius:99px;background:var(--c);color:#fff;padding:10px 16px;font-size:12px}
+.serv a:hover{background:var(--c);color:#fff}
+.serv a:hover span{background:#fff;color:var(--c)}
+.camp{border-radius:32px;overflow:hidden;color:#fff;background:linear-gradient(120deg,var(--c),var(--c2));display:grid}
+.camp div{padding:34px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:18px;justify-content:center}
+.camp img{width:100%;height:100%;min-height:300px;max-height:420px;object-fit:cover}
+.nota{background:var(--dk);color:#fff;text-align:center}
+.nota .w{display:flex;flex-direction:column;align-items:center;gap:14px}
+.num{font-size:clamp(100px,30vw,180px);font-weight:900;line-height:.9;letter-spacing:-.06em}
+.est{color:#ffc93c;font-size:30px;letter-spacing:6px}
+.vis{display:grid;gap:16px}
+.bloco{border-radius:26px;background:var(--soft);padding:24px;display:flex;flex-direction:column;gap:14px}
+.bloco b{display:block;color:var(--c);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}
+.bloco .bt{margin-top:auto}
+.mapa{display:block;position:relative;min-height:300px;border-radius:26px;overflow:hidden}
+.mapa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mapa span{position:absolute;right:8px;bottom:6px;font-size:10px;background:#fffd;border-radius:9px;padding:0 7px}
+.fim{position:relative;overflow:hidden;color:#fff;text-align:center;background:linear-gradient(135deg,var(--dk),var(--c) 60%,var(--c2))}
+.fim .w{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:70px;padding-bottom:70px}
+.fim h2{text-transform:uppercase;max-width:14ch}
+.rod{padding-top:44px;padding-bottom:96px;font-size:13px}
+.rg{display:grid;gap:30px;padding-bottom:28px;border-bottom:1px solid #0001}
+.cols{display:grid;grid-template-columns:1fr 1.3fr;gap:18px}
+.cols h4{margin:0 0 12px;font-size:12px;font-weight:900;text-transform:uppercase;padding-bottom:8px;background:linear-gradient(var(--c),var(--c)) left bottom/30px 3px no-repeat}
+.cols a{display:flex;gap:8px;align-items:center;padding:5px 0;overflow-wrap:anywhere}
+.cols svg{flex:none;color:var(--c)}
+.soc{display:flex;gap:10px;margin-top:12px}
+.soc a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--c)}
+.copy{text-align:center;color:#8b7a81;font-size:12px;padding-top:20px}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fffffff2;box-shadow:0 -6px 20px #00000014}
+.barra .bt{width:100%}
+@keyframes sobe{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes flut{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+@media (min-width:1000px){
+.w{padding-left:48px;padding-right:48px}
+.barra{display:none}
+.top .w{height:84px}
+.marca{flex:0 0 270px}
+.nav{display:flex;flex:1;justify-content:center;gap:8px;font-weight:800;font-size:13px}
+.nav a{border-radius:99px;padding:10px 18px}
+.nav a:hover{background:var(--soft);color:var(--c)}
+.acao{flex:0 0 270px;display:flex;justify-content:flex-end}
+.hero .w{display:grid;grid-template-columns:1.2fr 1fr;text-align:left;gap:60px;padding-top:56px;padding-bottom:64px;min-height:640px;align-items:center}
+.htx{align-items:flex-start}
+.bz h1{font-size:90px}
+.foto{max-width:420px;justify-self:center}
+.s1{left:-60px}.foto>img.mini{right:-60px;width:140px;height:140px}
+.sec{padding-top:88px;padding-bottom:88px}
+.rolo{justify-content:center;margin:0;padding-left:0;padding-right:0;gap:28px}
+.bolas a{width:150px;font-size:14px}.bolas i{width:136px;height:136px}
+.card{width:340px}
+.serv{grid-template-columns:1fr 1fr;gap:14px}
+.camp{grid-template-columns:1.2fr 1fr}
+.camp div{padding:60px}
+.vis{grid-template-columns:1fr 1.4fr}
+.rod{padding-bottom:36px}
+.rg{grid-template-columns:1.3fr 1.4fr .8fr;gap:56px}
+}
+@media (prefers-reduced-motion:reduce){.bz *{animation:none!important}}
+</style>
+</helmet>
+<div id="topo" class="bz" style="--c:#D6105F;--c2:#FF5FA2;--dk:#5C0A2E;--soft:#FFEAF2">
+<div class="promo">Agenda de fim de ano: garanta seu horário pelo WhatsApp</div>
+<header class="top"><div class="w">
+<a class="marca" href="#topo"><img src="/a/_img/liane-logo.png" alt="Logo Liane Alves Centro de Beleza"><span><b>Liane Alves</b><small>Centro de Beleza</small></span></a>
+<nav class="nav"><a href="#servicos">Serviços</a><a href="#trabalhos">Destaques</a><a href="#avaliacoes">Avaliações</a><a href="#local">Onde estamos</a></nav>
+<div class="acao"><a class="bt sm" href="https://wa.me/5555996839420?text=Oi!%20Vi%20o%20site%20da%20Liane%20Alves%20Centro%20de%20Beleza%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar</a></div>
+</div></header>
+<section class="hero"><i class="bola b1"></i><i class="bola b2"></i><i class="bola b3"></i><div class="w">
+<div class="htx"><span class="tag">Cabelo &amp; cor · Santiago</span>
+<h1><span>Cabelo que</span><span>para tudo</span></h1>
+<p>Mechas, cor e tratamento para você sair daqui se sentindo outra.</p>
+<a class="bt br" href="https://wa.me/5555996839420?text=Oi!%20Vi%20o%20site%20da%20Liane%20Alves%20Centro%20de%20Beleza%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg> Quero meu horário</a></div>
+<div class="foto"><img src="/a/_img/liane-2-l.jpg" alt="Liane Alves Centro de Beleza"><img class="mini" src="/a/_img/liane-0-l.jpg" alt=""><div class="selo s1"><b>★ 4,8</b>28 avaliações no Google</div></div>
+</div></section>
+<section class="w sec" id="servicos" style="padding-bottom:30px">
+<div class="tit"><h2>O que vai ser <em>hoje?</em></h2><p>Toque e já cai no WhatsApp com o pedido pronto.</p></div>
+<div class="rolo bolas"><a href="https://wa.me/5555996839420?text=Oi!%20Vi%20o%20site%20da%20Liane%20Alves%20Centro%20de%20Beleza%20e%20quero%20agendar%3A%20Mechas." target="_blank" rel="noopener"><i><img src="/a/_img/liane-0-l.jpg" alt=""></i>Mechas</a><a href="https://wa.me/5555996839420?text=Oi!%20Vi%20o%20site%20da%20Liane%20Alves%20Centro%20de%20Beleza%20e%20quero%20agendar%3A%20Colorimetria." target="_blank" rel="noopener"><i><img src="/a/_img/liane-1-l.jpg" alt=""></i>Colorimetria</a><a href="https://wa.me/5555996839420?text=Oi!%20Vi%20o%20site%20da%20Liane%20Alves%20Centro%20de%20Beleza%20e%20quero%20agendar%3A%20Corte." target="_blank" rel="noopener"><i><img src="/a/_img/liane-3.jpg" alt=""></i>Corte</a><a href="https://wa.me/5555996839420?text=Oi!%20Vi%20o%20site%20da%20Liane%20Alves%20Centro%20de%20Beleza%20e%20quero%20agendar%3A%20Alisamento." target="_blank" rel="noopener"><i><img src="/a/_img/liane-2-l.jpg" alt=""></i>Alisamento</a><a href="https://wa.me/5555996839420?text=Oi!%20Vi%20o%20site%20da%20Liane%20Alves%20Centro%20de%20Beleza%20e%20quero%20agendar%3A%20Tratamentos%20capilares." target="_blank" rel="noopener"><i><img src="/a/_img/liane-logo.png" alt=""></i>Tratamentos capilares</a></div>
+</section>
+<section class="vit" id="trabalhos"><div class="w sec">
+<div class="tit"><h2>Os queridinhos <em>daqui</em></h2></div>
+<div class="rolo"><article class="card"><img src="/a/_img/liane-3.jpg" alt=""><div><h3>Especialista em mechas</h3><p>Luz e dimensão com resultado natural.</p><a class="bt sm" href="https://wa.me/5555996839420?text=Oi!%20Vi%20o%20site%20da%20Liane%20Alves%20Centro%20de%20Beleza%20e%20quero%20saber%20sobre%3A%20Especialista%20em%20mechas." target="_blank" rel="noopener">Agendar</a></div></article><article class="card"><img src="/a/_img/liane-0-l.jpg" alt=""><div><h3>Cor pensada para você</h3><p>Colorimetria antes de qualquer tinta.</p><a class="bt sm" href="https://wa.me/5555996839420?text=Oi!%20Vi%20o%20site%20da%20Liane%20Alves%20Centro%20de%20Beleza%20e%20quero%20saber%20sobre%3A%20Cor%20pensada%20para%20voc%C3%AA." target="_blank" rel="noopener">Agendar</a></div></article><article class="card"><img src="/a/_img/liane-1-l.jpg" alt=""><div><h3>Fio cuidado</h3><p>Tratamentos para brilho e saúde.</p><a class="bt sm" href="https://wa.me/5555996839420?text=Oi!%20Vi%20o%20site%20da%20Liane%20Alves%20Centro%20de%20Beleza%20e%20quero%20saber%20sobre%3A%20Fio%20cuidado." target="_blank" rel="noopener">Agendar</a></div></article></div>
+</div></section>
+<section class="w sec"><div class="tit"><h2>Todos os <em>serviços</em></h2></div>
+<div class="serv"><a href="https://wa.me/5555996839420?text=Oi!%20Vi%20o%20site%20da%20Liane%20Alves%20Centro%20de%20Beleza%20e%20quero%20agendar%3A%20Mechas." target="_blank" rel="noopener">Mechas<span>Agendar</span></a><a href="https://wa.me/5555996839420?text=Oi!%20Vi%20o%20site%20da%20Liane%20Alves%20Centro%20de%20Beleza%20e%20quero%20agendar%3A%20Colorimetria." target="_blank" rel="noopener">Colorimetria<span>Agendar</span></a><a href="https://wa.me/5555996839420?text=Oi!%20Vi%20o%20site%20da%20Liane%20Alves%20Centro%20de%20Beleza%20e%20quero%20agendar%3A%20Corte." target="_blank" rel="noopener">Corte<span>Agendar</span></a><a href="https://wa.me/5555996839420?text=Oi!%20Vi%20o%20site%20da%20Liane%20Alves%20Centro%20de%20Beleza%20e%20quero%20agendar%3A%20Alisamento." target="_blank" rel="noopener">Alisamento<span>Agendar</span></a><a href="https://wa.me/5555996839420?text=Oi!%20Vi%20o%20site%20da%20Liane%20Alves%20Centro%20de%20Beleza%20e%20quero%20agendar%3A%20Tratamentos%20capilares." target="_blank" rel="noopener">Tratamentos capilares<span>Agendar</span></a><a href="https://wa.me/5555996839420?text=Oi!%20Vi%20o%20site%20da%20Liane%20Alves%20Centro%20de%20Beleza%20e%20quero%20agendar%3A%20Escova." target="_blank" rel="noopener">Escova<span>Agendar</span></a></div></section>
+<section class="w" style="padding-bottom:56px"><div class="camp"><div><span class="tag">Fim de ano</span><h2>Seu loiro, sua luz, seu fim de ano.</h2><a class="bt br" href="https://wa.me/5555996839420?text=Oi!%20Vi%20o%20site%20da%20Liane%20Alves%20Centro%20de%20Beleza%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Reservar agora</a></div><img src="/a/_img/liane-1-l.jpg" alt=""></div></section>
+<section class="nota" id="avaliacoes"><div class="w sec"><h2>Quem vem, volta</h2><div class="num">4,8</div><div class="est">★★★★★</div><p>28 avaliações de clientes no Google</p><a class="bt br" href="https://www.google.com/maps/search/?api=1&amp;query=Liane%20Alves%20Centro%20de%20Beleza%20Rua%2020%20de%20Setembro%2C%201845%20Santiago%20RS" target="_blank" rel="noopener">Ver avaliações</a></div></section>
+<section class="w sec" id="local"><div class="tit"><h2>Vem pra <em>cá</em></h2></div>
+<div class="vis"><div class="bloco"><div><b>Endereço</b>Rua 20 de Setembro, 1845<br>Santiago · RS</div>
+<div><b>Horários</b>Segunda a sábado: 8h às 18h<br>Domingo: Fechado<br></div>
+<div><b>Contato</b>(55) 9683-9420<br>@lianealvescabeleireira</div>
+
+<a class="bt" href="https://www.google.com/maps/search/?api=1&amp;query=Liane%20Alves%20Centro%20de%20Beleza%20Rua%2020%20de%20Setembro%2C%201845%20Santiago%20RS" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Como chegar</a></div>
+<a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Liane%20Alves%20Centro%20de%20Beleza%20Rua%2020%20de%20Setembro%2C%201845%20Santiago%20RS" target="_blank" rel="noopener"><img src="/a/_img/liane-map.jpg" alt="Mapa da região de Rua 20 de Setembro, 1845"><span>© OpenStreetMap</span></a></div></section>
+<section class="fim"><i class="bola b1"></i><i class="bola b3"></i><div class="w"><h2>Bora ficar ainda mais linda?</h2><a class="bt br" href="https://wa.me/5555996839420?text=Oi!%20Vi%20o%20site%20da%20Liane%20Alves%20Centro%20de%20Beleza%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg> Chamar no WhatsApp</a></div></section>
+<footer class="w rod"><div class="rg">
+<div><a class="marca" href="#topo"><img src="/a/_img/liane-logo.png" alt=""><span><b>Liane Alves</b><small>Centro de Beleza</small></span></a><p style="margin-top:12px;color:#8b7a81">Mechas, cor e tratamento para você sair daqui se sentindo outra.</p></div>
+<div class="cols"><div><h4>Navegação</h4><a href="#topo">Início</a><a href="#servicos">Serviços</a><a href="#avaliacoes">Avaliações</a><a href="#local">Onde estamos</a></div>
+<div><h4>Contato</h4><a href="https://wa.me/5555996839420?text=Oi!%20Vi%20o%20site%20da%20Liane%20Alves%20Centro%20de%20Beleza%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg> WhatsApp</a><a href="https://www.instagram.com/lianealvescabeleireira/" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg> @lianealvescabeleireira</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Liane%20Alves%20Centro%20de%20Beleza%20Rua%2020%20de%20Setembro%2C%201845%20Santiago%20RS" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Rua 20 de Setembro, 1845</a></div></div>
+<div><b>Conecte-se</b><div class="soc"><a href="https://www.instagram.com/lianealvescabeleireira/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></a><a href="https://wa.me/5555996839420?text=Oi!%20Vi%20o%20site%20da%20Liane%20Alves%20Centro%20de%20Beleza%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Liane%20Alves%20Centro%20de%20Beleza%20Rua%2020%20de%20Setembro%2C%201845%20Santiago%20RS" target="_blank" rel="noopener" aria-label="Mapa"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a></div></div>
+</div><div class="copy">© 2026 Liane Alves Centro de Beleza. Todos os direitos reservados. · <a href="https://www.harrisalexandre.com.br/" target="_blank" rel="noopener">Site por Harris Alexandre</a></div></footer>
+<div class="barra"><a class="bt" href="https://wa.me/5555996839420?text=Oi!%20Vi%20o%20site%20da%20Liane%20Alves%20Centro%20de%20Beleza%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg> Agendar horário</a></div>
+</div>
+</body>
+</html>

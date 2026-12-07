@@ -31,6 +31,20 @@ const LOJAS = {
   barao: 'barao-barbearia-classica',
   sanpablo: 'sanpablo-barbearia',
   domq: 'barbearia-dom-quixote',
+  gentil: 'sr-gentil-barbearia',
+  embaixador: 'barbearia-embaixador',
+  philippe: 'barbearia-philippe-barber',
+  lb88: 'barbearia-lb88',
+  lords: 'barbearia-lords',
+  mattos: 'barbearia-mattos',
+};
+
+// salões de beleza: modelo próprio
+const BELEZA = {
+  liane: 'liane-alves-centro-de-beleza',
+  larissa: 'larissa-sisti-nail',
+  paula: 'estudio-paula-fank',
+  estacao: 'estacao-do-cabelo-e-corpo',
 };
 
 // id do armazenamento do artefato -> arquivo em scripts/barbearias-img
@@ -125,13 +139,75 @@ const BLOBS = {
   'd13f56c75ca91dcb95f790aef4223485': 'map_holy.jpg',
   'ced40f5a678de584e44fa0d0aae3517f': 'map_rarus.jpg',
   'a44bf83b6339fda170c4c16f38aee555': 'map_offbox.jpg',
+  '06f88f4c0099ca9a76e7418c250837f6': 'lb88-0.jpg',
+  '0c51072e18e68d31b0a037ade08b5f40': 'philippe-1.jpg',
+  '1c2997061a06fd12880d73feefc9246d': 'larissa-0.jpg',
+  '232bb7a9f541e26e08a91c2dc7b2a76b': 'estacao-1.jpg',
+  '29b8c82eb0c4f0bbdb5a602ccc4e6c6f': 'lb88-logo.png',
+  '2b40bf7dc0ac50088362f400142b739e': 'liane-0-l.jpg',
+  '2b456ef3b1c9f625c1a06a7b98a963ec': 'lords-2.jpg',
+  '2cc8f82e1acd81fe1b1add1c1479bc7d': 'mattos-1.jpg',
+  '2da20cae05749de5595bec92073230a9': 'philippe-0.jpg',
+  '2ea23d919d65d47935fcb7a34f4ca21a': 'estacao-map.jpg',
+  '321be8383cfb5993abd3ec50eea248d1': 'paula-0.jpg',
+  '394f4dbcae6e4377f7298b130bee5689': 'lb88-3.jpg',
+  '3ee0d629d7528160d03dc1cbaff24927': 'gentil-3.jpg',
+  '4193cbdbbdbdef08535a79ca986cb367': 'liane-2-l.jpg',
+  '4b91bc5307c7f04d6feeb0bd8a622955': 'estacao-salao.jpg',
+  '4c0672e7fd7a705832b58000c7592ba6': 'philippe-map.jpg',
+  '4df45bfa30dbb4cb25cb83ad1c05c6f0': 'lb88-1.jpg',
+  '4e4af54a88d560a9bf1a65d49ab60b12': 'larissa-map.jpg',
+  '5331c77a7c33365075b76db628c492e6': 'liane-logo.png',
+  '5767da77de559b7bc1a0270f0e74cfb1': 'lords-0.jpg',
+  '5c880e91710c810998078e60ee7c47e8': 'philippe-3.jpg',
+  '5f694366f2fa88dcafa7b38e60e64ae7': 'estacao-2.jpg',
+  '6101628bdb7d9c3176b4592f453304ee': 'lb88-2.jpg',
+  '6483e18d6f5c475a30c059f8fb10bbd5': 'paula-logo.png',
+  '65e624686f8e0e0878ab6a4b71a28eae': 'embaixador-2.jpg',
+  '6aa15d8586b51bcd73c9762b8be19b68': 'gentil-0.jpg',
+  '6cd78a15df61a776b9000f860449ba8a': 'lords-logo.png',
+  '6d6bfb9a01cc53960dbc7b90825f479f': 'liane-1-l.jpg',
+  '76b7f25b5e4e04763258d25f52c08384': 'larissa-1-l.jpg',
+  '84f6c33352ca5280aa38206597582a8a': 'lords-map.jpg',
+  '85139f805cc07f4fe03806a83dc8d99f': 'mattos-map.jpg',
+  '851997a7ee41beaafafe9a61f9b8cd32': 'philippe-logo.png',
+  '861f05a859648a054a3d043ffdfa7741': 'embaixador-1.jpg',
+  '8e2c5596186f330ad656fd760efe806f': 'embaixador-map.jpg',
+  '8ff45dcea261bbe31481e76d2255a4f9': 'liane-3.jpg',
+  '935537066bf6a4c01fcec799e49d3a42': 'lords-1.jpg',
+  '994b4dff9b2a214fd7078e11d7245a49': 'larissa-2.jpg',
+  'a8f8b4f8f340b07b390a66673c840fd6': 'paula-2.jpg',
+  'a95a2d3c6518f971f235a1472c8f8158': 'lb88-map.jpg',
+  'ad7ec1ed3f8c82b77fe3362eb32c3561': 'mattos-3.jpg',
+  'adcd2e2fea05d3fe105ef9806321553d': 'gentil-2.jpg',
+  'b2a657ac9da7ca8ceb3ecec889f0868a': 'paula-map.jpg',
+  'b937d5738141783421ee5ab1d028c76d': 'mattos-logo.png',
+  'c10ad740ca15242d6c15a846b1629cb4': 'philippe-2.jpg',
+  'c5bcd78f2d4c14c9ac91cd71b94825fd': 'liane-map.jpg',
+  'cfac38b748db88ef94ed575b77409178': 'larissa-3.jpg',
+  'd0f3c707e9d412df97de99000f48992e': 'gentil-logo.png',
+  'da77440ceb3387c7bd05ea6bbbbfc32b': 'embaixador-logo.png',
+  'dae1905be6f6d0f19d98a81b98c2877b': 'larissa-logo.png',
+  'db1fa906c617fcdb7e5a8e1751fdc85d': 'estacao-logo.png',
+  'e2c1380c706d680a5cfedaf70eaa2a3b': 'mattos-0.jpg',
+  'e610d668567b9308a77b2e7c9c994393': 'paula-1.jpg',
+  'e735aed3a6420f8682ff41d46a024df1': 'gentil-1.jpg',
+  'e9bca5483ba166cc79ff0d632f3e9564': 'lords-3.jpg',
+  'ef776f4f0f8c04e6eb7d0612a1c4bd8e': 'embaixador-3.jpg',
+  'effb8a90bd95bf603274528e022ee74f': 'gentil-map.jpg',
+  'f87604dda02de8f20c8f767919a10a5f': 'mattos-2.jpg',
+  'f93b1f1d933ad0e3bb0f869613f3d67e': 'embaixador-0.jpg',
 };
 
-const html = readFileSync(MODELO, 'utf8');
+function modelo(arquivo) {
+const html = readFileSync(arquivo, 'utf8');
 const entre = (a, b, de = html) => { const i = de.indexOf(a); const j = de.indexOf(b, i + a.length); return de.slice(i + a.length, j); };
 const helmet = entre('<helmet>', '</helmet>');
 const corpo = entre('<x-dc>', '</x-dc>').replace(/<!--[\s\S]*?-->/g, '');
 const scriptTxt = html.slice(html.indexOf('>', html.indexOf('data-dc-script')) + 1, html.lastIndexOf('</script>'));
+
+return { helmet, corpo, scriptTxt };
+}
 
 const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pega = (escopo, caminho) => caminho.split('.').reduce((o, k) => (o == null ? o : o[k]), escopo);
@@ -167,12 +243,13 @@ function renderiza(txt, escopo) {
 }
 const buracos = (txt, escopo) => txt.replace(/\{\{\s*([\w$.]+)\s*\}\}/g, (_, c) => esc(pega(escopo, c)));
 
-const Componente = new Function('DCLogic', `${scriptTxt}; return Component;`)(class { constructor(p) { this.props = p || {}; } });
-
 mkdirSync(IMG_DESTINO, { recursive: true });
 const usadas = new Set();
 const filtro = process.argv.slice(2);
-for (const [id, pasta] of Object.entries(LOJAS)) {
+for (const [arquivo, lojas, fundo] of [[MODELO, LOJAS, '#000'], ['scripts/modelo-beleza.dc.html', BELEZA, '#fff']]) {
+const { helmet, corpo, scriptTxt } = modelo(arquivo);
+const Componente = new Function('DCLogic', `${scriptTxt}; return Component;`)(class { constructor(p) { this.props = p || {}; } });
+for (const [id, pasta] of Object.entries(lojas)) {
   if (filtro.length && !filtro.includes(pasta) && !filtro.includes(id)) continue;
   const vals = new Componente({ shop: id }).renderVals();
   let pagina = renderiza(corpo, vals).replace(/\/_blob\/([0-9a-f]{32})/g, (_, b) => {
@@ -181,7 +258,7 @@ for (const [id, pasta] of Object.entries(LOJAS)) {
     usadas.add(arq);
     return `/a/_img/${arq}`;
   });
-  const bg = (/--bg:(#[0-9a-fA-F]{3,8})/.exec(vals.vars) || [])[1] || '#000';
+  const bg = (/--bg:(#[0-9a-fA-F]{3,8})/.exec(vals.vars) || [])[1] || fundo;
   const doc = `<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -201,6 +278,7 @@ ${pagina.trim()}
   mkdirSync(`public/a/${pasta}`, { recursive: true });
   writeFileSync(`public/a/${pasta}/index.html`, doc);
   console.log(`public/a/${pasta}/index.html  (${(doc.length / 1024).toFixed(0)} KB)`);
+}
 }
 for (const arq of usadas) { if (existsSync(`${IMG_ORIGEM}/${arq}`)) copyFileSync(`${IMG_ORIGEM}/${arq}`, `${IMG_DESTINO}/${arq}`); else throw new Error(`Falta ${arq}`); }
 console.log(`${usadas.size} imagens em ${IMG_DESTINO}`);
