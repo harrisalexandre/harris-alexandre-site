@@ -23,8 +23,6 @@ nav a{position:relative;z-index:1;padding:11px 20px;border-radius:99px;transitio
 header .bt{padding:13px 20px;font-size:14px;background:var(--c);color:#fff}
 .hero{min-height:100svh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;padding:108px 16px 110px;background:radial-gradient(75% 55% at 50% 40%,#c4102f,transparent 75%),var(--v);overflow:hidden}
 .fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.veu{position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 42%,#c4102f4d,transparent 80%),linear-gradient(#4a0307b3,#4a030759 40%,#4a0307e6)}
-.luz{position:absolute;width:130vmax;height:130vmax;left:50%;top:42%;translate:-50% -50%;background:repeating-conic-gradient(#ffffff0b 0 7deg,transparent 7deg 18deg);animation:gira 90s linear infinite;-webkit-mask:radial-gradient(closest-side,#000 20%,transparent);mask:radial-gradient(closest-side,#000 20%,transparent)}
-@keyframes gira{to{rotate:360deg}}
 .meb{position:relative;width:min(900px,94vw,66svh);aspect-ratio:100/66;filter:drop-shadow(0 22px 30px #0009);animation:entra 1.2s cubic-bezier(.16,1,.3,1) backwards}
 .meb canvas{display:block;width:100%;height:100%}.fontes{position:absolute;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none}.fontes video{width:2px;height:2px}
 @keyframes entra{from{opacity:0;translate:0 90px;scale:.8}}
@@ -62,9 +60,9 @@ footer{background:var(--p);color:var(--v);padding:48px 0 100px;font-size:14px}.r
 </style></head><body>
 <header><div class="barraTopo"><a class="marca" href="#topo"><span class="lg"><img src="/a/_img/lg_meb.png" alt="MEB Salão"></span><span><strong>MEB SALÃO</strong><small><em>★ 4,9</em> no Google</small></span></a><nav><i class="pilula"></i><a href="#destaques">Destaques</a><a href="#servicos">Serviços</a><a href="#local">Onde estamos</a></nav><div class="dir"><a class="ig" href="https://www.instagram.com/mebsalao/" aria-label="Instagram"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></a><a class="bt" href="https://wa.me/5555996441608?text=Oi%21%20Vi%20o%20site%20do%20Sal%C3%A3o%20MEB%20e%20quero%20agendar%20um%20hor%C3%A1rio."><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg> Agendar</a></div><i class="prog"></i></div></header>
 <main id="topo">
-<section class="hero"><i class="luz"></i>
+<section class="hero"><video class="fundo" muted loop playsinline preload="none" poster="/a/_video/meb-topo.jpg" aria-label="Maquiagem sendo aplicada" style="object-position:55% 30%"><source src="/a/_video/meb-topo.mp4" type="video/mp4"></video><i class="veu"></i>
 <div class="meb" role="img" aria-label="MEB"><canvas></canvas></div>
-<div class="fontes" aria-hidden="true"><video id="v-meb-noiva" muted loop playsinline autoplay preload="auto" src="/a/_video/meb-noiva.mp4"></video><video id="v-meb-topo" muted loop playsinline autoplay preload="auto" src="/a/_video/meb-topo.mp4"></video><video id="v-meb-make" muted loop playsinline autoplay preload="auto" src="/a/_video/meb-make.mp4"></video><img id="i-c" src="/a/_img/me_cacheada.jpg" alt=""><img id="i-n" src="/a/_img/me_noiva.jpg" alt=""><img id="i-m" src="/a/_img/me_massagem.jpg" alt=""><img id="i-pn" src="/a/_video/meb-noiva.jpg" alt=""><img id="i-pt" src="/a/_video/meb-topo.jpg" alt=""><img id="i-pm" src="/a/_video/meb-make.jpg" alt=""></div>
+<div class="fontes" aria-hidden="true"><video id="v-meb-noiva" muted loop playsinline autoplay preload="auto" src="/a/_video/meb-noiva.mp4"></video><video id="v-meb-make" muted loop playsinline autoplay preload="auto" src="/a/_video/meb-make.mp4"></video><img id="i-c" src="/a/_img/me_cacheada.jpg" alt=""><img id="i-n" src="/a/_img/me_noiva.jpg" alt=""><img id="i-m" src="/a/_img/me_massagem.jpg" alt=""><img id="i-pn" src="/a/_video/meb-noiva.jpg" alt=""><img id="i-pt" src="/a/_video/meb-topo.jpg" alt=""><img id="i-pm" src="/a/_video/meb-make.jpg" alt=""></div>
 <h1>Salão conceito, feito para você brilhar</h1>
 <p>Cabelo, make e unhas na Rua Tito Beccon, 578, com agenda online.</p>
 <a class="bt ch" href="https://wa.me/5555996441608?text=Oi%21%20Vi%20o%20site%20do%20Sal%C3%A3o%20MEB%20e%20quero%20agendar%20um%20hor%C3%A1rio."><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg> Agendar no WhatsApp</a>
@@ -82,10 +80,10 @@ footer{background:var(--p);color:var(--v);padding:48px 0 100px;font-size:14px}.r
 <script>(()=>{const m=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const io=new IntersectionObserver(v=>v.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;io.unobserve(e);const n=+e.dataset.n,d=n%1?1:0,t0=performance.now();if(m)return;const f=t=>{const k=Math.min((t-t0)/1400,1);e.textContent=(n*(1-(1-k)**3)).toFixed(d).replace('.',',');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
 const p=new IntersectionObserver(v=>v.forEach(x=>{x.isIntersecting?x.target.play().catch(()=>{}):x.target.pause()}),{threshold:.15});
-if(!m)document.querySelectorAll('.pn video').forEach(e=>{e.muted=true;p.observe(e)});
+if(!m)document.querySelectorAll('.pn video,.fundo').forEach(e=>{e.muted=true;p.observe(e)});
 /* letras: cada uma alterna vídeo e foto, sem repetir entre si */
 const cv=document.querySelector('.meb canvas'),cx=cv.getContext('2d'),tm=document.createElement('canvas'),t=tm.getContext('2d'),$=i=>document.getElementById(i);
-const L=[['M',['v-meb-noiva','i-c'],'i-pn',.5,.5],['E',['v-meb-topo','i-n'],'i-pt',.56,.5],['B',['v-meb-make','i-m'],'i-pm',.45,.5]];
+const L=[['M',['v-meb-noiva','i-m'],'i-pn',.5,.5],['E',['i-n','i-c'],'i-n',.5,.2],['B',['v-meb-make'],'i-pm',.45,.5]];
 document.querySelectorAll('.fontes video').forEach(v=>{v.muted=true;if(!m)v.play().catch(()=>{})});
 const pronto=e=>e.tagName==='VIDEO'?e.readyState>1:e.complete&&e.naturalWidth;
 function pinta(id,reserva,fx,fy,w,h,alfa,z){let e=$(id);if(!pronto(e))e=$(reserva);if(!pronto(e))return;const iw=e.videoWidth||e.naturalWidth,ih=e.videoHeight||e.naturalHeight,k=Math.max(w/iw,h/ih)*z;t.globalAlpha=alfa;t.drawImage(e,(w-iw*k)*fx,(h-ih*k)*fy,iw*k,ih*k)}
