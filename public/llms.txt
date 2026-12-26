@@ -16,7 +16,7 @@ Site: https://www.harrisalexandre.com.br/
 - Dojo Shotokan: jogo idle de karatê em arte voxel e pixel (https://www.instagram.com/dojoshotokanidle/).
 
 ## Contato
-- WhatsApp: https://wa.me/55991623923
+- WhatsApp: https://wa.me/5555991623923
 - LinkedIn: https://www.linkedin.com/in/harris-alexandre/
 - GitHub: https://github.com/harrisalexandre
 - Instagram: https://www.instagram.com/_harrisalexandre/
