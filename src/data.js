@@ -3,8 +3,8 @@ export const WA = 'https://wa.me/55991623923';
 export const MAIL = 'mailto:harrisalexandre308@gmail.com';
 
 export const nav = [
-  ['Início', '#inicio'], ['Sobre', '#sobre'], ['Portfólio', '#cases'],
-  ['Serviços', '#servicos'], ['Cases', '#cases'], ['Contato', '#contato'],
+  ['Início', '#inicio'], ['Sobre', '#sobre'],
+  ['Serviços', '#servicos'], ['Portfólio', '#cases'], ['Contato', '#contato'],
 ];
 
 export const competencias = [
