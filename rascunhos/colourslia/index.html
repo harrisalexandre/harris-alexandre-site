@@ -316,7 +316,7 @@ function poeVerso(){const S=Math.round(C.D*2/2.45),v=$('#verso'),VP=cam.VP;if(po
 function tamanho(){W=innerWidth;H=innerHeight;const w=Math.round(W*DPR),h=Math.round(H*DPR);if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}}
 let ult=0,med=14,nq=0;
 function quadro(T){if(!vivo)return;requestAnimationFrame(quadro);const br=T-ult;ult=T;if(window.PARA)return;if(!hq&&br<250&&!document.hidden){med+=(br-med)*.06;if(++nq>40&&med>22){nq=0;med=14;if(DPR>1.3)DPR=Math.max(1.25,DPR*.8);else if(qual>.5)qual=.4;else if(DPR>.7)DPR*=.85;tamanho()}}
- atualiza(Math.min(.034,br/1000||.016));pintaQuadro()}
+ atualiza(cl(br/1000||.016,.001,.034));pintaQuadro()}
 addEventListener('resize',()=>{if(!vivo)return;tamanho();const k={verte:'verte',bolhas:'verte',cura:'verte',vira:'puxa',puxa:'puxa',moeda:'pinta',pinta:'pinta',disco:'disco',poe:'disco',mesa:'mesa',verso:'verso',fim:'verso'}[fase];mira(k);Object.assign(C,CA);cam=camera(C,W,H);if(grupo)poeGrupo(grupo,tipoG);if(pistaF)pista(pistaF);if(fase=='mesa')poeVirar();poeRepete()});
 const poeRepete=()=>{const b=$('#repete'),m=mob();b.style.top=(m?H*.795:H*.47)+'px';b.style.left=m?(W-(b.offsetWidth||230))/2+'px':''};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)ac?.suspend();else{ac?.resume();ult=performance.now()}});
