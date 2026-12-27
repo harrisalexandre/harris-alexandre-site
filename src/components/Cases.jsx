@@ -1,20 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
 import Reveal from './Reveal.jsx';
-import { cases, outros, t, asset } from '../data.js';
+import { cases, outros, ui, asset } from '../data.js';
 
 // Painel com valores fictícios, só para ilustrar o sistema (não são dados reais).
 function PainelKarate() {
-  const menu = t(['Início', 'Alunos', 'Exames', 'Turmas', 'Agenda', 'Financeiro'], ['Home', 'Students', 'Exams', 'Classes', 'Calendar', 'Finance']);
-  const cards = t([['Alunos ativos', '86'], ['Recebido no mês', 'R$ 9.870'], ['A receber', 'R$ 2.340'], ['Em atraso', '7']], [['Active students', '86'], ['Received this month', 'R$ 9,870'], ['To receive', 'R$ 2,340'], ['Overdue', '7']]);
+  const { alt, oi, menu, cards, receita } = ui.painel;
   return (
-    <div className="kd-slide" role="img" aria-label={t("Painel de gestão com valores de exemplo", "Management dashboard with sample values")}>
+    <div className="kd-slide" role="img" aria-label={alt}>
       <div className="kd">
         <aside>{menu.map((m, i) => <span key={m} className={i === 0 ? 'on' : ''}>{m}</span>)}</aside>
         <div className="kd-main">
-          <b>{t("Bom dia.", "Good morning.")}</b>
+          <b>{oi}</b>
           <div className="kd-cards">{cards.map(([a, v]) => <div key={a}><small>{a}</small><strong>{v}</strong></div>)}</div>
-          <div className="kd-fin"><small>{t("Receita de dezembro", "December revenue")}</small><strong>{t("R$ 9.870", "R$ 9,870")}</strong><i><u /></i></div>
+          <div className="kd-fin"><small>{receita[0]}</small><strong>{receita[1]}</strong><i><u /></i></div>
         </div>
       </div>
     </div>
@@ -57,7 +56,7 @@ function Ecossistema({ slides, nome }) {
 
   return (
     <div className="eco" ref={box} onMouseEnter={() => setPausa(true)} onMouseLeave={() => setPausa(false)} onFocus={() => setPausa(true)} onBlur={() => setPausa(false)}>
-      <div className="eco-stage" role="group" aria-roledescription={t("carrossel", "carousel")} aria-label={t("Peças do projeto ", "Pieces from ") + nome}>
+      <div className="eco-stage" role="group" aria-roledescription={ui.cases.carrossel} aria-label={ui.cases.pecas + nome}>
         {slides.map((sl, i) => {
           const d = pos(i), ab = Math.abs(d);
           return (
@@ -72,9 +71,9 @@ function Ecossistema({ slides, nome }) {
       <div className="eco-cap" aria-live="off">
         <div><b>{s.t}</b><span>{s.d}</span></div>
         <div className="eco-nav">
-          <button type="button" aria-label={t("Peça anterior", "Previous piece")} onClick={() => setA((a - 1 + n) % n)}><Icon n="arrow" size={16} className="inv-arrow" /></button>
+          <button type="button" aria-label={ui.cases.anterior} onClick={() => setA((a - 1 + n) % n)}><Icon n="arrow" size={16} className="inv-arrow" /></button>
           <ul>{slides.map((sl, i) => <li key={sl.t}><button type="button" className={i === a ? 'on' : ''} aria-label={sl.t} onClick={() => setA(i)} /></li>)}</ul>
-          <button type="button" aria-label={t("Próxima peça", "Next piece")} onClick={() => setA((a + 1) % n)}><Icon n="arrow" size={16} /></button>
+          <button type="button" aria-label={ui.cases.proxima} onClick={() => setA((a + 1) % n)}><Icon n="arrow" size={16} /></button>
         </div>
       </div>
     </div>
@@ -86,8 +85,8 @@ export default function Cases() {
     <section id="cases" className="sec bege sec-sem-topo">
       <div className="wrap">
         <Reveal className="cab">
-          <div><p className="kicker">{t("Cases de sucesso", "Selected work")}</p><h2>{t("Projetos que geram resultado.", "Projects I’ve designed and built.")}</h2></div>
-          <p>{t("Cada projeto é um ecossistema pensado sob medida para o negócio: estratégia, marca, artes, sistema e comunicação funcionando juntos.", "Some started with a logo, others with a system. In all of them, the brand and the product were made together. Screens are in Portuguese.")}</p>
+          <div><p className="kicker">{ui.cases.kicker}</p><h2>{ui.cases.h2}</h2></div>
+          <p>{ui.cases.txt}</p>
         </Reveal>
 
         <div className="eco-list">
@@ -99,7 +98,7 @@ export default function Cases() {
                   <div><h3>{c.titulo}</h3><p className="cat">{c.cat}</p></div>
                 </header>
                 <p>{c.txt}</p>
-                <ul className="chain" aria-label={t("O que foi entregue neste projeto", "What was delivered in this project")}>
+                <ul className="chain" aria-label={ui.cases.entregue}>
                   {c.chain.map((e, i) => (
                     <React.Fragment key={e}>{c.id === 'karate' && i === 4 && <li className="br" aria-hidden="true" />}<li>{e}</li></React.Fragment>
                   ))}
@@ -112,7 +111,7 @@ export default function Cases() {
         </div>
 
         <Reveal className="outros">
-          <p>{t("Outros projetos que também fazem parte da minha jornada:", "Other projects I’ve worked on:")}</p>
+          <p>{ui.cases.outros}</p>
           <ul>
             {outros.map(([i, n, d, href]) => {
               const inner = (<><Icon n={i} size={30} /><span><b>{n}</b><small>{d}</small></span></>);

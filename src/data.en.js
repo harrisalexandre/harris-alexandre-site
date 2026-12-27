@@ -1,5 +1,4 @@
 // English texts. Anything not listed here (links, social profiles) comes from data.pt.js.
-import { cases as casesPt } from './data.pt.js';
 
 export const nav = [
   ['Home', '#inicio'], ['About', '#sobre'],
@@ -24,7 +23,7 @@ export const servicos = [
   { icon: 'megaphone', tom: 'verde2', titulo: 'Content & Social Media', txt: 'Planning, art and short videos for your social channels, made to match your brand.' },
 ];
 
-const txt = {
+export const casesTxt = {
   rafa: {
     cat: 'Branding | Website | Game',
     txt: 'Rafa sculpts tiny clay pieces by hand. Her cat, Nenê, became the face of the brand: she lives inside the website, reacts when you click her and even has her own game.',
@@ -57,11 +56,6 @@ const txt = {
   },
 };
 
-export const cases = casesPt.map((c) => ({
-  ...c, ...txt[c.id],
-  slides: c.slides.map((s, i) => ({ ...s, t: txt[c.id].slides[i][0], d: txt[c.id].slides[i][1], ...(s.video && { video: txt[c.id].slides[i][2], img: txt[c.id].slides[i][3] }) })),
-}));
-
 export const outros = [
   ['database', 'Preço Fácil BR', 'Pricing management SaaS'],
   ['heart', 'Por Perto Institucional', 'Health and routine support for people over 60'],
@@ -83,3 +77,57 @@ export const formacao = [
   ['layers', '8 postgraduate courses', 'Technology, management and digital business'],
   ['award', '48 certifications', 'Google Cloud, AWS, Microsoft, Oracle and others'],
 ];
+
+export const ui = {
+  inicio: 'Harris Alexandre, home',
+  tagline: 'Design, Websites and Software',
+  menu: 'Main', abrirMenu: 'Open menu', fecharMenu: 'Close menu', idioma: 'Language',
+  conversar: "Let's talk", conversarMenu: "Let's talk",
+  hero: {
+    alt: 'Harris Alexandre presenting software solutions',
+    h1: ['Brands, websites and', 'software'],
+    lead: 'I design logos and brand identities, then build the websites and systems that go with them. You talk to one person from the first idea to the final file.',
+    cta: 'See my work',
+    cta2: { txt: 'Get in touch', href: '#contato', icon: 'mail' },
+  },
+  sobre: {
+    kicker: 'About me',
+    h2: 'Design and engineering in the same project.',
+    ps: [
+      'I’m Harris Alexandre, a software engineer in Brazil with 16 years of experience in technology. I started in IT support and infrastructure, moved into development and now build integrations for large companies.',
+      'I also design brands. I look for the thing that is already yours, in your name, your work or your story, and turn it into something people remember.',
+      'I work remotely from Brazil and take on projects in English. You see each step, ask for changes and approve it before we move on.',
+    ],
+    formacao: 'Education and experience',
+    formacaoSub: 'A solid technical background behind the design work.',
+  },
+  prof: {
+    tempo: '2 years', onde: 'in the classroom', kicker: 'I also teach',
+    h3: 'Programming and robotics teacher at CNA',
+    txt: 'For 2 years I’ve taught logic, games, Arduino, Micro:bit, web and data to students aged 7 to 17. Explaining technology to beginners made me better at explaining it to clients.',
+    chips: ['Programming logic', 'Game making', 'Arduino', 'Micro:bit', 'Web', 'Data'],
+  },
+  servicos: { kicker: 'What I do', h2: 'Everything your project needs.', txt: 'Start with a logo, a page or the whole thing. Each part is made to work with the others.' },
+  cases: {
+    kicker: 'Selected work', h2: 'Projects I’ve designed and built.',
+    txt: 'Some started with a logo, others with a system. In all of them, the brand and the product were made together. Screens are in Portuguese.',
+    entregue: 'What was delivered in this project', outros: 'Other projects I’ve worked on:',
+    carrossel: 'carousel', pecas: 'Pieces from ', anterior: 'Previous piece', proxima: 'Next piece',
+  },
+  painel: {
+    alt: 'Management dashboard with sample values', oi: 'Good morning.',
+    menu: ['Home', 'Students', 'Exams', 'Classes', 'Calendar', 'Finance'],
+    cards: [['Active students', '86'], ['Received this month', 'R$ 9,870'], ['To receive', 'R$ 2,340'], ['Overdue', '7']],
+    receita: ['December revenue', 'R$ 9,870'],
+  },
+  indicadores: 'Professional highlights',
+  contato: {
+    h2: 'Have something in mind?',
+    txt: 'Tell me about your work and what you need. You’ll get a fixed price before anything starts.',
+    whatsapp: 'Message me on WhatsApp', email: 'Send an email',
+  },
+  rodape: {
+    alt: 'Footer', txt: 'Design, software and digital strategy working together, from your logo to your website.',
+    nav: 'Navigation', contato: 'Contact', local: 'Rio Grande do Sul, Brazil', redes: 'Connect', direitos: 'All rights reserved.',
+  },
+};

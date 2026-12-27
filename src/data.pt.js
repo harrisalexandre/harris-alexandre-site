@@ -141,3 +141,57 @@ export const formacao = [
   ['layers', '8 pós-graduações', 'Tecnologia, gestão e negócios digitais'],
   ['award', '48 certificações', 'Google Cloud, AWS, Microsoft, Oracle e outras'],
 ];
+
+export const ui = {
+  inicio: 'Harris Alexandre, início',
+  tagline: 'Tecnologia e Estratégia Digital',
+  menu: 'Principal', abrirMenu: 'Abrir menu', fecharMenu: 'Fechar menu', idioma: 'Idioma',
+  conversar: 'Vamos conversar', conversarMenu: 'Vamos Conversar',
+  hero: {
+    alt: 'Harris Alexandre apresentando soluções em software',
+    h1: ['Tecnologia, Design e', 'Estratégia Digital'],
+    lead: 'Engenheiro de Software, Designer e Estrategista de Social Media. Crio produtos completos: da ideia ao código, da identidade visual à presença digital.',
+    cta: 'Conheça meu portfólio',
+    cta2: { txt: 'Ver cases de sucesso', href: '#cases', icon: 'play' },
+  },
+  sobre: {
+    kicker: 'Sobre mim',
+    h2: 'Engenharia, design e estratégia digital no mesmo projeto.',
+    ps: [
+      'Sou Harris Alexandre, engenheiro de software com 16 anos de experiência em tecnologia. Comecei no suporte e na infraestrutura de TI, cresci para o desenvolvimento e hoje faço integrações corporativas.',
+      'Muitos negócios ainda perdem tempo com processos manuais, sistemas desconectados e comunicação sem estratégia.',
+      'Eu conecto tudo isso em uma solução pensada para o seu negócio: tecnologia, automação, marca e comunicação trabalhando juntas para simplificar sua rotina e impulsionar seus resultados.',
+    ],
+    formacao: 'Formação e experiência',
+    formacaoSub: 'Base sólida em tecnologia, com foco em soluções de negócio.',
+  },
+  prof: {
+    tempo: '2 anos', onde: 'em sala de aula', kicker: 'Também ensino',
+    h3: 'Professor de programação e robótica no CNA',
+    txt: 'Há 2 anos levo lógica, jogos, Arduino, Micro:bit, web e dados para jovens de 7 a 17 anos. Explicar tecnologia para quem está começando me fez comunicar melhor com clientes e equipes.',
+    chips: ['Lógica de programação', 'Criação de jogos', 'Arduino', 'Micro:bit', 'Web', 'Dados'],
+  },
+  servicos: { kicker: 'O que eu faço', h2: 'Soluções completas para o seu projeto.', txt: 'Da tecnologia à comunicação, entrego tudo o que um produto digital precisa para nascer, crescer e gerar resultado.' },
+  cases: {
+    kicker: 'Cases de sucesso', h2: 'Projetos que geram resultado.',
+    txt: 'Cada projeto é um ecossistema pensado sob medida para o negócio: estratégia, marca, artes, sistema e comunicação funcionando juntos.',
+    entregue: 'O que foi entregue neste projeto', outros: 'Outros projetos que também fazem parte da minha jornada:',
+    carrossel: 'carrossel', pecas: 'Peças do projeto ', anterior: 'Peça anterior', proxima: 'Próxima peça',
+  },
+  painel: {
+    alt: 'Painel de gestão com valores de exemplo', oi: 'Bom dia.',
+    menu: ['Início', 'Alunos', 'Exames', 'Turmas', 'Agenda', 'Financeiro'],
+    cards: [['Alunos ativos', '86'], ['Recebido no mês', 'R$ 9.870'], ['A receber', 'R$ 2.340'], ['Em atraso', '7']],
+    receita: ['Receita de dezembro', 'R$ 9.870'],
+  },
+  indicadores: 'Indicadores profissionais',
+  contato: {
+    h2: 'Vamos tirar sua ideia do papel?',
+    txt: 'Precisa de um sistema, um design de marca ou uma estratégia digital para o seu negócio? Vamos conversar!',
+    whatsapp: 'Falar no WhatsApp', email: 'Enviar um e-mail',
+  },
+  rodape: {
+    alt: 'Rodapé', txt: 'Engenharia de software, design e estratégia digital trabalhando juntos, do sistema à comunicação.',
+    nav: 'Navegação', contato: 'Contato', local: 'Rio Grande do Sul, Brasil', redes: 'Conecte-se', direitos: 'Todos os direitos reservados.',
+  },
+};
