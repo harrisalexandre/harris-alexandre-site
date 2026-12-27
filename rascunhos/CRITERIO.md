@@ -32,3 +32,4 @@ Toda página nova segue isto, com ideia própria:
   4. falar com o Harris: `https://ig.me/m/_harrisalexandre`.
 - **Um link só** na mensagem. Tudo se alcança por dentro.
 - **Da abertura ao próximo trecho:** no máximo uma rolagem.
+- **Humor sim, bizarro não.** Na embroiderycode ele riu, mas mandou tirar a dentadura que mordia, o donut que se sacode e o coco "de violão". Ficar com poucas cenas fortes, em que a graça vem da peça da pessoa.
