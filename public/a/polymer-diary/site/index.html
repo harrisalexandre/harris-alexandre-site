@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polymer Diary. Bites back.</title>
+<meta name="description" content="Step inside. Handmade creepy art by Violet.">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#FF8AC9">
+<meta property="og:title" content="Polymer Diary. Bites back."><meta property="og:description" content="Step inside. Mind the teeth."><meta property="og:image" content="https://www.harrisalexandre.com.br/a/polymer-diary/og.jpg?v=2"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Danfo&family=Familjen+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../img/brain.webp">
+<style>
+:root{--pink:#FF8AC9;--wine:#2B0415;--dark:#170209;--tooth:#FFF3E4;--lime:#C9F24B;--red:#E21B3C;--d:'Danfo',serif;--peek:0px}
+*{box-sizing:border-box;margin:0}html{overflow-x:clip;background:var(--pink)}
+body{overflow-x:clip;font:500 18px/1.5 'Familjen Grotesk',sans-serif;color:var(--wine);-webkit-font-smoothing:antialiased}
+h1,h2,.d{font-family:var(--d);font-weight:400;line-height:.92;text-transform:uppercase;letter-spacing:-.005em}
+img,svg{display:block}a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:4px solid var(--lime);outline-offset:4px}
+.bt{display:inline-flex;align-items:center;min-height:56px;padding:6px 28px;background:var(--wine);color:var(--tooth);font:700 19px/1.1 'Familjen Grotesk',sans-serif;text-decoration:none;border-radius:6px 6px 28px 28px;transition:border-radius .25s,transform .15s}
+.bt:hover{border-radius:28px 28px 6px 6px}.bt:active{transform:scaleY(.86)}
+
+/* peças */
+.pc{position:relative;display:block;width:var(--w);aspect-ratio:var(--ar);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:grab}
+.pc:active{cursor:grabbing}.sw{position:absolute;inset:0;transform-origin:var(--rx) calc(var(--ry) - var(--len,60vh));will-change:transform}
+.pc img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.pc .lo{clip-path:var(--lo)}.pc .up{clip-path:var(--up)}
+.ch{transform:scaleX(var(--cs,.8));position:absolute;left:var(--rx);bottom:calc(100% - var(--ry) - 6px);height:var(--len,60vh);width:44px;margin-left:-22px;overflow:visible;pointer-events:none}
+.pc:focus-visible{outline-offset:12px}
+
+.stud{position:absolute;left:50%;top:-20px;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff 0 9%,#d9dbe3 22%,#8a8c97 55%,#3b3c45 78%,#9a9ca6 100%);box-shadow:0 7px 9px #40001f99}
+.in .pc::before{content:"";position:absolute;inset:4% -6% -5%;background:radial-gradient(closest-side,#4a0427cc,#4a042700)}
+/* abertura */
+.dive{height:300vh;position:relative}
+.st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--pink)}
+.bar{position:absolute;z-index:6;inset:0 0 auto;display:flex;align-items:center;gap:26px;padding:20px clamp(20px,3vw,46px);font-weight:700}
+.bar .lg{display:flex;align-items:center;gap:10px;font:400 25px/1 var(--d);text-transform:uppercase;text-decoration:none;margin-right:auto}.lg svg{width:44px;height:44px}
+.bar a{text-underline-offset:4px;padding:8px 0}
+h1{position:absolute;inset:0;color:var(--tooth);font-size:min(10.900vw,24svh)}
+h1 span{position:absolute;top:47%;white-space:nowrap}
+h1 .a{left:2.200vw;transform-origin:0 50%}h1 .b{right:2.200vw;transform-origin:100% 50%}
+.hp{position:absolute;left:50%;top:51%;z-index:3;transform-origin:-.200% -6.500%}
+.hp .pc{--w:min(31vw,51svh);translate:-50% -50%}
+.ft{position:absolute;z-index:4;left:clamp(20px,3vw,46px);right:clamp(20px,3vw,46px);bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.ft p{font-size:21px;line-height:1.3;font-weight:700;max-width:17ch}.ft p:last-child{max-width:none}.ft p:last-child{text-align:right}
+.gulp{position:absolute;inset:0;background:var(--dark);opacity:0;z-index:5;pointer-events:none}
+
+/* mandíbula */
+.jaw{position:fixed;left:0;right:0;height:62vh;z-index:50;pointer-events:none;--o:1;transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+.jaw.t{top:0;transform:translateY(calc(-100% + var(--peek)))}.jaw.b{bottom:0;transform:translateY(calc(100% - var(--peek)))}
+.jaw::before{content:"";position:absolute;inset:-30vh 0 calc(var(--fh)*.8);background:var(--dark)}.jaw.b::before{inset:calc(var(--fh)*.8) 0 -30vh}
+.jaw div{position:absolute;left:-2%;right:-2%;bottom:0;display:flex;height:var(--fh)}.jaw.b div{bottom:auto;top:0;transform:scaleY(-1)}
+.jaw img{flex:1;min-width:0;height:100%;object-fit:fill;margin:0 -.4%}
+.bite .jaw{transition:transform .26s cubic-bezier(.7,0,1,.6)}.bite .jaw.t{transform:translateY(-6vh)}.bite .jaw.b{transform:translateY(6vh)}
+
+h1 i{font-style:normal;display:inline-block;cursor:pointer;transform-origin:50% 100%;-webkit-mask-composite:source-in;mask-composite:intersect}h1 i.t{animation:tr .35s}@keyframes tr{30%{transform:scaleY(.9) rotate(-2deg)}65%{transform:scaleY(1.05) rotate(2deg)}}
+.hp{pointer-events:none}.hp .pc{pointer-events:auto}
+.olho{position:fixed;z-index:45;width:clamp(74px,8vw,118px);aspect-ratio:1;border-radius:50%;top:var(--y,20%);left:0;touch-action:manipulation;transition:transform .55s cubic-bezier(.4,0,.2,1)}.olho img{width:100%;height:100%;filter:drop-shadow(0 6px 6px #2b041566)}
+.olho p{position:absolute;top:50%;translate:0 -50%;width:max-content;max-width:190px;background:var(--wine);color:var(--tooth);font:700 17px/1.2 'Familjen Grotesk',sans-serif;padding:10px 14px;border-radius:14px;opacity:0;transition:opacity .15s;pointer-events:none;left:calc(100% + 10px);text-align:left}.olho.dir p{left:auto;right:calc(100% + 10px)}.olho.fala p{opacity:1}.olho.sai{opacity:0;visibility:hidden}@media(max-width:760px){.olho{top:var(--y,42%)}}
+/* dentro */
+.in{margin-top:-60vh;z-index:2;position:relative;background:var(--dark);color:var(--tooth);padding:0 0 26vh}
+.tg{position:absolute;inset:0;background:url(../img/tongue.webp) 50% 0/min(1050px,74vw) auto repeat-y;-webkit-mask:linear-gradient(transparent,#000 34vh,#000 calc(100% - 50vh),transparent);mask:linear-gradient(transparent,#000 34vh,#000 calc(100% - 50vh),transparent)}
+.in>*:not(.tg){position:relative}
+.wel{min-height:86vh;display:grid;place-content:center;text-align:center;padding:0 22px}
+.wel h2{font-size:clamp(66px,13vw,210px);transform:scaleY(1.25)}
+.wel p{font-size:clamp(20px,1.800vw,26px);line-height:1.35;max-width:27ch;margin:44px auto 0;font-weight:700}
+.row{display:flex;justify-content:center;align-items:flex-start;gap:clamp(30px,9vw,170px);margin-top:clamp(220px,36vh,360px)}
+.it{position:relative;width:var(--w);isolation:isolate}
+.it .nm{position:absolute;z-index:-1;font-size:clamp(50px,8.600vw,138px);white-space:nowrap;top:var(--ty,40%);left:var(--tx,96%);right:var(--tr,auto);transform:scaleY(1.35);color:var(--tooth)}
+.it .q{margin:26px auto 0;text-align:center;font-weight:700;font-size:20px;line-height:1.3;max-width:24ch;text-shadow:0 0 14px #5c0c33,0 0 4px #5c0c33}
+.solo{justify-content:flex-start;padding-left:9vw}.solo.r{justify-content:flex-end;padding:0 9vw 0 0}
+.duo .nm{left:50%;transform:translateX(-50%) scaleY(1.35);top:auto;bottom:calc(100% + 0px)}
+.duo .it .nm{position:relative;display:block;left:auto;transform:scaleY(1.3);font-size:clamp(34px,4vw,62px);text-align:center;margin-top:44px;white-space:normal;z-index:1}.duo .q{margin-top:16px}
+.duo .it:nth-child(2){margin-top:22vh}
+
+/* comida */
+.feed{position:relative;background:var(--lime);min-height:100vh;padding:clamp(130px,17vh,190px) 0 40px;display:flex;flex-direction:column;overflow:hidden;z-index:2}
+.bo{position:absolute;left:0;right:0;top:-1px;height:80px;width:100%;color:var(--dark)}
+.feed h2,.drop h2,.kit h2{font-size:clamp(52px,9.400vw,150px)}.kit h2{font-size:clamp(46px,6.600vw,108px)}
+.feed .hd{padding:0 clamp(20px,3vw,46px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;position:relative;z-index:4;pointer-events:none}
+.feed .hd p{font-size:21px;line-height:1.3;font-weight:700;max-width:26ch}
+.ms{flex:1;display:flex;justify-content:space-evenly;align-items:center;padding:70px 2vw 30px;margin-top:30px;position:relative;z-index:3}
+.ms{clip-path:inset(0 -100vw -100vh)}.ms::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;background:linear-gradient(#6d6f78,#fff 30%,#a9abb5 60%,#4a4c55);z-index:2}.ms .pc{--w:var(--fw);--len:90vh}
+.tray{position:relative;z-index:5;align-self:center;display:flex;gap:clamp(10px,2vw,30px);align-items:center;background:var(--wine);padding:14px 30px;border-radius:90px 90px 26px 26px}
+.tr{width:clamp(66px,7vw,100px);height:clamp(66px,7vw,100px);touch-action:none;cursor:grab;position:relative}.tr img{width:100%;height:100%;object-fit:contain;pointer-events:none}.tr:hover img{animation:wig .4s}
+@keyframes wig{30%{rotate:-12deg}70%{rotate:12deg}}
+.fly{position:fixed;z-index:60;pointer-events:none;left:0;top:0;object-fit:contain}
+.crumb{position:fixed;z-index:59;width:9px;height:9px;border-radius:2px 5px 3px 5px;pointer-events:none}
+
+/* lançamento */
+.drop{position:relative;background:var(--pink);z-index:3;padding:clamp(120px,15vw,210px) clamp(20px,3vw,46px) clamp(90px,10vw,150px);overflow:hidden}
+.drop h2{color:var(--tooth);font-size:min(14.300vw,270px);white-space:nowrap;transform:scaleY(1.5);transform-origin:0 0;margin:14px 0 0}
+.drop .in2{display:flex;gap:30px 60px;align-items:center;flex-wrap:wrap;margin-top:min(12vw,190px)}
+.drop p{font-size:clamp(20px,1.700vw,24px);line-height:1.35;font-weight:700;max-width:30ch}
+.drop .lead{font-size:clamp(24px,2.600vw,38px);line-height:1.15}
+.drop .pc{--w:min(25vw,360px);position:absolute;right:7vw;top:44%}.drop .pc .sw{filter:brightness(0)}.drop h2,.drop .in2,.drop .lead{position:relative;z-index:1;pointer-events:none}.drop a{pointer-events:auto}
+
+/* kit */
+.kit{position:relative;background:var(--tooth);z-index:4;padding:clamp(100px,12vw,180px) clamp(20px,3vw,46px)}
+.kit .hd{display:grid;grid-template-columns:1.5fr 1fr;gap:30px 70px;align-items:end}.kit .hd p{font-size:20px;max-width:38ch}
+.mesa{position:relative;margin-top:70px;display:grid;grid-template-columns:1.05fr 1.35fr .9fr;gap:clamp(20px,3vw,46px);align-items:center;background:#8E6BE8;padding:clamp(30px,5vw,80px) clamp(20px,4vw,70px);border-radius:10px 10px 90px 90px}
+.card{background:var(--wine);color:var(--pink);aspect-ratio:3/4.400;rotate:-4deg;position:relative;border-radius:14px;box-shadow:0 18px 30px #2b041555;display:flex;flex-direction:column;align-items:center;padding:7% 6%}
+.card::before{content:"";width:12%;aspect-ratio:1;border-radius:50%;background:#8E6BE8;margin-bottom:5%}
+.card .d{font-size:clamp(22px,2.700vw,42px);text-align:center}.card img{width:78%;margin-top:9%;filter:drop-shadow(0 10px 8px #0008)}.card small{margin-top:auto;font-size:14px;font-weight:700}
+.box{position:relative;rotate:3deg;filter:drop-shadow(0 24px 24px #2b041566)}
+.fone{background:#120208;border-radius:34px;padding:9px;rotate:4deg;box-shadow:0 18px 30px #2b041555}
+.tela{position:relative;aspect-ratio:9/17;border-radius:26px;overflow:hidden;background:var(--lime);color:var(--wine);display:flex;flex-direction:column;justify-content:space-between;padding:12% 8% 9%}
+.tela .d{font-size:clamp(30px,3.800vw,60px);transform:scaleY(1.3);transform-origin:0 0}.tela img{position:absolute;width:96%;left:2%;top:35%}.tela b{position:relative;background:var(--wine);color:var(--tooth);padding:9px 12px;text-align:center;border-radius:4px 4px 18px 18px;font-size:15px}
+.ls{display:grid;grid-template-columns:repeat(5,1fr);gap:26px clamp(18px,2.400vw,38px);list-style:none;padding:0;margin:64px 0 60px}.ls svg,.ls .ic{width:70px;height:70px;margin-bottom:14px}.ls b{display:block;font:400 27px/1 var(--d);text-transform:uppercase;margin-bottom:8px}.ls li{font-size:17px;line-height:1.4}
+.cta{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center}.cta a:not(.bt){font-weight:700;text-underline-offset:4px;padding:12px 0}
+footer{background:var(--dark);color:#f3cfe0;padding:34px clamp(20px,3vw,46px);font-size:15px;position:relative;z-index:4}footer p{max-width:95ch}
+
+/* página da peça */
+dialog{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:var(--c);color:var(--i);overflow:hidden}dialog::backdrop{background:none}
+.dd{position:relative;width:100%;height:100%}
+.dd .d{position:absolute;left:3vw;right:3vw;top:50%;translate:0 -50%;text-align:center;transform:scaleY(1.7);font-size:var(--fs);line-height:.86}
+.dd .hold{position:absolute;left:50%;top:50%;translate:-50% -47%}.dd .pc{--len:70vh}
+.dd .tx{position:absolute;left:clamp(20px,3vw,46px);bottom:30px;font-weight:700;font-size:20px;line-height:1.3;max-width:19ch}
+.dd .nx{position:absolute;right:clamp(20px,3vw,46px);bottom:30px;display:flex;gap:10px}.dd .cl{position:absolute;right:clamp(20px,3vw,46px);top:22px;z-index:3}
+.dd .bt{background:var(--i);color:var(--c)}
+
+@media(max-width:760px){
+.bar{gap:18px;padding:14px 18px}.bar a:not(.lg){display:none}.bar .lg{font-size:21px}
+h1{font-size:28.500vw}h1 .a{top:12.500%;left:4vw}h1 .b{top:auto;bottom:17%;right:4vw}
+.hp{top:48%}.hp .pc{--w:min(66vw,41svh)}.ft{bottom:18px}.ft p{font-size:17px}
+.tg{background-size:118vw auto}
+.row,.solo,.solo.r{flex-direction:column;align-items:center;padding:0;gap:0;margin-top:26vh}.row+.row{margin-top:26vh}
+.it,.duo .it{--w:min(72vw,340px)!important}.duo .it:nth-child(2){margin-top:26vh}
+.it .nm,.duo .it .nm{position:relative;left:auto;top:auto;display:block;text-align:center;font-size:11.5vw;margin:40px -14vw 0;transform:scaleY(1.3);white-space:normal;z-index:1}.it .q{margin-top:18px}
+.ms{padding:130px 0 40px;margin-top:34px}.ms .pc{--w:var(--fm)}
+.drop{padding-bottom:60px}.drop h2{font-size:14.8vw}.drop .in2{margin-top:15vw}.drop .pc{position:relative;right:auto;top:auto;--w:62vw;margin:0 auto 34px}.drop{display:flex;flex-direction:column}.drop>.pc{order:-1}
+.kit .hd{grid-template-columns:1fr}.mesa{grid-template-columns:1fr;gap:50px;padding:44px 34px;border-radius:10px 10px 50px 50px}.card,.fone{width:min(250px,80%);margin:auto}.card .d{font-size:30px}.tela .d{font-size:46px}
+.ls{grid-template-columns:1fr 1fr}
+.dd .d{top:21%;font-size:var(--fm)}.dd .tx{font-size:17px;max-width:15ch;bottom:104px}.dd .hold{translate:-50% -42%}
+}
+@media(prefers-reduced-motion:reduce){.dive{height:100svh}.in{margin-top:0}.jaw,.bite .jaw{transition:none}*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mk" viewBox="0 0 120 120"><path fill="currentColor" d="M27 43C15 31 16 14 29 3c-1 14 5 23 18 29zM93 43c12-12 11-29-2-40 1 14-5 23-18 29z"/><path fill="currentColor" fill-rule="evenodd" d="M12 59c7-19 25-30 38-26 5 2 8 5 10 9 2-4 5-7 10-9 13-4 31 7 38 26-4 13-14 21-30 25V68c7-2 13-5 17-9-7-4-13-6-20-6-5 0-9 1-15 1s-10-1-15-1c-7 0-13 2-20 6 4 4 10 7 17 9v16C26 80 16 72 12 59z"/><path fill="currentColor" d="M34 54l6 13 7-14zM73 53l7 14 6-13zM47 68h26v48L60 104l-13 12z"/></symbol>
+<linearGradient id="me" x1="0" x2="1"><stop stop-color="#6d6f78"/><stop offset=".35" stop-color="#fff"/><stop offset=".6" stop-color="#a9abb5"/><stop offset="1" stop-color="#555761"/></linearGradient>
+<pattern id="co" width="44" height="46" patternUnits="userSpaceOnUse"><g fill="none" stroke="url(#me)" stroke-width="3.600"><rect x="6" y="1" width="13" height="23" rx="6.500" ry="9"/><rect x="25" y="1" width="13" height="23" rx="6.500" ry="9"/></g><g fill="url(#me)" stroke="#4a4c55" stroke-width=".6"><rect x="10" y="20" width="5" height="29" rx="2.500"/><rect x="29" y="20" width="5" height="29" rx="2.500"/><rect x="10" y="-3" width="5" height="8" rx="2.500"/><rect x="29" y="-3" width="5" height="8" rx="2.500"/></g></pattern>
+<pattern id="pt" width="92" height="104" patternUnits="userSpaceOnUse"><use href="#mk" x="6" y="4" width="38" height="38"/><use href="#mk" x="52" y="56" width="38" height="38"/></pattern>
+</defs></svg>
+
+<button class="olho" type="button" aria-label="The eyeball. She’s watching you."><img src="../img/t-eye.webp" alt=""><p aria-live="polite"></p></button>
+<div class="jaw t" aria-hidden="true"><div></div></div><div class="jaw b" aria-hidden="true"><div></div></div>
+
+<header class="dive" id="top"><div class="st">
+<nav class="bar"><a class="lg" href="#top"><svg><use href="#mk"/></svg>Polymer Diary</a><a href="#monsters">Monsters</a><a href="#feed">Feed them</a><a href="#drop">Next drop</a><a href="../">The diary</a></nav>
+<h1 aria-label="Bites back"><span class="a" aria-hidden="true">Bites</span><span class="b" aria-hidden="true">Back</span></h1>
+<div class="hp"><div data-pc="brain" data-len="56vh"></div></div>
+<div class="ft"><p>Handmade creepy art by Violet</p><p><span class="dias">Next drop: January 10</span></p></div>
+<div class="gulp"></div></div></header>
+
+<main>
+<section class="in" id="monsters"><div class="tg"></div>
+<div class="wel"><h2>Mind<br>the teeth</h2><p>You’re inside now. Everyone in here was sculpted by hand in polymer clay. Tap one. It bites.</p></div>
+<div class="row solo"><div class="it" style="--w:min(40vw,520px)" data-it="ballerina"></div></div>
+<div class="row duo"><div class="it" style="--w:min(25vw,350px)" data-it="alien"></div><div class="it" style="--w:min(37vw,520px)" data-it="vampire"></div></div>
+<div class="row solo r"><div class="it" style="--w:min(43vw,560px);--tx:auto;--tr:95%;--ty:40%" data-it="tentacles"></div></div>
+<div class="row duo"><div class="it" style="--w:min(28vw,390px)" data-it="seraph"></div><div class="it" style="--w:min(37vw,500px)" data-it="bat"></div></div>
+<div class="row solo"><div class="it" style="--w:min(33vw,440px);--tx:92%;--ty:56%" data-it="angel"></div></div>
+<div class="row duo"><div class="it" style="--w:min(34vw,470px)" data-it="cow"></div><div class="it" style="--w:min(37vw,500px)" data-it="pumpkin"></div></div>
+</section>
+
+<section class="feed" id="feed"><svg class="bo" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0H1440V30C1410 30 1404 70 1376 70S1346 26 1310 26 1270 50 1240 50 1206 22 1160 22 1110 78 1078 78 1050 28 1004 28 950 44 920 44 880 20 836 20 790 64 756 64 722 26 676 26 630 48 600 48 566 24 520 24 474 74 440 74 410 28 366 28 316 46 284 46 250 20 204 20 158 66 124 66 92 30 60 30 30 40 0 40Z"/></svg>
+<div class="hd"><h2>Feeding<br>time</h2><p id="fala" aria-live="polite">They haven’t eaten since the last drop. Drag them something.</p></div>
+<div class="ms"><div data-pc="alien" style="--fw:min(19vw,37vh);--fm:26vw"></div><div data-pc="bat" style="--fw:min(29vw,50vh);--fm:40vw"></div><div data-pc="ballerina" style="--fw:min(23vw,42vh);--fm:29vw"></div></div>
+<div class="tray"><button class="tr" data-t="t-brain" data-k="#4fae12" aria-label="Feed them a brain"><img src="../img/t-brain.webp" alt=""></button><button class="tr" data-t="t-star" data-k="#e3c11f" aria-label="Feed them a gummy star"><img src="../img/t-star.webp" alt=""></button><button class="tr" data-t="t-eye" data-k="#e9dcd6" aria-label="Feed them an eyeball"><img src="../img/t-eye.webp" alt=""></button></div>
+</section>
+
+<section class="drop" id="drop"><svg class="bo" style="color:var(--lime)" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0H1440V20L1400 74 1356 20 1322 52 1284 18 1238 78 1192 20 1150 48 1112 18 1066 72 1020 20 980 50 940 18 894 78 848 20 806 46 768 18 722 74 676 20 636 52 596 18 550 78 504 20 462 48 424 18 378 72 332 20 292 50 252 18 206 78 160 20 118 46 80 18 34 72 0 24Z"/></svg>
+<p class="lead">New monsters hatch on</p><div data-pc="seraph" data-len="110vh"></div><h2>January 10</h2>
+<div class="in2"><p id="cont">They ship worldwide, teeth included.</p><a class="bt" href="https://linktr.ee/polymer_diary" rel="noopener">Go to the shop</a></div></section>
+
+<section class="kit"><div class="hd"><h2>Violet, this one’s yours</h2><p>I’m Harris Alexandre, a designer and developer from Brazil. I made this page as an idea for Polymer Diary, and the brand goes further than the screen.</p></div>
+<div class="mesa"><div class="card"><span class="d">Polymer<br>Diary</span><img src="../img/gothic.webp" alt="Lil Bat pendant on its backing card" loading="lazy"><small>@polymer_diary</small></div>
+<svg class="box" viewBox="0 0 520 430" role="img" aria-label="Shipping box covered in the lips logo"><path d="M40 120L260 60 480 120 480 330 260 400 40 330z" fill="#FF8AC9"/><path d="M40 120l220 66v214L40 330z" fill="#FF8AC9"/><path d="M40 120l220 66v214L40 330z" fill="none"/><rect width="220" height="211" fill="url(#pt)" color="#2B0415" transform="matrix(1 .3 0 1 40 120)"/><path d="M480 120l-220 66v214l220-70z" fill="#E873B4"/><path d="M40 120L260 60l220 60-220 66z" fill="#FFF3E4"/><g transform="matrix(.95 -.27 .95 .28 152 121)" color="#E21B3C"><use href="#mk" x="0" y="-8" width="112" height="112"/></g><text transform="matrix(1 -.3 0 1 290 316)" font-family="Danfo" font-size="50" fill="#2B0415"><tspan x="0">BITES</tspan><tspan x="0" dy="46">BACK</tspan></text></svg>
+<div class="fone"><div class="tela"><span class="d">Drop<br>day</span><img src="../img/seraph.webp" alt="Dark Fantasy pendant in a story template" loading="lazy"><b>January 10</b></div></div></div>
+<ul class="ls"><li><svg><use href="#mk"/></svg><b>Logo</b>Lips, horns, fangs and a bookmark for a tongue. That’s the diary.</li><li><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="35" fill="#C9F24B"/><use href="#mk" x="13" y="12" width="44" height="44"/></svg><b>Posts and covers</b>Drop day, sold out, process, reviews.</li><li><svg viewBox="0 0 70 70"><rect x="12" width="46" height="70" rx="6" fill="#E21B3C"/><circle cx="35" cy="11" r="5" fill="#FFF3E4"/><use href="#mk" x="19" y="24" width="32" height="32" color="#FFF3E4"/></svg><b>Card and box</b>Print ready, for pendants and earrings.</li><li><svg viewBox="0 0 70 70"><rect y="8" width="70" height="54" rx="6" fill="#6C35DE"/><path d="M0 22h70" stroke="#FFF3E4" stroke-width="3"/><path d="M12 22l7 15 7-15zM30 22l6 12 6-12zM45 22l7 15 7-15z" fill="#FFF3E4"/></svg><b>This page</b>Yours to use for every drop. Your shop stays where it is.</li><li><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="35" fill="#FF8AC9"/><path d="M20 36l11 11 20-23" fill="none" stroke="#2B0415" stroke-width="8"/></svg><b>Pick and mix</b>Take everything, or skip the page and keep the brand.</li></ul>
+<div class="cta"><a class="bt" href="https://ig.me/m/_harrisalexandre">Message me on Instagram</a><a href="/brands/">See Rafa’s brand on video</a><a href="/en/">Meet Harris</a><a href="../">Back to the diary</a></div></section>
+</main>
+<footer><p>An unsolicited concept by <a href="/en/">Harris Alexandre</a>, not the official Polymer Diary site. The sculptures, the photos and the name belong to Violet and appear here only to present the idea.</p></footer>
+
+<dialog aria-label="Monster"><div class="dd"><p class="d"></p><div class="hold"></div><p class="tx"></p><button class="bt cl">Close</button><div class="nx"><button class="bt pv" aria-label="Previous monster">Back</button><button class="bt nxt">Next bite</button></div></div></dialog>
+
+<script>
+const P={"brain": {"w": 695, "h": 1092, "rx": 50.36, "ry": 11.26, "up": "polygon(-20% -60%,120% -60%,120% 43.8%,100.0% 43.8%,97.8% 43.8%,77.3% 45.1%,68.2% 46.9%,57.1% 46.7%,49.8% 44.3%,42.4% 46.9%,29.8% 46.9%,23.3% 45.1%,5.5% 43.3%,0.0% 43.3%,-20% 43.3%)", "lo": "polygon(-20% 42.9%,0.0% 42.9%,5.5% 42.9%,23.3% 44.7%,29.8% 46.5%,42.4% 46.5%,49.8% 43.9%,57.1% 46.3%,68.2% 46.5%,77.3% 44.7%,97.8% 43.4%,100.0% 43.4%,120% 43.4%,120% 140%,-20% 140%)", "my": 45.1, "n": "Rent Free", "q": "This one lives in my head rent free", "c": "#FF8AC9", "i": "#2B0415", "a": "Black horned lips with fangs and a glossy green brain on the tongue"}, "tentacles": {"w": 740, "h": 874, "rx": 55.95, "ry": 1.37, "up": "polygon(-20% -60%,120% -60%,120% 40.3%,100.0% 40.3%,83.6% 39.1%,71.8% 39.4%,68.8% 35.1%,40.4% 34.6%,37.0% 38.6%,18.8% 35.7%,0.0% 38.6%,-20% 38.6%)", "lo": "polygon(-20% 38.2%,0.0% 38.2%,18.8% 35.3%,37.0% 38.2%,40.4% 34.2%,68.8% 34.7%,71.8% 39.0%,83.6% 38.7%,100.0% 39.9%,120% 39.9%,120% 140%,-20% 140%)", "my": 37.7, "n": "Tentacles", "q": "Tentacles are usually everyone’s favorite part", "c": "#FFD23F", "i": "#2B0415", "a": "Purple lips with pink tentacles spilling out"}, "bat": {"w": 980, "h": 1150, "rx": 48.78, "ry": 21.22, "up": "polygon(-20% -60%,120% -60%,120% 45.6%,100.0% 45.6%,77.8% 46.0%,66.3% 50.1%,60.4% 51.3%,58.4% 47.5%,39.3% 47.5%,38.0% 50.5%,33.7% 49.5%,21.9% 45.6%,0.0% 45.6%,-20% 45.6%)", "lo": "polygon(-20% 45.2%,0.0% 45.2%,21.9% 45.2%,33.7% 49.1%,38.0% 50.1%,39.3% 47.1%,58.4% 47.1%,60.4% 50.9%,66.3% 49.7%,77.8% 45.6%,100.0% 45.2%,120% 45.2%,120% 140%,-20% 140%)", "my": 47.9, "n": "Halloween Bat", "q": "Just finished this creepy little Halloween pendant", "c": "#8FD8F0", "i": "#2B0415", "a": "Orange lips with bat wings, horns and a split pierced tongue"}, "vampire": {"w": 980, "h": 1061, "rx": 54.29, "ry": 11.22, "up": "polygon(-20% -60%,120% -60%,120% 45.6%,100.0% 45.6%,79.1% 45.6%,71.4% 38.1%,67.8% 41.7%,65.3% 36.7%,44.4% 37.6%,42.9% 43.0%,34.7% 38.5%,24.0% 39.0%,20.4% 51.7%,0.0% 51.7%,-20% 51.7%)", "lo": "polygon(-20% 51.3%,0.0% 51.3%,20.4% 51.3%,24.0% 38.6%,34.7% 38.1%,42.9% 42.6%,44.4% 37.2%,65.3% 36.3%,67.8% 41.3%,71.4% 37.7%,79.1% 45.2%,100.0% 45.2%,120% 45.2%,120% 140%,-20% 140%)", "my": 42.7, "n": "Vampire", "q": "Pure vampire energy", "c": "#F9C9D2", "i": "#6B0019", "a": "Blood red lips with bat wings and a dripping tongue"}, "alien": {"w": 593, "h": 927, "rx": 50.59, "ry": 12.19, "up": "polygon(-20% -60%,120% -60%,120% 51.0%,100.0% 51.0%,100.0% 51.0%,84.0% 51.0%,77.7% 52.3%,71.0% 53.4%,66.3% 49.1%,29.5% 48.1%,26.1% 50.8%,16.5% 48.3%,0.2% 49.9%,0.0% 49.9%,-20% 49.9%)", "lo": "polygon(-20% 49.5%,0.0% 49.5%,0.2% 49.5%,16.5% 47.9%,26.1% 50.4%,29.5% 47.7%,66.3% 48.7%,71.0% 53.0%,77.7% 51.9%,84.0% 50.6%,100.0% 50.6%,100.0% 50.6%,120% 50.6%,120% 140%,-20% 140%)", "my": 50.5, "n": "Alien", "q": "Alien vibes only", "c": "#6C35DE", "i": "#FFF3E4", "a": "Lime green lips with antennae and a sugary gummy star on the tongue"}, "pumpkin": {"w": 883, "h": 946, "rx": 49.38, "ry": 15.64, "up": "polygon(-20% -60%,120% -60%,120% 50.0%,100.0% 50.0%,77.1% 54.2%,69.8% 51.1%,63.0% 54.4%,60.7% 51.1%,36.4% 50.5%,34.3% 54.0%,26.7% 54.2%,20.5% 50.0%,0.0% 50.0%,-20% 50.0%)", "lo": "polygon(-20% 49.6%,0.0% 49.6%,20.5% 49.6%,26.7% 53.8%,34.3% 53.6%,36.4% 50.1%,60.7% 50.7%,63.0% 54.0%,69.8% 50.7%,77.1% 53.8%,100.0% 49.6%,120% 49.6%,120% 140%,-20% 140%)", "my": 52.0, "n": "Halloween Tentacles", "q": "Coming this Friday!", "c": "#7FE0C8", "i": "#2B0415", "a": "Black lips with orange horns and orange tentacles"}, "gothic": {"w": 940, "h": 1239, "rx": 62.77, "ry": 0.0, "up": "polygon(-20% -60%,120% -60%,120% 47.6%,100.0% 47.6%,87.4% 47.6%,83.0% 48.4%,77.7% 50.7%,74.5% 47.5%,55.9% 48.4%,55.1% 52.1%,45.2% 50.8%,32.4% 50.4%,0.0% 46.0%,-20% 46.0%)", "lo": "polygon(-20% 45.6%,0.0% 45.6%,32.4% 50.0%,45.2% 50.4%,55.1% 51.7%,55.9% 48.0%,74.5% 47.1%,77.7% 50.3%,83.0% 48.0%,87.4% 47.2%,100.0% 47.2%,120% 47.2%,120% 140%,-20% 140%)", "my": 49.0, "n": "Lil Bat", "q": "Sculpting a lil bat lips pendant", "c": "#FFD23F", "i": "#2B0415", "a": "White striped lips with pink bat wings, a red gem and a curled tongue"}, "seraph": {"w": 711, "h": 1175, "rx": 50.35, "ry": 37.28, "up": "polygon(-20% -60%,120% -60%,120% 59.1%,100.0% 59.1%,85.2% 58.9%,73.0% 60.0%,66.4% 61.7%,63.9% 58.4%,37.8% 58.4%,36.7% 61.4%,28.0% 60.3%,17.3% 59.1%,0.0% 59.6%,-20% 59.6%)", "lo": "polygon(-20% 59.2%,0.0% 59.2%,17.3% 58.7%,28.0% 59.9%,36.7% 61.0%,37.8% 58.0%,63.9% 58.0%,66.4% 61.3%,73.0% 59.6%,85.2% 58.5%,100.0% 58.7%,120% 58.7%,120% 140%,-20% 140%)", "my": 59.7, "n": "Dark Fantasy", "q": "A little piece of dark fantasy", "c": "#C9F24B", "i": "#2B0415", "a": "Purple winged lips with spikes and chains across the tongue"}, "angel": {"w": 684, "h": 1233, "rx": 58.04, "ry": 30.49, "up": "polygon(-20% -60%,120% -60%,120% 50.1%,100.0% 50.1%,89.6% 50.1%,79.8% 50.1%,74.1% 52.2%,71.5% 49.7%,47.2% 49.7%,45.8% 52.1%,36.7% 51.3%,24.7% 50.9%,0.0% 50.9%,-20% 50.9%)", "lo": "polygon(-20% 50.5%,0.0% 50.5%,24.7% 50.5%,36.7% 50.9%,45.8% 51.7%,47.2% 49.3%,71.5% 49.3%,74.1% 51.8%,79.8% 49.7%,89.6% 49.7%,100.0% 49.7%,120% 49.7%,120% 140%,-20% 140%)", "my": 50.7, "n": "Fallen Angel", "q": "Dark fallen angel lips pendant", "c": "#E21B3C", "i": "#FFF3E4", "a": "Black winged lips with a pentagram of chains and a red heart"}, "ballerina": {"w": 909, "h": 1165, "rx": 50.06, "ry": 0.0, "up": "polygon(-20% -60%,120% -60%,120% 47.2%,100.0% 47.2%,83.8% 47.2%,70.6% 47.5%,64.5% 49.2%,61.8% 43.9%,37.6% 43.2%,35.8% 47.4%,28.3% 45.7%,17.8% 45.5%,0.0% 45.5%,-20% 45.5%)", "lo": "polygon(-20% 45.1%,0.0% 45.1%,17.8% 45.1%,28.3% 45.3%,35.8% 47.0%,37.6% 42.8%,61.8% 43.5%,64.5% 48.8%,70.6% 47.1%,83.8% 46.8%,100.0% 46.8%,120% 46.8%,120% 140%,-20% 140%)", "my": 46.2, "n": "Ballerina", "q": "Ballerina lips pendant", "c": "#C9F24B", "i": "#2B0415", "a": "Lilac lips with horns, a clay ruffle and a tongue laced up like a ballet shoe"}, "cow": {"w": 800, "h": 1133, "rx": 39.12, "ry": 27.36, "up": "polygon(-20% -60%,120% -60%,120% 50.1%,100.0% 50.1%,69.1% 50.1%,62.3% 49.2%,56.6% 51.5%,50.4% 52.3%,48.5% 49.2%,26.0% 47.9%,24.1% 49.7%,13.5% 49.2%,0.0% 49.2%,-20% 49.2%)", "lo": "polygon(-20% 48.8%,0.0% 48.8%,13.5% 48.8%,24.1% 49.3%,26.0% 47.5%,48.5% 48.8%,50.4% 51.9%,56.6% 51.1%,62.3% 48.8%,69.1% 49.7%,100.0% 49.7%,120% 49.7%,120% 140%,-20% 140%)", "my": 49.9, "n": "Cow Print", "q": "Just me being obsessed with cow print again", "c": "#3E1BB0", "i": "#FFF3E4", "a": "Pink cow print lips with white wings and a curled tongue"}};
+const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,B=document.body,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),wait=t=>new Promise(r=>setTimeout(r,t));
+/* cada peça: corrente, foto inteira atrás, mandíbula de baixo e de cima */
+const all=[];
+function make(id,len='46vh'){const p=P[id],e=document.createElement('button');e.className='pc';e.type='button';e.setAttribute('aria-label',p.n+'. '+p.a);
+ e.style.cssText=`--ar:${p.w}/${p.h};--rx:${p.rx}%;--ry:${p.ry}%;--up:${p.up};--lo:${p.lo};--len:${len}`;
+ const im=c=>`<img class="${c}" src="../img/${id}.webp" alt="" ${c=='bk'?'':'aria-hidden="true"'} decoding="async" draggable="false">`;
+ e.innerHTML=`<span class="sw"><svg class="ch" aria-hidden="true"><rect width="44" height="100%" fill="url(#co)"/></svg>${im('bk')}${im('lo')}${im('up')}</span>`;
+ const o={e,id,sw:$('.sw',e),lo:$('.lo',e),up:$('.up',e),bk:$('.bk',e),a:0,v:0,j:0,jv:0,jt:0,vis:false,drag:null,near:false};e._o=o;all.push(o);io.observe(e);drag(o);return e}
+const io=new IntersectionObserver(l=>l.forEach(x=>{x.target._o.vis=x.isIntersecting}),{rootMargin:'20%'});
+function chomp(o,f=1){o.jv=-.62*f;o.jt=0}
+function drag(o){const e=o.e;let mv=0,sx=0,sy=0,dn=0;
+ e.addEventListener('pointerdown',ev=>{if(ev.button)return;dn=1;mv=0;sx=ev.clientX;sy=ev.clientY;const r=e.getBoundingClientRect(),L=parseFloat(getComputedStyle(o.sw).transformOrigin.split(' ')[1]);o.drag={px:r.left+r.width*P[o.id].rx/100,py:r.top+L};o.a0=o.a;o.g=Math.atan2(ev.clientX-o.drag.px,ev.clientY-o.drag.py)});
+ addEventListener('pointermove',ev=>{if(!dn)return;mv=Math.max(mv,Math.hypot(ev.clientX-sx,ev.clientY-sy));if(o.drag&&mv>5){const t=o.a0-(Math.atan2(ev.clientX-o.drag.px,ev.clientY-o.drag.py)-o.g),n=cl(t,-1,1);o.v=(n-o.a)*.7;o.a=n}},{passive:true});
+ const up=()=>{dn=0;o.drag=null};addEventListener('pointerup',up);addEventListener('pointercancel',up);
+ e.addEventListener('click',ev=>{if(mv>8){ev.preventDefault();return}chomp(o);if(o.open)setTimeout(()=>show(o.id),calm?0:170)})}
+$$('[data-pc]').forEach(h=>{const e=make(h.dataset.pc,h.dataset.len);h.style.cssText.split(';').forEach(s=>{const[k,v]=s.split(':');v&&e.style.setProperty(k.trim(),v)});h.replaceWith(e)});
+$$('[data-it]').forEach(h=>{const p=P[h.dataset.it],e=make(h.dataset.it,innerWidth<760?'15vh':'24vh');{const s=document.createElement('i');s.className='stud';const w=document.createElement('span');w.style.cssText='position:absolute;width:0;height:0;pointer-events:none;left:var(--rx);top:calc(var(--ry) - var(--len))';w.append(s);e.append(w)}e._o.open=1;const n=document.createElement('p');n.className='nm d';n.textContent=p.n;const q=document.createElement('p');q.className='q';q.textContent='“'+p.q+'”';h.append(e,n,q)});
+$('.drop .pc').setAttribute('aria-label','The next monster, still in the dark');const hero=$('.hp .pc')._o;hero.open=1;
+
+/* dentes que emolduram a tela */
+function teeth(){const n=innerWidth<760?7:13,w=innerWidth*1.04/n,h=Math.round(w*1.55);document.documentElement.style.setProperty('--fh',h+'px');$$('.jaw div').forEach((d,k)=>d.innerHTML=Array.from({length:n},(_,i)=>`<img src="../img/f${(i*3+k*2)%4+1}.webp" alt="" style="height:${[100,78,92,70,96][(i*2+k)%5]}%">`).join(''))}
+teeth();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!=lw){lw=innerWidth;teeth()}});
+let busy=0;async function bite(fn){if(busy)return;busy=1;if(calm){fn();busy=0;return}B.classList.add('bite');await wait(290);fn();await wait(130);B.classList.remove('bite');await wait(250);busy=0}
+
+/* página de cada peça */
+const dlg=$('dialog'),ids=Object.keys(P);let cur=0,last=null;const jaws=$$('.jaw');
+function fill(id){cur=ids.indexOf(id);const p=P[id];dlg.style.cssText=`--c:${p.c};--i:${p.i}`;const t=$('.dd .d'),k=p.n.split(' '),m=Math.max(...k.map(s=>s.length));t.innerHTML=k.join('<br>');t.style.cssText=`--fs:min(${(k.length>1?136:150)/m}vw,${k.length>1?25:46}vh);--fm:min(${132/m}vw,17vh)`;$('.dd .tx').textContent='“'+p.q+'”';const h=$('.dd .hold');$$('.pc',h).forEach(e=>{io.unobserve(e);all.splice(all.indexOf(e._o),1)});h.innerHTML='';const e=make(id,'70vh');e.style.setProperty('--w',`min(${innerWidth<760?80:44}vw,${(p.w/p.h*(innerWidth<760?56:80)).toFixed(1)}vh)`);h.append(e);e._o.vis=true;e._o.v=.07;setTimeout(()=>chomp(e._o),650)}
+function show(id){if(!dlg.open)last=document.activeElement;bite(()=>{fill(id);if(!dlg.open){dlg.showModal();dlg.prepend(...jaws);B.style.overflow='hidden'}$('.nxt').focus({preventScroll:true})})}
+function shut(){bite(()=>{dlg.close()})}
+dlg.addEventListener('close',()=>{B.prepend(...jaws);B.style.overflow='';last?.focus({preventScroll:true})});dlg.addEventListener('cancel',e=>{e.preventDefault();shut()});
+$('.cl').onclick=shut;$('.nxt').onclick=()=>show(ids[(cur+1)%ids.length]);$('.pv').onclick=()=>show(ids[(cur+ids.length-1)%ids.length]);
+dlg.addEventListener('keydown',e=>{if(e.key=='ArrowRight')$('.nxt').click();if(e.key=='ArrowLeft')$('.pv').click()});
+
+/* comida */
+const ms=$$('.ms .pc').map(e=>e._o),fala=$('#fala');let ate=0;const ditos={'t-brain':['Smart choice.','No thoughts left. Delicious.'],'t-star':['Sour first, then sweet.','Sugar rush incoming.'],'t-eye':['It saw that coming.','Eye contact, with teeth.']};
+const boca=o=>{const r=o.e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height*(P[o.id].my+4)/100,r.width]};
+const perto=(x,y)=>ms.map(o=>{const[a,b,w]=boca(o);return{o,d:Math.hypot(a-x,b-y)/w}}).sort((a,b)=>a.d-b.d)[0];
+function come(o,im,x,y,s,k,t){const[a,b]=boca(o),t0=performance.now(),D=calm?1:240;o.jt=.55;const f=n=>{const p=Math.min(1,(n-t0)/D),q=p*p,S=s*(1-.55*q);im.style.width=im.style.height=S+'px';im.style.transform=`translate(${x+(a-x)*q-S/2}px,${y+(b-y)*q-Math.sin(p*3.14)*70*(1-q)-S/2}px) rotate(${p*200}deg)`;if(p<1)return requestAnimationFrame(f);im.remove();chomp(o,1.2);o.v+=(Math.random()-.5)*.05;setTimeout(()=>chomp(o),260);setTimeout(()=>chomp(o,.8),520);
+ if(!calm)for(let i=0;i<14;i++){const c=document.createElement('i');c.className='crumb';c.style.background=k;B.append(c);const u=(Math.random()-.5)*230,v=-60-Math.random()*130;c.animate([{transform:`translate(${a}px,${b}px)`},{transform:`translate(${a+u*.6}px,${b+v}px) rotate(200deg)`,offset:.35},{transform:`translate(${a+u}px,${b+420}px) rotate(700deg)`}],{duration:850+Math.random()*350,easing:'ease-in'}).onfinish=()=>c.remove()}
+ ate++;fala.textContent=ate==9?'Full. They’ll behave until January 10. Probably.':ditos[t][ate%2]};requestAnimationFrame(f)}
+$$('.tr').forEach(b=>{let im=null,mv=0,sx,sy,s;const pos=e=>im.style.transform=`translate(${e.clientX-s/2}px,${e.clientY-s/2}px) scale(1.15)`;
+ b.addEventListener('pointerdown',e=>{if(e.button||im)return;b.setPointerCapture(e.pointerId);s=b.offsetWidth;im=new Image;im.src=`../img/${b.dataset.t}.webp`;im.alt='';im.className='fly';im.style.width=im.style.height=s+'px';B.append(im);sx=e.clientX;sy=e.clientY;mv=0;pos(e);b.style.opacity=.25});
+ b.addEventListener('pointermove',e=>{if(!im)return;mv=Math.max(mv,Math.hypot(e.clientX-sx,e.clientY-sy));pos(e);const n=perto(e.clientX,e.clientY);ms.forEach(o=>o.jt=o==n.o&&n.d<1.1?.6:0)});
+ const fim=e=>{if(!im)return;const i=im;im=null;b.style.opacity='';ms.forEach(o=>o.jt=0);if(mv<8){const n=ms[ate%3];b._skip=1;return come(n,i,e.clientX,e.clientY,s,b.dataset.k,b.dataset.t)}const n=perto(e.clientX,e.clientY);if(n.d<.8){b._skip=1;return come(n.o,i,e.clientX,e.clientY,s,b.dataset.k,b.dataset.t)}b._skip=1;const r=b.getBoundingClientRect();i.animate([{transform:i.style.transform},{transform:`translate(${r.left}px,${r.top}px)`}],{duration:220}).onfinish=()=>i.remove()};
+ b.addEventListener('pointerup',fim);b.addEventListener('pointercancel',fim);
+ b.addEventListener('click',e=>{if(e.detail||b._skip){b._skip=0;if(e.detail)return}const r=b.getBoundingClientRect(),i=new Image;i.src=`../img/${b.dataset.t}.webp`;i.className='fly';B.append(i);come(ms[ate%3],i,r.left+r.width/2,r.top+r.height/2,r.width,b.dataset.k,b.dataset.t)})});
+
+/* letras que levam mordida (o K já vem mordido) */
+const marca=(el,x,y)=>{const f=innerWidth<760?1.35:2.9,w=el.offsetWidth*.2,E=(a,b)=>`radial-gradient(ellipse ${w}px ${w/f}px at ${x+a*w}px ${y+b*w/f}px,#0000 97%,#000)`;el._m=[...(el._m||[]),E(0,0),E(.95,.5),E(-.95,.5)];const m=el._m.join(',');el.style.webkitMaskImage=m;el.style.maskImage=m};
+$$('h1 span').forEach(s=>{s.innerHTML=[...s.textContent].map(c=>`<i>${c}</i>`).join('')});
+$$('h1 i').forEach(el=>el.addEventListener('click',e=>{el.classList.remove('t');void el.offsetWidth;el.classList.add('t');chomp(hero);if((el._m||[]).length>=12){el._m=null;el.style.webkitMaskImage=el.style.maskImage='none';return}const b=el.getBoundingClientRect();marca(el,(e.clientX-b.left)/b.width*el.offsetWidth,(e.clientY-b.top)/b.height*el.offsetHeight)}));
+document.fonts.ready.then(()=>{const k=$('h1 .b i:last-child');marca(k,k.offsetWidth*.98,k.offsetHeight*.2)});
+
+/* o olho mora na página: segue o cursor, foge quando cutucam */
+const olho=$('.olho'),oi=$('img',olho),op=$('p',olho),falas=['She’s watching you.','Rude.','That’s my good side.','Four hours to make. One second to poke.','Fine. I’m keeping an eye on the page.'];let lado=0,cut=0,oa=0,foge=0;
+const poe=fora=>{const w=olho.offsetWidth;olho.style.transform=`translateX(${lado?document.documentElement.clientWidth-w*(fora?-.2:.62):-w*(fora?1.2:.38)}px)`};
+poe();addEventListener('resize',()=>poe());
+olho.addEventListener('click',()=>{if(foge)return;foge=1;op.textContent=falas[cut++%falas.length];olho.classList.add('fala');setTimeout(()=>{olho.classList.remove('fala');poe(1);setTimeout(()=>{olho.style.transition='none';lado^=1;olho.classList.toggle('dir',!!lado);olho.style.setProperty('--y',(innerWidth<760?[42,60,50,38]:[20,78,24,75])[cut%4]+'%');poe(1);void olho.offsetWidth;olho.style.transition='';poe();foge=0},calm?0:620)},1500)});
+
+/* contagem */
+{const n=new Date,d=Math.ceil((new Date(2027,0,10)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);if(d>0){$('.dias').innerHTML=`Next drop: January&nbsp;10<br>${d} ${d>1?'sleeps':'sleep'} left`;$('#cont').textContent=`${d} ${d>1?'sleeps':'sleep'} left. They ship worldwide, teeth included.`}}
+
+/* laço único: rolagem, balanço, mandíbulas */
+const dive=$('.dive'),hp=$('.hp'),ga=$('.gulp'),A=$('h1 .a'),Z=$('h1 .b'),inn=$('.in');let sy=scrollY,mx=-1e4,my=0,pmx=0,wind=0,lt=0,pk=-1;
+addEventListener('pointerdown',e=>{if(e.pointerType!='mouse'){mx=e.clientX;my=e.clientY;setTimeout(()=>{mx=-1e4},1500)}},{passive:true});addEventListener('pointermove',e=>{if(e.pointerType=='mouse'){wind=cl(e.clientX-mx,-40,40);mx=e.clientX;my=e.clientY}},{passive:true});
+function loop(t){const dt=Math.min(2.2,(t-lt)/16.7||1);lt=t;const y=scrollY,dy=cl(y-sy,-90,90);sy=y;const vh=innerHeight,mob=innerWidth<760;
+ const p=calm?0:cl(y/(dive.offsetHeight-vh),0,1),e=p*p*(3-2*p),S=Math.exp(e*Math.log(15));
+ if(y<dive.offsetHeight){hp.style.transform=`scale(${S})`;hero.zo=e;A.style.transform=`translate${mob?'Y':'X'}(${-e*170}%) scaleY(${mob?1.35:2.9})`;Z.style.transform=`translate${mob?'Y':'X'}(${e*170}%) scaleY(${mob?1.35:2.9})`;ga.style.opacity=cl((p-.45)/.22,0,1);$('.ft').style.opacity=$('.bar').style.opacity=1-cl(p*5,0,1);$('.bar').style.pointerEvents=p>.2?'none':''}
+ const r=inn.getBoundingClientRect(),dentro=r.top<vh*.35&&r.bottom>vh*.75;const w=dentro?(mob?46:82):0;if(w!=pk){pk=w;document.documentElement.style.setProperty('--peek',w+'px')}
+ for(const o of all){if(!o.vis)continue;const h=o.e.getBoundingClientRect();
+  const q=h.width/(o.L||(o.L=parseFloat(getComputedStyle(o.sw).transformOrigin.split(' ')[1])*-1+h.height*.5));if(!o.drag){const cx=h.left+h.width/2,cy=h.top+h.height*P[o.id].my/100,d=Math.hypot(mx-cx,my-cy)/h.width;if(d<.55&&!calm){o.v-=wind*.00016*dt*q;if(!o.near){o.near=true;chomp(o,.8)}}else if(d>.8)o.near=false;if(!calm)o.v+=dy*.00016*q*(o.e.offsetLeft%2?1:-1)*dt;{const M=.3*q,x=Math.abs(o.a)-M;o.v+=(-.0042*Math.sin(o.a)-(x>0?Math.sign(o.a)*x*.03:0))*dt;if(x>0)o.v*=Math.pow(.93,dt)}o.v*=Math.pow(.985,dt);o.a+=o.v*dt}
+  const jt=o.jt;o.jv+=(jt-o.j)*.16*dt;o.jv*=Math.pow(.66,dt);o.j+=o.jv*dt;if(o.j<-1)o.j=-1;
+  const b=Math.min(0,o.j),z=Math.max(0,o.j);o.sw.style.transform=`rotate(${o.a}rad) scale(${1+z*.05},${1+z*.09})`;o.lo.style.transform=`translateY(${b*9}%)`;o.up.style.transform=`translateY(${-b*1.6}%)`;o.bk.style.visibility=o.j<-.04?'hidden':''}
+ {const w=olho.offsetWidth/2,q=olho.getBoundingClientRect(),X=mx<-1e3?innerWidth/2:mx,Y=mx<-1e3?innerHeight/2:my;let d=Math.atan2(Y-q.top-w,X-q.left-w)+2.98-oa;d=Math.atan2(Math.sin(d),Math.cos(d));oa+=d*.12*dt;oi.style.transform=`rotate(${oa}rad)`}wind*=.8;olho.classList.toggle('sai',$(mob?'.feed':'.drop').getBoundingClientRect().top<vh*.8);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+/* de vez em quando alguém morde sozinho */
+if(!calm)setInterval(()=>{const v=all.filter(o=>o.vis&&o.j>-.05&&o.j<.05);v.length&&!document.hidden&&chomp(v[Math.random()*v.length|0],.7)},2600);
+</script>
+</body></html>
