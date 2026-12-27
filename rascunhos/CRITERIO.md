@@ -19,3 +19,16 @@ Vale para toda proposta. Se uma resposta for "não", refazer antes de mostrar. S
 
 **Nunca:** foto do Harris; o mesmo esqueleto em dois perfis; seções "logo, templates, pacote"; página genérica de venda.
 **Referências do que funcionou:** peça gigante que reage, corrente com física, diário que morde, olho que rola na mesa, rolar para trocar de criatura.
+
+## Padrão aprovado (Polymer Diary, "perfeito")
+
+Toda página nova segue isto, com ideia própria:
+- **Entrada:** a do Harris (`_base/entrada`), igual em todas.
+- **Meio:** interativo e bonito, um lugar em que tudo responde.
+- **Final:** as pontas se conversam. Um objeto da própria página traz, no idioma da pessoa:
+  1. a landing dela, quando existir (`/a/<nome>/site/`);
+  2. o case da Rafa: `https://www.harrisalexandre.com.br/brands/` (em português, `/metodo/`);
+  3. o site do Harris no idioma dela: `/`, `/en/`, `/es/`, `/fr/` ou `/ru/`;
+  4. falar com o Harris: `https://ig.me/m/_harrisalexandre`.
+- **Um link só** na mensagem. Tudo se alcança por dentro.
+- **Da abertura ao próximo trecho:** no máximo uma rolagem.
