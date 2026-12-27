@@ -1,0 +1,26 @@
+/* Entrada do Harris: igual em todas as propostas. Sem foto dele. */
+@font-face{font-family:PJS;src:url(./pjs-latin.woff2);font-weight:200 800}
+@font-face{font-family:Onest;src:url(./onest-cyrillic.woff2);font-weight:100 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+#ent{position:fixed;inset:0;overflow:clip;background:#092C1D;color:#F5EEE3;font-family:PJS,Onest,sans-serif;z-index:1;--m:max(clamp(24px,8vw,132px),(100vw - 1320px)/2)}
+#ent *{box-sizing:border-box;margin:0}
+#ent .marca{position:absolute;left:var(--m);top:clamp(22px,5vh,48px);display:flex;gap:12px;align-items:center;font-weight:700;font-size:18px;letter-spacing:-.02em}
+#ent .marca svg{width:34px}
+#ent .tx{position:absolute;left:var(--m);top:52%;transform:translateY(-50%);width:min(44vw,600px)}
+#ent h1{font-size:clamp(36px,4.9vw,74px);line-height:1.04;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+#ent p{font-size:clamp(17px,1.4vw,20px);line-height:1.6;margin:24px 0 36px;max-width:29em;text-wrap:pretty}
+#ir{font:700 17px PJS,Onest,sans-serif;border:0;background:#D8AD78;color:#092C1D;border-radius:12px;height:56px;min-width:190px;padding:0 30px;cursor:pointer}
+#ir:hover{background:#f0c78f}#ir:focus-visible{outline:3px solid #F5EEE3;outline-offset:4px}
+#ir[disabled]{background:none;box-shadow:inset 0 0 0 1.5px #D8AD78;color:#F5EEE3;cursor:progress}
+#ent .palco{position:absolute;right:var(--m);top:0;bottom:0;width:min(33vw,480px);display:grid;place-items:center}
+#ent .peca{position:relative;transform-origin:50% -40vh;animation:ent-bal 4.5s ease-in-out infinite alternate}
+#ent .peca img{display:block;max-width:min(33vw,480px);max-height:68vh}
+#ent .peca img+img{position:absolute;inset:0}
+#ent .vz{filter:brightness(0) opacity(.42)}#ent .ch{clip-path:inset(calc(100% - var(--p,0%)) -5% -5% -5%)}
+@keyframes ent-bal{from{transform:rotate(-1.8deg)}to{transform:rotate(1.8deg)}}
+#mundo{position:fixed;inset:0;z-index:5;clip-path:circle(0 at 50% 50%)}
+#mundo.on{transition:clip-path .95s cubic-bezier(.7,0,.2,1);clip-path:circle(150vmax at var(--x) var(--y))}
+#mundo.fim{clip-path:none}
+@media(max-width:760px){
+#ent .tx{top:clamp(84px,13vh,120px);right:var(--m);width:auto;transform:none}#ent h1{font-size:38px}#ent p{margin:14px 0 22px;font-size:16.5px;line-height:1.5}
+#ent .palco{left:var(--m);width:auto;top:auto;height:41vh;bottom:3vh}#ent .peca img{max-height:39vh;max-width:78vw}}
+@media(prefers-reduced-motion:reduce){#ent .peca{animation:none}#mundo.on{transition-duration:.01s}}
