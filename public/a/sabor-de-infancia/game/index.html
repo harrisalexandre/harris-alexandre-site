@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Não morde! Um joguinho para a Sabor de Infância</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="O carrinho desmontou, amanhã tem festa e só sobraram três bichos de algodão doce para resolver. Eles não mordem. Por favor, não morde eles também.">
+<meta property="og:type" content="website"><meta property="og:title" content="Não morde! Um joguinho para a Sabor de Infância"><meta property="og:description" content="O carrinho desmontou, amanhã tem festa e só sobraram três bichos de algodão doce para resolver. Eles não mordem. Por favor, não morde eles também."><meta property="og:url" content="https://www.harrisalexandre.com.br/a/sabor-de-infancia/game/"><meta property="og:image" content="https://www.harrisalexandre.com.br/a/sabor-de-infancia/game/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14264F">
+<link rel="icon" type="image/svg+xml" href="icone.svg">
+<link rel="preload" href="fontes/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="jogo.css">
+</head>
+<body>
+<main id="palco">
+ <div id="carrega" role="status"><div class="chao"></div><canvas class="bunda" width="540" height="560" aria-hidden="true"></canvas><b data-x="carrega"></b><div class="linha"><i></i><span class="bola"></span></div></div>
+ <canvas id="tela" tabindex="0" data-a="jogo"></canvas>
+ <div id="fala" role="status"></div>
+ <button id="para" data-k="p" data-a="t0"><svg viewBox="0 0 20 20"><path d="M3 2h5v16H3zM12 2h5v16h-5z"/></svg></button>
+ <div id="legenda" aria-hidden="true"></div>
+ <div class="mais"><button data-k="v" data-x="miar"></button><button data-k="c" data-x="roupa"></button><button data-k="m" data-x="mapa"></button></div>
+ <div class="toque"><div><button data-k="l" data-a="esq"><svg viewBox="0 0 20 20"><path d="M14 2v16L3 10z"/></svg></button><button data-k="d" data-a="baixo"><svg viewBox="0 0 20 20"><path d="M2 6h16L10 17z"/></svg></button><button data-k="r" data-a="dir"><svg viewBox="0 0 20 20"><path d="M6 2v16l11-8z"/></svg></button></div><div style="justify-content:flex-end"><button class="r" data-k="x" data-x="pata"></button><button class="g" data-k="j" data-x="pulo"></button></div></div>
+ <div class="cobre" data-t="titulo"><aside class="assina cartao"><b data-x="cartT"></b><a class="fala1" data-l="l1" data-x="falaH" target="_blank" rel="noopener"></a><div class="elos"><a data-l="l2" data-x="l2" target="_blank" rel="noopener"></a><a data-l="l3" data-x="l3" target="_blank" rel="noopener"></a><a data-l="l4" data-x="l4" rel="noopener"></a></div></aside><button id="abre" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;padding:0;min-height:0;pointer-events:auto" data-x="comeca"></button><h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden" data-x="jogo"></h1><nav class="menu" data-a="menu"><button id="continua" class="um" hidden data-x="continua"></button><button id="joga" class="um" data-x="joga"></button><button data-col="modos" data-x="modos"></button><button data-col="conq" data-x="colecao"></button><button id="presente" data-col="dia" hidden data-x="presente"></button><button data-op data-x="opcoes"></button></nav><button id="troca" data-a="lookAria"><kbd>C</kbd><span data-x="look"></span></button></div>
+  <div class="cobre" data-t="intro" hidden style="background:none;justify-content:flex-end;align-items:flex-end;pointer-events:none"><button id="pula" class="b2" style="pointer-events:auto;font-size:17px" data-x="pula"></button></div>
+  <div class="cobre" data-t="colecao" hidden><div class="abas"><button class="b2" id="volta2" data-x="volta"></button><button data-aba="modos" data-x="modos"></button><button data-aba="conq" data-x="conq"></button><button data-aba="trof" data-x="trof"></button><button data-aba="roupa" data-x="roupas"></button><button data-aba="dia" data-x="presentes"></button><span class="bolso"><canvas id="moedinha" width="60" height="60" style="width:30px;height:30px" aria-hidden="true"></canvas><b id="carteira">0</b> <span data-x="moedas"></span></span></div><div id="col"></div></div>
+  <div class="cobre" data-t="fimmodo" hidden><h2 id="ft"></h2><p id="fp" style="max-width:44ch;font-size:19px"></p><div class="lin"><button id="fmde" data-x="denovo"></button><button class="b2" data-col="modos" data-x="outro"></button></div><aside class="cartao"><b data-x="cartT"></b><p data-x="cartP"></p><a class="fala1" data-l="l1" data-x="falaH" target="_blank" rel="noopener"></a><div class="elos"><a data-l="l2" data-x="l2" target="_blank" rel="noopener"></a><a data-l="l3" data-x="l3" target="_blank" rel="noopener"></a><a data-l="l4" data-x="l4" rel="noopener"></a></div></aside></div>
+  <div class="cobre" data-t="certeza" hidden><h2 data-x="cert1"></h2><p style="max-width:40ch" data-x="cert2"></p><div class="lin"><button id="simnovo" data-x="comeca"></button><button class="b2" data-titulo data-x="volta"></button></div></div>
+  <div class="cobre" data-t="pausa" hidden><h2 data-x="pausa"></h2><div class="ficha" id="fichaP"></div><div class="lin"><button data-volta data-x="volta"></button><button class="b2" data-k="m" data-x="mapa"></button><button class="b2" data-op data-x="opcoes"></button><button class="b2" id="sai" data-x="sai"></button></div></div>
+  <div class="cobre" data-t="opcoes" hidden><h2 data-x="opcoes"></h2><div class="lin"><button class="b2" id="som" aria-pressed="true"></button><button class="b2" id="vteclas"></button><button class="b2" id="tremor"></button><button class="b2" id="calmo"></button><button class="b2" id="cheia" data-x="cheia"></button></div><div class="teclas"><b data-x="t1"></b><span data-x="t2"></span><b data-x="t3"></b><span data-x="t4"></span><b data-x="t5"></b><span data-x="t6"></span><b data-x="t7"></b><span data-x="t8"></span><b data-x="t9"></b><span data-x="t10"></span><b data-x="t11"></b><span data-x="t12"></span></div><button id="opvolta" data-x="volta"></button></div>
+  <div class="cobre" data-t="mapa" hidden><canvas id="mapa" data-a="mapa"></canvas><div class="ficha" id="fichaM"></div><div class="lin" id="caixas"></div><button data-volta data-x="fechaMapa"></button></div>
+  <div class="cobre" data-t="poder" hidden><p data-x="poder"></p><h2 id="pn"></h2><p id="pt" style="font-size:19px;max-width:34ch"></p><button data-volta data-x="testa"></button></div>
+  <div class="cobre" data-t="fim" hidden><h2 data-x="fim1"></h2><p data-x="fim2"></p><div class="ficha" id="fichaF"></div><div class="lin"><button id="segue" data-x="segue"></button><button id="denovo" class="b2" data-x="recomeca"></button></div></div>
+  <div class="cobre" data-t="achou" hidden><canvas id="fimb" width="620" height="440" aria-hidden="true"></canvas><p class="balao" data-x="balaoFim"></p><h2 id="at"></h2><p id="ap" style="max-width:46ch"></p><div class="ficha" id="fichaA"></div><div class="lin"><button id="aseg" data-x="explora"></button><button id="anovo" class="b2" data-x="jogaDeNovo"></button></div><aside class="cartao"><b data-x="cartT"></b><p data-x="cartP"></p><a class="fala1" data-l="l1" data-x="falaH" target="_blank" rel="noopener"></a><div class="elos"><a data-l="l2" data-x="l2" target="_blank" rel="noopener"></a><a data-l="l3" data-x="l3" target="_blank" rel="noopener"></a><a data-l="l4" data-x="l4" rel="noopener"></a></div></aside></div>
+  <div class="cobre" data-t="soneca" hidden><p data-x="son1"></p><h2 data-x="son2"></h2><p style="max-width:44ch" data-x="son3"></p><div class="lin"><button id="sol2" data-x="acorda"></button></div><aside class="cartao"><b data-x="cartT"></b><p data-x="cartP"></p><a class="fala1" data-l="l1" data-x="falaH" target="_blank" rel="noopener"></a><div class="elos"><a data-l="l2" data-x="l2" target="_blank" rel="noopener"></a><a data-l="l3" data-x="l3" target="_blank" rel="noopener"></a><a data-l="l4" data-x="l4" rel="noopener"></a></div></aside></div>
+  <div id="brinde" role="status"><b></b><span></span><i></i></div>
+</main>
+<script src="carrega.js"></script><script defer src="jogo.js"></script>
+</body>
+</html>
