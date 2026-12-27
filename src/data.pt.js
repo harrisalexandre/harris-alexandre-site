@@ -28,6 +28,17 @@ export const servicos = [
 // Cada case é um ecossistema: "chain" = frentes entregues; "slides" = telas com legenda.
 export const cases = [
   {
+    id: 'rafa', tom: 'roxo', logo: 'img/rafa.png', titulo: 'Rafa Artstore', cat: 'Marca | Site | Jogo',
+    txt: 'A Rafa modela peças de biscuit à mão. A gata dela, a Nenê, virou o rosto da marca: mora dentro do site, reage quando você clica nela e tem até um jogo próprio.',
+    chain: ['Símbolo', 'Cores e letras', 'Mascote', 'Site interativo', 'Jogo no navegador'],
+    href: 'https://www.rafaartstore.com.br/', hrefTxt: 'rafaartstore.com.br',
+    slides: [
+      { video: 'metodo/case.mp4', img: 'metodo/case-capa.jpg', t: 'A marca em vídeo', d: 'Do pedido ao jogo, em 48 segundos.' },
+      { cover: true, img: 'metodo/rafa.jpg', t: 'Site interativo', d: 'Letras recortadas à mão e uma gata que apronta na tela.' },
+      { cover: true, img: 'metodo/jogo.jpg', t: 'Cadê a Nenê?', d: 'Um jogo de navegador feito em torno da mascote.' },
+    ],
+  },
+  {
     id: 'porperto', tom: 'claro', logo: 'img/porperto.svg', titulo: 'Por Perto Agenda', cat: 'SaaS | Produto Digital',
     txt: 'Agenda, pacientes e lembretes no WhatsApp para clínicas e consultórios. Eu pensei o produto, a marca, o site e as artes das redes como um sistema só, sob medida para quem atende.',
     chain: ['Estratégia', 'Identidade visual', 'Site', 'Sistema de agenda', 'Artes e conteúdo', 'Automação no WhatsApp'],

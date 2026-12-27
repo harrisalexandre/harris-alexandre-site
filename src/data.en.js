@@ -19,12 +19,18 @@ export const infos = [
 ];
 
 export const servicos = [
-  { icon: 'layers', tom: 'marrom', titulo: 'Logos & Brand Identity', txt: 'A logo, colours and lettering drawn from what already makes your work yours, ready for Instagram, packaging and print.' },
+  { icon: 'layers', tom: 'marrom', titulo: 'Logos & Brand Identity', txt: 'A logo, colors and lettering drawn from what already makes your work yours, ready for Instagram, packaging and print.' },
   { icon: 'code', tom: 'verde', titulo: 'Websites & Software', txt: 'One-page sites, full websites, web and mobile systems, integrations and automation.' },
   { icon: 'megaphone', tom: 'verde2', titulo: 'Content & Social Media', txt: 'Planning, art and short videos for your social channels, made to match your brand.' },
 ];
 
 const txt = {
+  rafa: {
+    cat: 'Branding | Website | Game',
+    txt: 'Rafa sculpts tiny clay pieces by hand. Her cat, Nenê, became the face of the brand: she lives inside the website, reacts when you click her and even has her own game.',
+    chain: ['Logo', 'Colors and lettering', 'Mascot', 'Interactive website', 'Browser game'],
+    slides: [['The brand on video', 'From the first request to the game, in 48 seconds.', 'brands/case.mp4', 'brands/case.jpg'], ['Interactive website', 'Hand-cut letters and a cat who makes a mess on screen.'], ['Where is Nenê?', 'A browser game built around the mascot.']],
+  },
   porperto: {
     cat: 'SaaS | Digital product',
     txt: 'Scheduling, patient records and WhatsApp reminders for clinics and private practices. I planned the product, the brand, the website and the social media art as one system.',
@@ -53,7 +59,7 @@ const txt = {
 
 export const cases = casesPt.map((c) => ({
   ...c, ...txt[c.id],
-  slides: c.slides.map((s, i) => ({ ...s, t: txt[c.id].slides[i][0], d: txt[c.id].slides[i][1] })),
+  slides: c.slides.map((s, i) => ({ ...s, t: txt[c.id].slides[i][0], d: txt[c.id].slides[i][1], ...(s.video && { video: txt[c.id].slides[i][2], img: txt[c.id].slides[i][3] }) })),
 }));
 
 export const outros = [

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+ <meta name="description" content="A mouth that is also a diary."><meta property="og:title" content="A logo idea for Polymer Diary"><meta property="og:description" content="Your work bites. Your logo should too."><meta property="og:image" content="https://www.harrisalexandre.com.br/a/polymer-diary/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="img/bat.png"><title>A logo idea for Polymer Diary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700;900&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--mat:#9a88d6;--mat2:#7f6cc0;--ink:#1c0f26;--tooth:#fffaf0;--lip:#f04fa8;--slime:#86e01e;--blood:#c3123c;
+--got:"Grenze Gotisch",serif;--txt:"Schibsted Grotesk",system-ui,sans-serif;--pad:clamp(20px,5vw,80px)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--mat);overscroll-behavior:none;scroll-behavior:smooth}
+body{font:400 clamp(1.05rem,.98rem + .3vw,1.22rem)/1.5 var(--txt);color:var(--ink);overflow-x:hidden;overflow-x:clip}
+h1,h2,h3{font-family:var(--got);font-weight:900;line-height:.86;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(3rem,7.4vw,6.6rem)}h3{font-size:clamp(1.8rem,3vw,2.5rem);line-height:.95}
+p{max-width:36em;text-wrap:pretty}img{display:block;max-width:100%}a{color:inherit}
+:focus-visible{outline:4px solid var(--slime);outline-offset:3px}
+section{position:relative;padding:clamp(80px,11vw,160px) var(--pad)}
+.mat{background-color:var(--mat);background-image:linear-gradient(#ffffff4d 2px,transparent 2px),linear-gradient(90deg,#ffffff4d 2px,transparent 2px),linear-gradient(#ffffff1c 1px,transparent 1px),linear-gradient(90deg,#ffffff1c 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.bt{display:inline-flex;align-items:center;min-height:54px;padding:12px 26px;background:var(--ink);color:var(--tooth);font-weight:700;text-decoration:none;border:0;border-radius:27px 27px 27px 6px;font-size:1.05rem;font-family:var(--txt);cursor:pointer}
+.bt:hover{background:#3a2150}.bt.alt{background:var(--tooth);color:var(--ink)}.bt.alt:hover{background:#fff}
+/* fangs: the edge between sections */
+.fangs{position:absolute;left:0;right:0;top:-1px;height:58px;background:var(--c);-webkit-mask:var(--f) 0 0/auto 100% repeat-x;mask:var(--f) 0 0/auto 100% repeat-x;
+--f:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 58'%3E%3Cpath d='M0 0H200C199 18 194 22 189 22 183 22 178 16 176 6 172 34 163 52 157 58 150 50 142 30 139 6 137 18 131 26 120 26 108 26 103 18 101 6 99 18 94 26 82 26 70 26 64 18 62 6 59 30 51 50 44 58 38 52 29 34 25 6 23 16 18 22 11 22 5 22 1 18 0 0Z'/%3E%3C/svg%3E")}
+/* hero */
+.hero{min-height:100svh;padding-top:24px;padding-bottom:70px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;gap:16px;font-weight:500;font-size:1rem}
+.hero .in{flex:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(12px,3vw,50px)}
+.hero h1{font-size:clamp(4rem,10.4vw,10.2rem);line-height:.8}
+.hero p{margin:28px 0 30px;font-size:1.15em;max-width:29em}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.mouth{display:block;width:100%;height:auto;overflow:visible}
+#big{cursor:pointer;max-height:80svh;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+/* diary */
+.dark{background:var(--ink);color:var(--tooth)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:center}
+.stack>*+*{margin-top:24px}.stack>h2+*{margin-top:36px}
+.morph{background:var(--lip);border-radius:36px 36px 36px 8px;padding:34px 34px 28px;color:var(--ink)}
+.morph svg{max-height:440px;margin:auto}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink);cursor:grab}
+.ends{display:flex;justify-content:space-between;font-family:var(--got);font-weight:900;font-size:1.7rem;line-height:1}
+/* avatars */
+.feed{background:var(--tooth)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);margin-top:56px}
+.vs h3{margin-bottom:22px}.sizes{display:flex;align-items:flex-end;gap:clamp(14px,2.4vw,34px)}
+.av{border-radius:50%;overflow:hidden;flex:none;aspect-ratio:1;display:grid;place-items:center;background:var(--slime)}
+.av img{width:100%;height:100%;object-fit:cover}.av svg{width:86%}
+.s1{width:clamp(130px,17vw,230px)}.s2{width:76px}.s3{width:34px}
+.vs p{margin-top:22px;font-size:1rem}
+/* dresser */
+.dress{background:var(--slime);transition:background .35s}
+.dress .two{grid-template-columns:1.05fr .95fr}
+fieldset{border:0;padding:0;margin-top:26px}legend{font-weight:700;margin-bottom:10px;padding:0}
+.ch{display:flex;flex-wrap:wrap;gap:10px}
+.ch button{min-height:48px;min-width:48px;padding:8px 18px;border:3px solid var(--ink);background:transparent;color:var(--ink);font:700 1rem var(--txt);border-radius:24px 24px 24px 6px;cursor:pointer}
+.ch button[aria-pressed=true]{background:var(--ink);color:var(--tooth)}
+.ch .sw{padding:0;width:52px;height:52px;background:var(--s);border-radius:50%}
+.ch .sw[aria-pressed=true]{background:var(--s);box-shadow:0 0 0 4px var(--tooth),0 0 0 7px var(--ink)}
+/* parts */
+.pal{display:grid;grid-template-columns:2.2fr 1.5fr 1.2fr 1fr 1fr;margin-top:56px;border-radius:36px 36px 36px 8px;overflow:hidden;border:6px solid var(--ink)}
+.pal div{min-height:270px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end}
+.pal b{font:900 2rem/1 var(--got)}.pal span{font-size:.98rem}
+.word{font:900 clamp(4.4rem,15.6vw,16rem)/.78 var(--got);letter-spacing:-.02em;margin-top:70px;white-space:nowrap}
+/* page */
+.pg{background:var(--lip)}
+.ph{width:min(100%,390px);margin:auto;background:var(--ink);border-radius:52px;padding:13px}
+.scr{height:720px;overflow-y:auto;border-radius:40px;scrollbar-width:none;color:var(--ink)}
+.scr::-webkit-scrollbar{display:none}
+.scr .h{padding:30px 22px 34px;text-align:center}.scr .h svg{width:66%;margin:8px auto 0}
+.scr .n{font:900 3.7rem/.8 var(--got)}.scr .bt{width:100%;justify-content:center;margin-top:12px}
+.drop{background:var(--ink);color:var(--slime);padding:26px 22px;text-align:center}.drop b{font:900 3.3rem/.85 var(--got);display:block}.drop span{color:var(--tooth)}
+.gal{display:grid;grid-template-columns:1fr 1fr}.gal img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.scr .e{background:var(--tooth);padding:28px 22px}
+ul.get{list-style:none;padding:0;display:grid;gap:0;max-width:34em}
+ul.get li{padding:15px 0;border-top:3px solid var(--ink)}ul.get b{display:block;font:900 1.75rem/1 var(--got);margin-bottom:3px}
+/* case */
+.case{background:var(--tooth)}.case img{border-radius:28px 28px 28px 8px;width:100%}
+.end{padding-bottom:46px}.end .two{grid-template-columns:1.25fr .75fr}
+.end h2{font-size:clamp(3.6rem,10vw,9.4rem);line-height:.8}
+footer{margin-top:90px;font-size:.95rem}footer p{max-width:60em}
+@media(max-width:820px){
+ .hero .in,.two,.dress .two,.end .two{grid-template-columns:minmax(0,1fr)}
+ .hero .in>svg{order:-1;max-height:44svh;margin-top:26px}.hero .in{align-content:center;gap:22px}
+ .hero h1{font-size:clamp(4rem,19vw,7rem)}
+ .top span:last-child{display:none}
+ .vs{grid-template-columns:1fr;gap:54px}
+ .pal{grid-template-columns:1fr 1fr}.pal div{min-height:150px}.pal div:first-child{grid-column:1/-1}
+ .morph{padding:24px 20px}.dress .stage{order:-1}.dress .stage svg{max-height:350px}
+ .word{white-space:normal;font-size:27vw;margin-top:54px}
+ .fangs{height:40px}.bt{width:100%;justify-content:center}.end .two>svg{max-width:280px;margin:auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<section class="hero mat">
+ <div class="top"><span>Harris Alexandre, brand designer</span><span>An idea for @polymer_diary</span></div>
+ <div class="in">
+  <div>
+   <h1>Your work bites. Your logo should too.</h1>
+   <p>Hi Violet. 139 thousand people follow your monster mouths, and Polymer Diary still doesn’t have a mark of its own. So I drew one. Tap it, it’s friendly.</p>
+   <div class="acts"><a class="bt" href="#idea">See how it works</a><a class="bt alt" href="https://ig.me/m/_harrisalexandre">Message me</a></div>
+  </div>
+  <svg id="big" class="mouth" role="button" tabindex="0" aria-label="Polymer Diary logo idea, a horned mouth. Press to make it bite"></svg>
+ </div>
+</section>
+
+<section class="dark" id="idea"><div class="fangs" style="--c:var(--mat)"></div>
+ <div class="two">
+  <div class="stack"><h2>It was in the name all along</h2>
+   <p>Open a diary and look at the top edge. Two pages curve up and meet in the middle, exactly like an upper lip.</p>
+   <p>So the diary becomes the mouth. The pages turn into teeth, and the ribbon that marks your place turns into the tongue.</p>
+   <p>It only makes sense with your name and your pieces, and that’s what makes it yours.</p></div>
+  <div class="morph"><svg id="mor" class="mouth" aria-hidden="true"></svg>
+   <input id="rng" type="range" min="0" max="100" value="0" aria-label="Turn the diary into the mouth">
+   <div class="ends" aria-hidden="true"><span>Diary</span><span>Mouth</span></div></div>
+ </div>
+</section>
+
+<section class="feed"><div class="fangs" style="--c:var(--ink)"></div>
+ <h2>Small enough for a comment</h2>
+ <div class="vs">
+  <div><h3>Today</h3><div class="sizes"><div class="av s1"><img src="img/avatar-now.png" alt="Current profile photo, two horned lip pieces"></div><div class="av s2"><img src="img/avatar-now.png" alt=""></div><div class="av s3"><img src="img/avatar-now.png" alt=""></div></div><p>A beautiful piece, but the detail that makes it special disappears when it’s the size of a fingernail.</p></div>
+  <div><h3>With the mark</h3><div class="sizes"><div class="av s1"><svg class="mouth m" data-c="#f04fa8"></svg></div><div class="av s2"><svg class="mouth m" data-c="#f04fa8"></svg></div><div class="av s3"><svg class="mouth m" data-c="#f04fa8"></svg></div></div><p>One shape and strong color. People recognize you in stories and comments before they read the name.</p></div>
+ </div>
+</section>
+
+<section class="dress" id="dress"><div class="fangs" style="--c:var(--tooth)"></div>
+ <div class="two">
+  <div class="stage"><svg id="dr" class="mouth" role="img" aria-label="Logo wearing the options you picked"></svg></div>
+  <div><h2>A new outfit for every drop</h2>
+   <p style="margin-top:22px">Your pieces share one mouth and never look the same twice. The logo works like that too. Dress it for the next drop.</p>
+   <fieldset><legend>Lips</legend><div class="ch" id="lips"></div></fieldset>
+   <fieldset><legend>Skin</legend><div class="ch" id="skin"></div></fieldset>
+   <fieldset><legend>Extras</legend><div class="ch" id="ext"></div></fieldset>
+  </div>
+ </div>
+</section>
+
+<section class="mat"><div class="fangs" id="fd" style="--c:var(--slime)"></div>
+ <h2>Colors from your own desk</h2>
+ <div class="pal">
+  <div class="mat"><b>Cutting mat</b><span>The background your followers already know</span></div>
+  <div style="background:var(--lip)"><b>Lip gloss</b><span>For lips and tongues</span></div>
+  <div style="background:var(--slime)"><b>Slime</b><span>For drops and buttons</span></div>
+  <div style="background:var(--tooth)"><b>Fang</b><span>Paper and tags</span></div>
+  <div style="background:var(--ink);color:var(--tooth)"><b>Midnight</b><span>Text and outlines</span></div>
+ </div>
+ <div class="word" aria-label="Polymer Diary, set in the brand lettering">Polymer Diary</div>
+</section>
+
+<section class="pg"><div class="fangs" style="--c:var(--mat)"></div>
+ <div class="two">
+  <div class="stack"><h2>One page. Your shop stays put.</h2>
+   <p>You keep selling on Pinkoi. This page replaces the link list in your bio, shows the next drop and sends people straight to your shop.</p>
+   <ul class="get">
+    <li><b>The logo</b>Color, one-color and tiny versions, ready to print</li>
+    <li><b>Your Instagram</b>Profile picture and highlight covers</li>
+    <li><b>Colors and lettering</b>A short guide you can follow on your own</li>
+    <li><b>Post templates</b>Next drop, new piece and sold out</li>
+    <li><b>The page</b>Made for phones, with the next drop at the top</li>
+   </ul></div>
+  <div class="ph"><div class="scr" tabindex="0" aria-label="Preview of the page, scroll inside">
+   <div class="h mat"><div class="n">Polymer Diary</div><svg class="mouth m" data-c="#f04fa8" data-x="horns"></svg><p style="margin-top:14px">Handmade creepy art by Violet. Ships worldwide.</p></div>
+   <div class="drop"><span>Next drop</span><b>January 10</b><span id="cd"></span></div>
+   <div class="gal"><img src="img/tentacles.png" alt="Purple lips with pink tentacles"><img src="img/zebra.png" alt="Green zebra lips with horns and wings"><img src="img/butterfly.png" alt="Pink lips with a butterfly on the tongue"><img src="img/brain.png" alt="Black lips with a green brain"><img src="img/eye.png" alt="Two-colour lips holding an eyeball"><img src="img/bat.png" alt="Orange lips with bat wings"></div>
+   <div class="e"><h3>Take one home</h3><a class="bt" href="https://en.pinkoi.com/store/polymerdiary">Shop on Pinkoi</a></div>
+  </div></div>
+ </div>
+</section>
+
+<section class="case"><div class="fangs" style="--c:var(--lip)"></div>
+ <div class="two"><a href="https://www.rafaartstore.com.br/"><img src="img/rafa.jpg" alt="Rafa Artstore website with a big black cat under hand-cut purple letters"></a>
+ <div class="stack"><h2>I’ve done this for clay before</h2><p>Rafa sculpts tiny clay pieces in Brazil. Her brand grew out of her cat, Nenê, who now lives on the website and reacts when you click her.</p><p>Same approach here: find the thing that is already yours, then draw it properly.</p></div></div>
+</section>
+
+<section class="end mat"><div class="fangs" style="--c:var(--tooth)"></div>
+ <div class="two"><div class="stack"><h2>Want to keep it?</h2><p>If you like where this is going, send me a message and we’ll shape it together. You get one fixed price in US dollars before anything starts. If you don’t want the page, we leave it out and keep the rest.</p>
+ <div class="acts"><a class="bt" href="https://ig.me/m/_harrisalexandre">Message me on Instagram</a><a class="bt alt" href="https://wa.me/5555991623923?text=Hi%20Harris%2C%20I%20saw%20the%20Polymer%20Diary%20idea.">WhatsApp</a></div></div>
+ <svg class="mouth m" data-c="#86e01e" data-p="zebra" data-x="horns"></svg></div>
+ <footer><p>This is an unsolicited concept by Harris Alexandre, not an official Polymer Diary page. All sculptures and photos of them belong to Polymer Diary and appear here only to present the idea.</p></footer>
+</section>
+
+<script>
+const INK='#1c0f26',TOOTH='#fffaf0',DARK='#4a0b2f';
+// right half of each outline: [diary, mouth]; the left half is mirrored
+const OUT=[[200,92,215,74,238,66,262,66,300,66,335,74,360,84,360,150,360,230,360,300,320,288,240,290,200,318],
+           [200,96,212,72,232,60,258,60,308,60,354,116,356,172,356,222,336,262,300,288,270,310,235,320,200,320]];
+const INN=[[200,112,215,94,238,86,262,86,296,86,322,92,342,100,342,150,342,230,342,280,310,270,240,272,200,298],
+           [200,152,215,142,235,139,256,143,286,148,310,162,328,186,322,228,302,256,276,270,250,283,225,289,200,289]];
+const TON=[[189,114,189,200,189,300,184,402,189,396,195,390,200,384,205,390,211,396,216,402,211,300,211,200,211,114,207,112,203,112,200,112,197,112,193,112,189,114],
+           [134,240,136,312,140,372,166,440,176,424,188,410,200,394,212,410,224,424,234,440,260,372,264,312,266,240,254,198,216,200,200,212,184,200,146,198,134,240]];
+const mix=(a,b,t)=>a+(b-a)*t, arr=(P,t)=>P[0].map((v,i)=>mix(v,P[1][i],t));
+const f=n=>n.toFixed(1);
+function sym(p){let d=`M${f(p[0])} ${f(p[1])}`;for(let i=2;i<p.length;i+=6)d+='C'+p.slice(i,i+6).map(f).join(' ');
+ const pts=[];for(let i=0;i<p.length;i+=2)pts.push([400-p[i],p[i+1]]);pts.reverse();
+ for(let i=1;i<pts.length;i+=3)d+='C'+[pts[i],pts[i+1],pts[i+2]].flat().map(f).join(' ');return d+'Z'}
+function path(p){let d=`M${f(p[0])} ${f(p[1])}`;for(let i=2;i<p.length;i+=6)d+='C'+p.slice(i,i+6).map(f).join(' ');return d+'Z'}
+const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const cmix=(a,b,t)=>'rgb('+hx(a).map((v,i)=>Math.round(mix(v,hx(b)[i],t))).join()+')';
+const both=s=>s+`<g transform="matrix(-1 0 0 1 400 0)">${s}</g>`;
+const EXTRA={none:()=>'',
+ horns:c=>both(`<path d="M284 88C300 58 316 30 304-18 344 6 366 64 340 126Z" fill="${c}"/><path d="M314 66 334 56M318 38 335 34" fill="none" stroke-width="7"/>`),
+ wings:c=>both(`<path d="M334 128C352 84 376 58 420 44 412 66 414 80 424 94 408 96 402 108 406 126 388 124 376 134 374 154Z" fill="${c}"/><path d="M344 134C366 100 386 78 412 56M356 140 398 112" fill="none" stroke-width="6"/>`),
+ antennae:c=>both(`<path d="M290 80C296 52 306 34 322 14" fill="none" stroke-width="30"/><path d="M290 80C296 52 306 34 322 14" fill="none" stroke="${c}" stroke-width="13"/><circle cx="326" cy="6" r="19" fill="#9a88d6"/>`),
+ spikes:c=>both([[232,64,-8],[276,62,18],[318,88,42],[348,132,66],[358,184,92]].map(([x,y,a])=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M-15 8 0-42 15 8Z" fill="${TOOTH}"/>`).join(''))};
+const SKIN={plain:()=>'',
+ zebra:()=>{let s='';for(let i=0;i<34;i++){const a=i/34*6.283+.09,c=Math.cos(a),n=Math.sin(a),j=(i%3)*9,R=215,r=i%2?104+j:128+j,w=.05;
+  s+=`<path d="M${f(200+R*Math.cos(a-w))} ${f(195+R*Math.sin(a-w))}L${f(200+r*c)} ${f(200+r*.78*n)}L${f(200+R*Math.cos(a+w))} ${f(195+R*Math.sin(a+w))}Z"/>`}return `<g fill="${INK}">${s}</g>`},
+ cow:()=>`<g fill="${INK}"><path d="M120 62c30-14 48 10 38 28s-42 14-50 0-6-20 12-28ZM238 70c18-10 44 2 40 20s-26 30-44 18-16-28 4-38ZM296 96c18 0 40 26 30 42s-28 10-38-4-10-38 8-38ZM52 128c16-10 34 6 28 24s-18 28-32 20-14-34 4-44ZM330 196c14-4 28 12 22 30s-24 24-34 12 0-38 12-42ZM66 226c16 0 26 20 20 34s-24 8-32-6-4-28 12-28ZM262 288c16-8 34 0 24 16s-36 20-44 10 6-20 20-26ZM118 290c14-4 34 6 26 18s-34 4-38-4 2-12 12-14Z"/></g>`,
+ dots:()=>`<g fill="${TOOTH}">`+[[150,84],[250,84],[112,112],[288,112],[198,124],[78,150],[322,150],[56,190],[344,190],[70,236],[330,236],[104,282],[296,282],[150,304],[250,304],[152,120],[248,120]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9"/>`).join('')+'</g>'};
+let uid=0;
+class Mouth{constructor(el,o={}){this.el=el;this.id='m'+uid++;this.s={t:1,c:'#f04fa8',skin:'plain',x:'none',b:0,dx:0,dy:0,...o};
+  el.setAttribute('viewBox',el.closest('.av')?'8 48 384 408':'-30 -34 460 486');this.draw()}
+ set(o){Object.assign(this.s,o);this.draw()}
+ draw(){const{t,c,skin,x,b,dx,dy}=this.s,i=this.id;
+  const sq=(p,y0,k)=>p.map((v,n)=>n%2&&v>y0?y0+(v-y0)*(1-k*b):v);
+  const o=sq(arr(OUT,t),172,.42),n=sq(arr(INN,t),186,.86);
+  let g=arr(TON,t).map((v,k,a)=>{const y=k%2?v:a[k+1],w=Math.max(0,(y-240)/200)**1.6;return k%2?240+(y-240)*(y>240?1-.62*b:1)+dy*w:v+dx*w});
+  const on=Math.max(0,Math.min(1,(t-.45)/.5)),od=sym(o),nd=sym(n),gd=path(g);
+  const T=['M160 120H199V176Q199 188 187 188H176Q164 188 163 176Z','M161 120C162 160 152 204 143 218 131 202 122 170 121 120Z','M121 120C121 170 114 192 108 200 98 188 92 172 90 120Z'].join('');
+  this.el.innerHTML=`<defs><clipPath id="${i}o"><path d="${od}"/></clipPath><clipPath id="${i}n"><path d="${nd}"/></clipPath></defs>
+  <g stroke="${INK}" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">
+  <g opacity="${on}">${on?EXTRA[x](x=='horns'?TOOTH:c==='#1c0f26'?'#f04fa8':c):''}</g>
+  <path d="${od}" fill="${c}"/></g>
+  <g clip-path="url(#${i}o)">${on?`<g opacity="${on}">${SKIN[skin]()}</g>`:''}</g>
+  <path d="${od}" fill="none" stroke="${INK}" stroke-width="13" stroke-linejoin="round"/>
+  <path d="${nd}" fill="${cmix(TOOTH,DARK,Math.min(1,t*1.5))}" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>
+  <g clip-path="url(#${i}n)">
+   <g opacity="${1-Math.min(1,t*2.2)}" stroke="#9a88d6" stroke-width="5" stroke-linecap="round" fill="none">${[130,160,190,220,250].map(y=>both(`<path d="M228 ${y}C256 ${y-12} 296 ${y-10} 322 ${y-4}"/>`)).join('')}<path d="M200 100V310" stroke="${INK}"/></g>
+   <g transform="translate(0 ${mix(-90,0,on)})" fill="${TOOTH}" stroke="${INK}" stroke-width="6" stroke-linejoin="round">${on?both(`<path d="${T}"/>`):''}</g></g>
+  <path d="${gd}" fill="${cmix('#c3123c',c==='#f04fa8'?'#c3123c':'#f04fa8',t)}" stroke="${INK}" stroke-width="11" stroke-linejoin="round"/>
+  <path d="M200 ${f(mix(140,250,t))}Q${f(200+dx*.12)} ${f(300-40*b)} ${f(200+dx*.34)} ${f((mix(330,352,t)-240)*(1-.62*b)+240+dy*.3)}" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round" opacity="${on*.55}"/>
+  ${on&&skin=='plain'&&c!='#fffaf0'?`<g opacity="${on*.75}" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"><path d="M236 84Q262 74 288 92"/><path d="M112 92Q124 82 137 80"/></g>`:''}`}}
+document.querySelectorAll('.m').forEach(e=>new Mouth(e,{c:e.dataset.c,skin:e.dataset.p||'plain',x:e.dataset.x||'none'}));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// hero: tongue follows the pointer, press to bite
+const bigEl=document.getElementById('big'),big=new Mouth(bigEl,{x:'horns'});
+let tx=0,ty=0,vx=0,vy=0,bt=0,live=false;
+function loop(now){const s=big.s;vx=(vx+(tx-s.dx)*.05)*.84;vy=(vy+(ty-s.dy)*.05)*.84;let b=0;
+ if(bt){const k=(now-bt)/520;if(k<1)b=Math.abs(Math.sin(k*Math.PI*2))*(1-k*.2);else bt=0}
+ big.set({dx:s.dx+vx,dy:s.dy+vy,b});
+ if(bt||Math.abs(vx)+Math.abs(vy)+Math.abs(tx-s.dx)+Math.abs(ty-s.dy)>.05)requestAnimationFrame(loop);else live=false}
+const go=()=>{if(!live){live=true;requestAnimationFrame(loop)}};
+const bite=()=>{if(calm)return;bt=performance.now();go()};
+bigEl.addEventListener('click',bite);bigEl.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();bite()}});
+if(!calm)addEventListener('pointermove',e=>{if(scrollY>innerHeight)return;const r=bigEl.getBoundingClientRect();tx=Math.max(-110,Math.min(110,(e.clientX-r.left-r.width/2)*.22));ty=Math.max(-26,Math.min(26,(e.clientY-r.top-r.height*.8)*.09));go()},{passive:true});
+// diary to mouth: plays once when seen, then it's yours to drag
+const mor=new Mouth(document.getElementById('mor'),{t:0,c:'#86e01e'}),rng=document.getElementById('rng');let touched=false;
+const ease=k=>k<.5?4*k**3:1-(-2*k+2)**3/2;
+rng.addEventListener('input',()=>{touched=true;mor.set({t:rng.value/100})});
+new IntersectionObserver((en,ob)=>{if(!en[0].isIntersecting)return;ob.disconnect();if(calm){rng.value=100;mor.set({t:1});return}
+ const t0=performance.now()+700;(function st(n){if(touched)return;const k=Math.max(0,Math.min(1,(n-t0)/1700));mor.set({t:ease(k)});rng.value=ease(k)*100;if(k<1)requestAnimationFrame(st)})(t0-700)},{threshold:.6}).observe(document.getElementById('mor'));
+// dresser
+const dr=new Mouth(document.getElementById('dr'),{skin:'cow',x:'horns'}),dress=document.getElementById('dress'),fd=document.getElementById('fd');
+const LIPS={Pink:'#f04fa8',Slime:'#86e01e',Orange:'#ff7a1a',Purple:'#8b3fd1',Fang:'#fffaf0'};
+const BG={Pink:'#86e01e',Slime:'#f04fa8',Orange:'#9a88d6',Purple:'#ff9a3d',Fang:'#f04fa8'};
+function opts(id,list,cur,make,cb){const box=document.getElementById(id);list.forEach(v=>{const b=document.createElement('button');b.type='button';make(b,v);b.setAttribute('aria-pressed',v==cur);
+ b.onclick=()=>{[...box.children].forEach(c=>c.setAttribute('aria-pressed',c==b));cb(v)};box.append(b)})}
+opts('lips',Object.keys(LIPS),'Pink',(b,v)=>{b.className='sw';b.style.setProperty('--s',LIPS[v]);b.setAttribute('aria-label',v)},v=>{dr.set({c:LIPS[v]});dress.style.background=BG[v];fd.style.setProperty('--c',BG[v])});
+const cap=(b,v)=>b.textContent=v[0].toUpperCase()+v.slice(1);
+opts('skin',Object.keys(SKIN),'cow',cap,v=>dr.set({skin:v}));
+opts('ext',Object.keys(EXTRA),'horns',cap,v=>dr.set({x:v}));
+// days to the drop in her bio
+const d=Math.ceil((new Date(2027,0,10)-new Date())/864e5);document.getElementById('cd').textContent=d>1?d+' days to go':d==1?'Tomorrow':'';
+</script>
+</body></html>

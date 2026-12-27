@@ -21,6 +21,16 @@ function PainelKarate() {
   );
 }
 
+// Vídeo mudo que só carrega e toca quando está na frente e na tela.
+function VideoSlide({ sl, toca }) {
+  const v = useRef(null);
+  useEffect(() => {
+    if (toca && !matchMedia('(prefers-reduced-motion: reduce)').matches) v.current.play().catch(() => {});
+    else v.current.pause();
+  }, [toca]);
+  return <video ref={v} src={asset(sl.video)} poster={asset(sl.img)} muted loop playsInline preload="none" aria-label={sl.t} />;
+}
+
 // Carrossel em perspectiva: mostra as peças do ecossistema, uma legenda por vez.
 function Ecossistema({ slides, nome }) {
   const [a, setA] = useState(0);
@@ -38,9 +48,9 @@ function Ecossistema({ slides, nome }) {
 
   useEffect(() => {
     if (pausa || !visivel || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const id = setInterval(() => setA((x) => (x + 1) % n), 3400);
-    return () => clearInterval(id);
-  }, [pausa, visivel, n]);
+    const id = setTimeout(() => setA((x) => (x + 1) % n), slides[a].video ? 16000 : 3400);
+    return () => clearTimeout(id);
+  }, [pausa, visivel, n, a, slides]);
 
   const pos = (i) => { let d = i - a; if (d > n / 2) d -= n; if (d < -n / 2) d += n; return d; };
   const s = slides[a];
@@ -54,7 +64,7 @@ function Ecossistema({ slides, nome }) {
             <div key={sl.t} className="eco-slide" aria-hidden={d !== 0}
               style={{ transform: `translateX(calc(-50% + ${d * 150}px)) translateZ(${-ab * 90}px) rotateY(${-d * 30}deg) scale(${1 - ab * 0.07})`, opacity: ab > 2 ? 0 : 1 - ab * 0.28, zIndex: 10 - ab, pointerEvents: ab > 2 ? 'none' : 'auto' }}
               onClick={() => setA(i)}>
-              {sl.node ? <PainelKarate /> : <img data-cover={sl.cover ? '1' : undefined} src={asset(sl.img)} alt={d === 0 ? `${sl.t}: ${sl.d}` : ''} loading="lazy" decoding="async" onLoad={(e) => { const i = e.currentTarget; if (!sl.cover && i.naturalHeight > i.naturalWidth * 0.8) i.setAttribute('data-t', '1'); }} />}
+              {sl.node ? <PainelKarate /> : sl.video ? <VideoSlide sl={sl} toca={d === 0 && visivel} /> : <img data-cover={sl.cover ? '1' : undefined} src={asset(sl.img)} alt={d === 0 ? `${sl.t}: ${sl.d}` : ''} loading="lazy" decoding="async" onLoad={(e) => { const i = e.currentTarget; if (!sl.cover && i.naturalHeight > i.naturalWidth * 0.8) i.setAttribute('data-t', '1'); }} />}
             </div>
           );
         })}
