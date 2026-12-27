@@ -391,3 +391,7 @@ h1,h2,h3,h4{font-weight:800;line-height:1.1;letter-spacing:-.025em;text-wrap:bal
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .chips li{font-size:13px;font-weight:600;padding:6px 14px;border:1px solid rgba(216,173,120,.5);border-radius:999px;color:var(--ouro)}
 @media (max-width:760px){.prof{grid-template-columns:1fr;gap:22px;padding:28px 22px}.prof-n{flex-direction:row;justify-content:flex-start;gap:14px;padding:0 0 20px;border-right:0;border-bottom:1px solid rgba(255,255,255,.2)}.prof-n b{font-size:34px}.prof-t h3{font-size:22px}}
+
+/* troca de idioma no menu */
+.menu .idioma{color:#fff;opacity:1;text-shadow:0 1px 6px rgba(9,44,29,.9);padding-left:20px;border-left:1px solid rgba(255,255,255,.22)}
+@media (max-width:820px){.menu .idioma{padding:14px 0 0;border-left:0;border-top:1px solid rgba(255,255,255,.14)}}

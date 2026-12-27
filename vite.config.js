@@ -6,4 +6,6 @@ export default defineConfig({
     ? '/harris-alexandre-project/'
     : '/',
   plugins: [react()],
+  // duas páginas: português na raiz e inglês em /en/
+  build: { rollupOptions: { input: ['index.html', 'en/index.html'] } },
 })
