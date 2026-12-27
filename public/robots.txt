@@ -39,4 +39,14 @@ User-agent: Applebot-Extended
 Allow: /
 Disallow: /a/
 
+# Prévia do link em mensagens (Instagram, WhatsApp, Telegram...). As páginas em /a/ seguem com noindex.
+User-agent: facebookexternalhit
+User-agent: Facebot
+User-agent: WhatsApp
+User-agent: TelegramBot
+User-agent: Twitterbot
+User-agent: LinkedInBot
+User-agent: vkShare
+Allow: /
+
 Sitemap: https://www.harrisalexandre.com.br/sitemap.xml
