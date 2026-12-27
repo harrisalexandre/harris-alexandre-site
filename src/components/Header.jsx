@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Icon, { Marca } from './Icon.jsx';
-import { nav, WA, EN, t } from '../data.js';
+import Idiomas from './Idiomas.jsx';
+import { nav, WA, ui } from '../data.js';
 
 export default function Header() {
   const [solido, setSolido] = useState(false);
@@ -14,17 +15,17 @@ export default function Header() {
   return (
     <header className={'hd' + (solido || aberto ? ' solido' : '')}>
       <div className="wrap hd-in">
-        <a href="#inicio" className="logo" onClick={fechar} aria-label={t("Harris Alexandre, início", "Harris Alexandre, home")}>
+        <a href="#inicio" className="logo" onClick={fechar} aria-label={ui.inicio}>
           <Marca />
-          <span><b>Harris Alexandre</b><small>{t("Tecnologia e Estratégia Digital", "Design, Websites and Software")}</small></span>
+          <span><b>Harris Alexandre</b><small>{ui.tagline}</small></span>
         </a>
-        <nav id="menu" className={'menu' + (aberto ? ' on' : '')} aria-label={t("Principal", "Main")}>
+        <nav id="menu" className={'menu' + (aberto ? ' on' : '')} aria-label={ui.menu}>
           {nav.map(([n, h]) => <a key={n} href={h} onClick={fechar}>{n}</a>)}
-          <a className="idioma" href={EN ? '/' : '/en/'} hrefLang={EN ? 'pt-BR' : 'en'} lang={EN ? 'pt-BR' : 'en'}>{EN ? 'Português' : 'English'}</a>
-          <a className="btn ouro mobile-only" href={WA} target="_blank" rel="noopener noreferrer">{t("Vamos Conversar", "Let's talk")}</a>
+          <Idiomas />
+          <a className="btn ouro mobile-only" href={WA} target="_blank" rel="noopener noreferrer">{ui.conversarMenu}</a>
         </nav>
-        <a className="btn ouro desk-only" href={WA} target="_blank" rel="noopener noreferrer"><Icon n="whatsapp" size={17} />{t("Vamos conversar", "Let's talk")}</a>
-        <button className="burger" aria-label={aberto ? t('Fechar menu', 'Close menu') : t('Abrir menu', 'Open menu')} aria-expanded={aberto} aria-controls="menu" onClick={() => setAberto(!aberto)}>
+        <a className="btn ouro desk-only" href={WA} target="_blank" rel="noopener noreferrer"><Icon n="whatsapp" size={17} />{ui.conversar}</a>
+        <button className="burger" aria-label={aberto ? ui.fecharMenu : ui.abrirMenu} aria-expanded={aberto} aria-controls="menu" onClick={() => setAberto(!aberto)}>
           <Icon n={aberto ? 'close' : 'menu'} />
         </button>
       </div>

@@ -29,6 +29,8 @@ const P = {
   rest: 'M3 7h18M3 12h18M3 17h18',
   menu: 'M4 7h16M4 12h16M4 17h16',
   close: 'M6 6l12 12M18 6L6 18',
+  globe: 'M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18',
+  chevron: 'M5 9l7 7 7-7',
 };
 
 export default function Icon({ n, size = 22, className = '' }) {
