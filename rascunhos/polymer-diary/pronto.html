@@ -145,8 +145,8 @@ const ja=id=>{if(usou.has(id))return;usou.add(id);$$(`.seta[data-s="${id}"]`).fo
 const C=[
 {id:'brain',n:['Rent','Free'],c:'#FF8AC9',k:'#FFF3E4',i:'#2B0415',q:'Lives in your head. Tap it and it thinks.',ax:.504,ay:.113},
 {id:'tentacles',n:['Tenta','cles'],c:'#FFD23F',k:'#F0359B',i:'#2B0415',q:'It reaches for you. Tap and it grabs.',ax:.56,ay:.014},
-{id:'bat',n:['Bat'],c:'#8FD8F0',k:'#FF5A1F',i:'#2B0415',q:'Tap the wings. Hold on to the letters.',ax:.488,ay:.212},
-{id:'ballerina',n:['Balle','rina'],c:'#C9F24B',k:'#8A4BF0',i:'#2B0415',q:'Laced up already. Tap for a pirouette.',ax:.5,ay:0},
+{id:'bat',n:['Bat'],c:'#8FD8F0',k:'#FF5A1F',i:'#2B0415',q:'Tap the wings. Hold on to the letters.',ax:.488,ay:.262},
+{id:'ballerina',n:['Balle','rina'],c:'#C9F24B',k:'#8A4BF0',i:'#2B0415',q:'Laced up already. Tap for a pirouette.',ax:.5,ay:.018},
 {id:'vampire',n:['Vam','pire'],c:'#F9C9D2',k:'#C4001F',i:'#4a0012',q:'Pure vampire energy. Tap, but mind the drip.',ax:.543,ay:.112},
 {id:'alien',n:['Alien'],c:'#6C35DE',k:'#B9F52B',i:'#FFF3E4',q:'Alien vibes only. Tap to make contact.',ax:.506,ay:.122}];
 const idx=id=>C.findIndex(c=>c.id==id);
@@ -231,7 +231,7 @@ function pinga(){if(tela!=1||C[at].id!='vampire')return;const[x,y]=mundoP(.63,1)
 function pinta1(dt,t){const m=mede(),r=R(),w=innerWidth*r|0,h=innerHeight*r|0;if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
  fisica(dt,t);const a=no[K-1],b=no[K],vx=(b.x-b.a)*3,vy=(b.y-b.b)*3,q=C[at],f=dt*60;
  letras.forEach(l=>{const dx=l.cx+l.x-(a.x+b.x)/2,dy=l.cy-(a.y+b.y)/2,p=cl(1-Math.hypot(dx/(m.w*.75),dy/(m.h*.6)));l.vx+=cl(vx,-60,60)*p*.05*f;l.vy+=cl(vy,-60,60)*p*.035*f;l.vr+=cl(vx,-60,60)*p*.05*f;l.vx-=l.x*.07*f;l.vy-=l.y*.07*f;l.vr-=l.r*.07*f;const d=.86**f;l.vx*=d;l.vy*=d;l.vr*=d;l.x+=l.vx*f;l.y+=l.vy*f;l.r+=l.vr*f;l.e.style.transform=`translate(${l.x*.5}px,${l.y*.4}px) rotate(${l.r}deg)`});
- cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,w,h);cx.setTransform(r,0,0,r,0,0);
+ cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,w,h);
  const an=ang(),ca=Math.cos(an),sa=Math.sin(an),X=px-a.x,Y=py-a.y,rx=(X*ca+Y*sa)/m.w+q.ax,ry=(-X*sa+Y*ca)/m.w+q.ay*m.A;forca+=((px>-1e3&&!calm?1:0)-forca)*.06*f;
  malha(cx,q.id,w,h,t,G,rx,ry,forca,p=>{const x=(p[0]-q.ax)*m.w,y=(p[1]-q.ay*m.A)*m.w;p[0]=(a.x+x*ca-y*sa)*r;p[1]=(a.y+x*sa+y*ca)*r});cx.setTransform(r,0,0,r,0,0);elos(cx,r);
  const s=$('.seta[data-s="puxa"]');if(s&&!mob()){const[x,y]=mundoP(1,.62);s.style.transform=`translate(${Math.min(x+10,innerWidth-150)}px,${y}px)`}}
@@ -305,7 +305,7 @@ function bilhete(){const b=$('#bil');if(!b.hidden)return;b.hidden=false;folha();
 {const b=$('#bil');let dn=0,x=0,y=0,sx,sy;b.style.transform='rotate(-2deg)';b.addEventListener('pointerdown',v=>{if(v.target.closest('a,button'))return;dn=1;sx=v.clientX-x;sy=v.clientY-y;b.setPointerCapture(v.pointerId);v.stopPropagation()});b.addEventListener('pointermove',v=>{if(!dn)return;x=v.clientX-sx;y=v.clientY-sy;b.style.transform=`translate(${x}px,${y}px) rotate(-2deg)`});b.addEventListener('pointerup',()=>dn=0);$('#bil button').onclick=()=>{b.hidden=true};$('#falar').onclick=()=>{if(tela!=2)abre(2);x=y=0;b.style.transform='rotate(-2deg)';bilhete()}}
 
 /* ===== comum ===== */
-function abre(n){const antes=tela;tela=n;pega=null;$('#l1').hidden=n!=1;l2.hidden=n!=2;if(n==1){escreve();solta(!calm);G=9;corrente()}else{$('#mundo').style.color='#2B0415';medeVivos();poeObjs();livro();if(antes)tom(120,50,.25,{g:.6});if(!calm)L.animate([{translate:'0 -110vh'},{translate:'0 0',offset:.55,easing:'ease-out'},{translate:'0 -3vh',offset:.72},{translate:'0 0'}],{duration:620,easing:'cubic-bezier(.5,0,1,.6)'})}trilho()}
+function abre(n){const antes=tela;tela=n;pega=null;$('#l1').hidden=n!=1;l2.hidden=n!=2;if(n==1){escreve();solta(!calm&&!!antes);if(!calm&&!antes)no[K].a-=1.4;G=9;corrente()}else{$('#mundo').style.color='#2B0415';medeVivos();poeObjs();livro();if(antes)tom(120,50,.25,{g:.6});if(!calm)L.animate([{translate:'0 -110vh'},{translate:'0 0',offset:.55,easing:'ease-out'},{translate:'0 -3vh',offset:.72},{translate:'0 0'}],{duration:620,easing:'cubic-bezier(.5,0,1,.6)'})}trilho()}
 C.forEach((c,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',c.n.join(''));b.innerHTML=`<img src="${A(`img/${c.id}.webp`)}" alt="">`;b.onclick=()=>i==at&&tela==1?gesto():vai(i);$('#cor').append(b)});
 {const b=document.createElement('button');b.setAttribute('aria-label','The diary');b.innerHTML='<svg viewBox="0 0 46 50"><path d="M38 9l7 3-7 3zm0 9l7 3-7 3zm0 9l7 3-7 3zm0 9l7 3-7 3z" fill="#fff" stroke="#2B0415"/><rect x="5" y="4" width="34" height="42" rx="4" fill="#FF6DB8" stroke="#2B0415" stroke-width="2.5"/><path d="M6 6h9c2 5-4 8-9 7zM28 45c-1-6 6-8 10-6v5zM6 30c6-2 7 5 0 7z" fill="#C4127A"/><rect x="12" y="13" width="20" height="13" rx="3" fill="#FFF6E6" stroke="#2B0415" stroke-width="2"/></svg>';b.onclick=()=>abre(2);$('#cor').append(b)}
 let wt=0;$('#mundo').addEventListener('wheel',v=>{const n=performance.now();if(n-wt<(tela==1?800:950)||Math.abs(v.deltaY)<8)return;wt=n;const d=Math.sign(v.deltaY);if(tela==1)vai(at+d);else if(d<0&&!ab){at=C.length-1;abre(1)}else passa(d)},{passive:true});
