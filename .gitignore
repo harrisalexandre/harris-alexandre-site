@@ -9,3 +9,4 @@ node_modules/
 *.keystore
 *.jks
 rascunhos/painel/
+rascunhos/jogo-*/
