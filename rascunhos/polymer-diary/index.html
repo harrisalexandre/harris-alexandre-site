@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Polymer Diary, by Harris Alexandre</title>
+<meta name="claude:search" content="Interactive concept page by Harris Alexandre for the clay artist Polymer Diary. A green intro screen loads a monster-mouth pendant, then opens two versions: giant creatures that react to touch, and a toothed diary with turning pages.">
 <style>
 @font-face{font-family:PJS;src:url(fonts/pjs-latin.woff2);font-weight:200 800}
 @font-face{font-family:Danfo;src:url(fonts/danfo.woff2)}
@@ -93,7 +94,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <p>I’m a designer and developer from Brazil. I’d like to show you another way to see Polymer Diary, one that gives your profile a clear position and the authority your work already deserves.</p>
 <button id="ir" disabled>Loading</button></div>
 <div class="peca"><div class="fio"></div><img class="vz" src="img/brain.webp" alt=""><img class="ch" src="img/brain.webp" alt="Polymer Diary pendant: black horned lips with a green brain on the tongue"></div>
-<img class="eu" src="img/harris.avif" alt="Harris Alexandre pointing a marker at the pendant">
+<img class="eu" src="img/harris.webp" alt="Harris Alexandre pointing a marker at the pendant">
 </section>
 
 <div class="cena pd" id="mundo" inert>
@@ -232,7 +233,7 @@ function posa(){const e=$('#ent .eu').getBoundingClientRect(),p=$('#ent .peca'),
 addEventListener('resize',()=>{posa();if(tela==1)escreve();if(tela==2)livro()});
 /* carregamento de verdade: a peça enche conforme as imagens chegam */
 (async()=>{const img=s=>{const i=new Image;i.src=s;return i.decode().then(()=>i)};const lista=[...C.map(c=>'img/'+c.id+'.webp'),...['seraph','t-eye','t-star','f1','f2','f3','f4','foto-butterfly','foto-zebra','foto-eye'].map(s=>'img/'+s+'.webp')];
- await Promise.all([img('img/harris.avif'),img('img/brain.webp'),document.fonts.load('800 20px PJS')]);await new Promise(r=>setTimeout(r,30));posa();let ok=0,vis=0;
+ await Promise.all([img('img/harris.webp').catch(()=>0),img('img/brain.webp'),document.fonts.load('800 20px PJS')]);await new Promise(r=>setTimeout(r,30));posa();let ok=0,vis=0;
  const tudo=Promise.all(lista.map((s,i)=>img(s).then(x=>{if(C[i])C[i].im=x;ok++})));const ch=$('#ent .peca');
  await new Promise(r=>{const q=()=>{vis=Math.min(ok/lista.length,vis+(calm?1:.011));ch.style.setProperty('--p',vis*100+'%');vis<1?requestAnimationFrame(q):r()};q()});
  await tudo;await Promise.all(['Danfo','Reenie','Familjen'].map(f=>document.fonts.load((f=='Familjen'?'700 ':'')+'20px '+f)));glInit();escreve();requestAnimationFrame(quadro);pronto=1;const b=$('#ir');b.disabled=false;b.textContent='Continue'})();
